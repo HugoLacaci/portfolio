@@ -99,3 +99,9 @@ SVG en línea generado desde JSON: `width`, `height`, `nodes[]` (`id`, `x`, `y`,
 - La comparación sincronizada usa dos clips sin relación (puzzle y búsqueda) en lugar de un split-screen real; la ventana de Windows 11 lleva una captura web; la GBA, un patrón de prueba generado. Se sustituyen cuando existan las grabaciones de Lexa y Soul Esmeralda.
 - Los textos del bloque de IA, el rol del hero y los hitos intermedios de la línea temporal son de muestra.
 - Las fuentes siguen viniendo de Google Fonts (se autoalojan en la Fase 5).
+
+## Vídeos pendientes de grabar (placeholder)
+
+Cualquier campo `video` puede valer `"pending"`: en el hero, en `media` dentro de marcos, en `chaptered` y en los dos lados de `compare-sync`. En lugar del reproductor se pinta un recuadro con la banda «Video coming soon» y el texto `alt`/`label`. Si el bloque tiene `poster`, ese fotograma aparece atenuado detrás. En `chaptered`, los capítulos se ven como lista estática y no se pueden pulsar. Ese bloque no lleva `<video>`, así que si la página no tiene más vídeos tampoco descarga `components-video.js`.
+
+Para activar el vídeo real cuando exista, cambia `"pending"` por la ruta del MP4 y vuelve a ejecutar `python tools/build_case_studies.py`.

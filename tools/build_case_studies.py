@@ -134,8 +134,29 @@ def build_foot(page):
 
 # ---------------------------------------------------------------- frames + media
 
+PENDING = "pending"
+
+
+def is_pending(v):
+    """A video field set to "pending" renders a placeholder until the recording exists."""
+    return isinstance(v, str) and v.strip().lower() == PENDING
+
+
+def video_placeholder(label, still=None, aspect=None):
+    """Stand-in for a video that has not been recorded yet: an optional still
+    (the block's poster) under a "Video coming soon" badge. No <video>, so the
+    page does not fetch components-video.js for it."""
+    style = f' style="aspect-ratio:{esc(aspect)}"' if aspect else ""
+    img = (f'<img class="cs-vph-still" src="{esc(url(still))}" alt="" loading="lazy" decoding="async">'
+           if still else "")
+    return (f'<div class="cs-vph" role="img" aria-label="Video coming soon: {esc(label)}"{style}>{img}'
+            '<span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span>'
+            f'<span class="cs-vph-label">{esc(label)}</span></div>')
+
 def media_html(m, where, eager=False):
     """An image or a (click-to-play) video. Used inside frames."""
+    if is_pending(m.get("video")):
+        return video_placeholder(m.get("alt") or m.get("label") or "Video", m.get("poster"), m.get("aspect"))
     if m.get("video"):
         poster = f' poster="{esc(url(m["poster"]))}"' if m.get("poster") else ""
         label = esc(m.get("alt") or m.get("label") or "Video")
@@ -267,7 +288,9 @@ def build_hero(page):
 
     m = h.get("media")
     if m:
-        if m.get("video"):
+        if is_pending(m.get("video")):
+            inner = video_placeholder(m.get("alt", "Product demo loop"), m.get("poster"), m.get("aspect", "16/10"))
+        elif m.get("video"):
             poster = esc(url(need(m, "poster", "hero.media")))
             label = esc(m.get("alt", "Product demo loop"))
             inner = (f'<video class="cs-media cs-loop" data-hero-video muted loop playsinline preload="none" '
@@ -360,18 +383,25 @@ def b_chaptered(b, ids):
         c = b["captions"]
         track = (f'<track kind="captions" src="{esc(url(c["src"]))}" '
                  f'srclang="{esc(c.get("lang", "en"))}" label="{esc(c.get("label", "English"))}">')
-    video = (f'<video class="cs-media" id="{vid}-video" controls playsinline preload="none"{poster} '
+    pending = is_pending(b.get("video"))
+    if pending:
+        video = video_placeholder(b.get("alt", "Demo video"), b.get("poster"), b.get("aspect", "16/10"))
+    else:
+      video = (f'<video class="cs-media" id="{vid}-video" controls playsinline preload="none"{poster} '
              f'aria-label="{esc(b.get("alt", "Demo video"))}">'
              f'<source src="{esc(url(need(b, "video", "chaptered")))}" type="video/mp4">{track}</video>')
     items = []
     for c in chapters:
         t = float(need(c, "t", "chapter"))
         desc = f'<span class="cs-ch-desc">{inline(c["text"])}</span>' if c.get("text") else ""
-        items.append(f'<li><button class="cs-ch" type="button" data-t="{t:g}" aria-controls="{vid}-video">'
-                     f'<span class="cs-ch-time num">{ts(t)}</span>'
-                     f'<span class="cs-ch-main"><span class="cs-ch-title">{esc(need(c, "title", "chapter"))}</span>{desc}</span>'
-                     '</button></li>')
-    return (f'<figure class="cs-chaptered" data-chaptered data-reveal>'
+        inner = (f'<span class="cs-ch-time num">{ts(t)}</span>'
+                 f'<span class="cs-ch-main"><span class="cs-ch-title">{esc(need(c, "title", "chapter"))}</span>{desc}</span>')
+        if pending:
+            items.append(f'<li><span class="cs-ch cs-ch-static">{inner}</span></li>')
+        else:
+            items.append(f'<li><button class="cs-ch" type="button" data-t="{t:g}" aria-controls="{vid}-video">{inner}</button></li>')
+    hook = "" if pending else " data-chaptered"
+    return (f'<figure class="cs-chaptered"{hook} data-reveal>'
             f'<div class="cs-chaptered-grid"><div class="cs-chaptered-player">{frame(b.get("frame", "browser"), video, b)}</div>'
             f'<nav class="cs-chapters" aria-label="Chapters"><p class="cs-mono-label">Chapters</p>'
             f'<ol class="cs-ch-list">{"".join(items)}</ol></nav></div>'
@@ -379,6 +409,15 @@ def b_chaptered(b, ids):
 
 
 def b_compare_sync(b, ids):
+    if any(is_pending(b.get(k, {}).get("video")) for k in ("left", "right")):
+        sides = []
+        for key in ("left", "right"):
+            s = need(b, key, "compare-sync")
+            ph = video_placeholder(s.get("label", key.title()), s.get("poster"), s.get("aspect", "3/2"))
+            sides.append(f'<div class="cs-sync-side"><p class="cs-tag">{esc(s.get("label", key.title()))}</p>'
+                         f'{frame(b.get("frame", "none"), ph, s)}</div>')
+        return (f'<figure class="cs-sync" data-reveal><div class="cs-sync-grid">{sides[0]}{sides[1]}</div>'
+                f'{caption(b.get("caption"))}</figure>')
     sides = []
     for key in ("left", "right"):
         s = need(b, key, "compare-sync")

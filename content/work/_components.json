@@ -196,6 +196,42 @@
               "text": "Correct placement drawn on the board, with the principle."
             }
           ]
+        },
+        {
+          "type": "chaptered",
+          "usage": "video: \"pending\" → placeholder (poster shows as a dimmed still; chapters become a static list)",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/trainer",
+          "video": "pending",
+          "poster": "files/work/tft-lab/poster/demo-drill.webp",
+          "alt": "Demo: a positioning drill with a hint, a wrong placement and the drawn solution.",
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Open a drill",
+              "text": "Positioning drill: a 2-cost carry sits on the bench."
+            },
+            {
+              "t": 3.81,
+              "title": "Ask for a hint",
+              "text": "The hint nudges without giving the answer."
+            },
+            {
+              "t": 9.1,
+              "title": "Place the unit",
+              "text": "A wrong spot on purpose, to see the feedback."
+            },
+            {
+              "t": 15.75,
+              "title": "Submit",
+              "text": "Submit the answer."
+            },
+            {
+              "t": 21.14,
+              "title": "Solution drawn",
+              "text": "Correct placement drawn on the board, with the principle."
+            }
+          ]
         }
       ]
     },

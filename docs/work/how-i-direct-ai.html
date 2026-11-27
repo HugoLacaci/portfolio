@@ -49,10 +49,10 @@
   <header class="cs-hero" id="top" data-chapter="Top">
     <canvas class="page-head-scope" data-seed="how-i-direct-ai" aria-hidden="true"></canvas>
     <div class="wrap">
-      <a class="backlink" href="../index.html#work">← All work</a>
+      <a class="backlink" href="../index.html#projects">← All work</a>
       <div class="cs-hero-grid">
         <div class="cs-hero-text">
-          <p class="label">Method · Five products, one way of working</p>
+          <p class="label">Method · One way of working, every product</p>
           <h1 class="display page-title cs-title"><span class="misprint" data-text="How I direct AI">How I direct AI</span></h1>
           <p class="lead">I don&#x27;t sell &quot;the AI made it&quot;. I write the spec, set the rules, split the work into phases that can fail, and check what comes back. The model writes the code; the decisions and the review are mine.</p>
         </div>
@@ -60,9 +60,9 @@
           <dl class="cs-facts">
             <div><dt>Role</dt><dd>Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</dd></div>
             <div><dt>Tool</dt><dd>Claude Code</dd></div>
-            <div><dt>Projects</dt><dd>TFT Lab, Soul Esmeralda, Xuébàn, Lexa, La Torre sin Cima</dd></div>
+            <div><dt>Projects</dt><dd>TFT Lab, Soul Esmeralda, Xuébàn, Lexa</dd></div>
           </dl>
-          <div class="btn-row cs-hero-links"><a class="btn btn-solid" href="../index.html#work" target="_blank" rel="noopener"><span>See the projects ↗</span></a></div>
+          <div class="btn-row cs-hero-links"><a class="btn btn-solid" href="../index.html#projects" target="_blank" rel="noopener"><span>See the projects ↗</span></a></div>
         </div>
       </div>
     </div>
@@ -103,12 +103,11 @@
 <li><span class="cs-ai-n">01</span><p class="cs-ai-name">Spec</p><p class="cs-ai-text">One document is the source of truth: the goal, the user, the rules of the game or product, and what is out of scope. If the code and the spec disagree, the spec wins until I change it.</p></li>
 <li><span class="cs-ai-n">02</span><p class="cs-ai-name">Permanent rules</p><p class="cs-ai-text">A <code>CLAUDE.md</code> (or a plan and a policy) the model reads every session: how much it may decide alone, what it must never do, how to save tokens, which files not to read.</p></li>
 <li><span class="cs-ai-n">03</span><p class="cs-ai-name">Phases with exit criteria</p><p class="cs-ai-text">Small phases that close on a build, a test run or a stop for me to try it. A phase is done when its check passes, not when the model says so.</p></li>
-<li><span class="cs-ai-n">04</span><p class="cs-ai-name">Review and audit</p><p class="cs-ai-text">I read the diff, play or use the result, and for design work I ask for an audit that has to argue against itself. What fails goes back as a correction, and the rule that would have prevented it goes into the permanent rules.</p></li>
+<li><span class="cs-ai-n">04</span><p class="cs-ai-name">Review and audit</p><p class="cs-ai-text">I read the diff, play or use the result, and when it matters I ask for an audit of the work before I accept it. What fails goes back as a correction, and the rule that would have prevented it goes into the permanent rules.</p></li>
 </ol>
 <h4 class="cs-paper-sub">Excerpts</h4>
 <div class="cs-excerpts">
 <figure class="cs-excerpt"><blockquote><p>Autonomía total (2026-11-10): decidir y avanzar sin pedir permiso; preguntar solo lo irreversible.</p></blockquote><figcaption><span class="cs-src">Soul Esmeralda · CLAUDE.md:11</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The one permission rule I gave the model. Everything reversible it decided and logged; only irreversible choices came back to me.</p></figure>
-<figure class="cs-excerpt"><blockquote><p>Rebut your own findings once. For each blocker, write the best argument against your own critique before sustaining it. If the counter-argument wins, lower the severity.</p></blockquote><figcaption><span class="cs-src">La Torre sin Cima · docs/prompts/fase-A-auditoria.md:29</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>Makes the model attack its own critique before handing it over.</p></figure>
 <figure class="cs-excerpt"><blockquote><p>the DATA must still ship when Riot renames an augment mid-set.</p></blockquote><figcaption><span class="cs-src">TFT Lab · scripts/validate.ts:9-10</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The comment that explains why curated mismatches are warnings. It was written after the strict version stopped the site. The full story is in the <a href="../tft-lab.html#ai">TFT Lab case study</a>.</p></figure>
 <figure class="cs-excerpt"><blockquote><p>Ventana NUNCA se oculta por blur/Esc. CloseRequested → misma lógica que botón cerrar.</p></blockquote><figcaption><span class="cs-src">Lexa · CLAUDE.md:9</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>A product rule, in capitals so it cannot be missed. (&quot;The window NEVER hides on blur or Esc. CloseRequested follows the same logic as the close button.&quot;)</p></figure>
 <figure class="cs-excerpt"><blockquote><p>Carga cognitiva controlada: lecciones cortas (5–15 min), un objetivo por lección, feedback inmediato y explicativo (no solo ✔/✘; explica el porqué del error).</p></blockquote><figcaption><span class="cs-src">Xuébàn · PROMPT_CLAUDE_CODE_web_chino.md:36</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The first prompt starts with pedagogy, not features. This one rule is why the exercise screen explains every mistake instead of showing a red cross.</p></figure>
@@ -136,7 +135,6 @@
 <p><strong>Never state what you didn&#x27;t read.</strong> Figures on a page point to a file or a commit, and an analysis agent may only claim what a tool returned. (<a href="../tft-lab.html#ai">TFT Lab</a>)</p>
 <p><strong>A gate that can fail.</strong> Validation, tests and builds sit between the model and the live site. When the data changes under us, the gate stops the change, not the visitor. (<a href="../tft-lab.html#built">TFT Lab</a>)</p>
 <p><strong>Stop and let me try it.</strong> Phases end on a pause where I use the thing myself before the next one starts. (<a href="../lexa.html#ai">Lexa</a>)</p>
-<p><strong>Criticism with teeth.</strong> Audits are briefed with what a failed report looks like, and the model has to argue against its own findings before keeping them. (<a href="../torre-sin-cima.html#ai">La Torre sin Cima</a>)</p>
 <p><strong>Start from the user, not the feature list.</strong> The first prompt of a learning product is about how people learn. (<a href="../xueban.html#ai">Xuébàn</a>)</p>
 </div>
       </div>
@@ -152,7 +150,7 @@
       <div class="cs-blocks">
 <div class="prose cs-prose" data-reveal>
 <p>What the product is for and who it is for. The design decisions and what I leave out. The legal and privacy lines: no ROMs, no scraping, no personal data in public repos. The final look and feel. And the review: if I can&#x27;t check it, it doesn&#x27;t ship.</p>
-<p>What I hand over is the typing: the code, the boilerplate, the first draft of a test, the first pass of an audit. That is where the speed comes from, and why five products fit in a few months.</p>
+<p>What I hand over is the typing: the code, the boilerplate, the first draft of a test, the first pass of an audit. That is where the speed comes from, and why these products fit in a few months.</p>
 </div>
       </div>
     </div>

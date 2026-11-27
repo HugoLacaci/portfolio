@@ -253,7 +253,7 @@ def build_hero(page):
     add(f'  <header class="cs-hero" id="top" data-chapter="{esc(h.get("nav", "Top"))}">')
     add(f'    <canvas class="page-head-scope" data-seed="{esc(page["slug"])}" aria-hidden="true"></canvas>')
     add('    <div class="wrap">')
-    add('      <a class="backlink" href="../index.html#work">← All work</a>')
+    add('      <a class="backlink" href="../index.html#projects">← All work</a>')
     add('      <div class="cs-hero-grid">')
     add('        <div class="cs-hero-text">')
     if h.get("eyebrow"):

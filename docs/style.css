@@ -1544,3 +1544,11 @@ table.xl td.xl-dv{ padding: 0; background: #FFF7CC; }
   letter-spacing: -0.03em;
 }
 .ai-band-text{ max-width: 56ch; color: var(--haze); font-size: 18px; }
+
+/* Projects: two equal columns, three full rows; the products get bigger cards */
+#projects .work-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#projects .work-grid .work-card:nth-child(6n+1){ grid-column: span 1; }
+#projects .work-card .work-plate{ aspect-ratio: 16 / 9; }
+@media (max-width: 760px){
+  #projects .work-grid{ grid-template-columns: minmax(0, 1fr); }
+}

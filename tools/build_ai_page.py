@@ -7,9 +7,9 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CW = ROOT / "content" / "work"
-SLUGS = ["tft-lab", "soul-esmeralda", "xueban", "lexa", "torre-sin-cima"]
+SLUGS = ["tft-lab", "soul-esmeralda", "xueban", "lexa"]
 NAMES = {"tft-lab": "TFT Lab", "soul-esmeralda": "Soul Esmeralda", "xueban": "Xuébàn",
-         "lexa": "Lexa", "torre-sin-cima": "La Torre sin Cima"}
+         "lexa": "Lexa"}
 
 
 def find_ai(o):
@@ -57,12 +57,12 @@ page = {
     "title": "How I direct AI",
     "description": "The method behind every product in this portfolio: specs, permanent rules, phases with exit criteria, and reviews. I decide and check; the model writes the code.",
     "hero": {
-        "eyebrow": "Method · Five products, one way of working",
+        "eyebrow": "Method · One way of working, every product",
         "title": "How I direct AI",
         "one_liner": "I don't sell \"the AI made it\". I write the spec, set the rules, split the work into phases that can fail, and check what comes back. The model writes the code; the decisions and the review are mine.",
         "role": "Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-        "facts": [["Tool", "Claude Code"], ["Projects", "TFT Lab, Soul Esmeralda, Xuébàn, Lexa, La Torre sin Cima"]],
-        "links": [{"kind": "live", "href": "../index.html#work", "label": "See the projects"}],
+        "facts": [["Tool", "Claude Code"], ["Projects", "TFT Lab, Soul Esmeralda, Xuébàn, Lexa"]],
+        "links": [{"kind": "live", "href": "../index.html#projects", "label": "See the projects"}],
     },
     "sections": [
         {
@@ -82,11 +82,10 @@ page = {
                     {"name": "Spec", "text": "One document is the source of truth: the goal, the user, the rules of the game or product, and what is out of scope. If the code and the spec disagree, the spec wins until I change it."},
                     {"name": "Permanent rules", "text": "A `CLAUDE.md` (or a plan and a policy) the model reads every session: how much it may decide alone, what it must never do, how to save tokens, which files not to read."},
                     {"name": "Phases with exit criteria", "text": "Small phases that close on a build, a test run or a stop for me to try it. A phase is done when its check passes, not when the model says so."},
-                    {"name": "Review and audit", "text": "I read the diff, play or use the result, and for design work I ask for an audit that has to argue against itself. What fails goes back as a correction, and the rule that would have prevented it goes into the permanent rules."},
+                    {"name": "Review and audit", "text": "I read the diff, play or use the result, and when it matters I ask for an audit of the work before I accept it. What fails goes back as a correction, and the rule that would have prevented it goes into the permanent rules."},
                 ],
                 "excerpts": [
                     excerpt("soul-esmeralda", "preguntar solo lo irreversible"),
-                    excerpt("torre-sin-cima", "Rebut your own findings"),
                     excerpt("tft-lab", "the DATA must still ship"),
                     excerpt("lexa", "NUNCA"),
                     excerpt("xueban", "Carga cognitiva"),
@@ -101,7 +100,6 @@ page = {
                 "**Never state what you didn't read.** Figures on a page point to a file or a commit, and an analysis agent may only claim what a tool returned. ([TFT Lab](tft-lab.html#ai))",
                 "**A gate that can fail.** Validation, tests and builds sit between the model and the live site. When the data changes under us, the gate stops the change, not the visitor. ([TFT Lab](tft-lab.html#built))",
                 "**Stop and let me try it.** Phases end on a pause where I use the thing myself before the next one starts. ([Lexa](lexa.html#ai))",
-                "**Criticism with teeth.** Audits are briefed with what a failed report looks like, and the model has to argue against its own findings before keeping them. ([La Torre sin Cima](torre-sin-cima.html#ai))",
                 "**Start from the user, not the feature list.** The first prompt of a learning product is about how people learn. ([Xuébàn](xueban.html#ai))",
             ]}],
         },
@@ -109,7 +107,7 @@ page = {
             "id": "mine", "title": "What stays with me",
             "blocks": [{"type": "prose", "paragraphs": [
                 "What the product is for and who it is for. The design decisions and what I leave out. The legal and privacy lines: no ROMs, no scraping, no personal data in public repos. The final look and feel. And the review: if I can't check it, it doesn't ship.",
-                "What I hand over is the typing: the code, the boilerplate, the first draft of a test, the first pass of an audit. That is where the speed comes from, and why five products fit in a few months.",
+                "What I hand over is the typing: the code, the boilerplate, the first draft of a test, the first pass of an audit. That is where the speed comes from, and why these products fit in a few months.",
             ]}],
         },
     ],

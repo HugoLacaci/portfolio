@@ -141,7 +141,7 @@ Local: `npm install` -> `npm run data:build` (descarga datos, minutos, requiere 
 - `/design?lang=zh|ja|ko` — guía viva de diseño (`README.md`).
 
 ## Riesgos
-- **Privacidad:** el repo público contiene `content/zh/notes/*.json` (144 apuntes "del profesor", `README.md:214`) y textos con "relatos de Hugo en Shanghái": revisar antes de mostrar en cámara. Las grabaciones de Teams NO están versionadas (test `clases-privacidad`), pero `scripts/clases/` y `README.md` mencionan flujo Microsoft (MSAL) y rutas `C:\CHINA\IDIOMA\...`.
+- **Privacidad (verificado 2026-11-27):** el repo solo versiona 9 archivos `content/zh/notes/*.json` con 144 notas de gramática del curso (clasificadores, contrastes, errores). Las clases grabadas y el cuaderno personal viven en local (`/clases/` en .gitignore) y en IndexedDB del navegador. El README menciona rutas personales: no enseñarlo en cámara. El dueño quiere mostrar la función de apuntes como algo práctico.
 - **Rutas personales** en README (`C:\CHINA\IDIOMA\xueban`, `Chino_HSK1_Hugo.apkg`): no mostrar el README tal cual.
 - **Legal:** datos de terceros (CC-CEDICT, Tatoeba, Make Me a Hanzi, HSK de terceros): licencias en `docs/SOURCES.md` y página Créditos; `README.md` usa `yt-dlp` para vídeos (política de YouTube): TODO(verificar) antes de destacarlo.
 - Secretos: `.env.example` versionado (sin `.env`); claves opcionales (KRDICT, Gemini/Groq) en `.env.local`/navegador. No se encontraron correos en ficheros versionados (`git grep`).

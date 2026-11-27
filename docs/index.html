@@ -61,6 +61,12 @@
 
       <p class="hero-role" data-reveal style="--d:300ms">Game Design Graduate</p>
 
+      <ul class="hero-creds" data-reveal style="--d:340ms" aria-label="Credentials">
+        <li><span class="cred-k">BFP</span><span class="cred-v">9.1 / 10</span></li>
+        <li><span class="cred-k">TOEFL iBT</span><span class="cred-v">110 / 120 &middot; C1</span></li>
+        <li><span class="cred-k">Shipped with AI</span><span class="cred-v">5 products</span></li>
+      </ul>
+
       <p class="hero-bio" data-reveal style="--d:380ms">
         I’m a dedicated Game Designer with the goal of creating meaningful experiences. During my four years of study at U-tad, I gained experience in prototyping and documentation, developing strong analytical and problem-solving skills. From GDDs and automated Excel tables, to Systems Design and balancing. My personal experience playing many different game genres has given me a mental library of references I can pull from, which makes me versatile as a designer.
       </p>
@@ -79,18 +85,96 @@
 
       <div class="section-head" data-reveal>
         <div class="head-group">
-          <p class="label">Eight projects</p>
+          <p class="label">Sixteen projects</p>
           <h2>The Work</h2>
         </div>
-        <p class="lead" style="max-width:34ch">
-          Class projects, personal work and a thesis. Tagged by what each one actually
-          asked of me, not by what course it belonged to.
+        <p class="lead" style="max-width:38ch">
+          Products I designed and shipped by directing AI, next to class projects,
+          personal design work and a thesis.
         </p>
+      </div>
+
+      <div class="work-filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" class="wf-chip is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="wf-chip" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="wf-chip" data-filter="desktop" aria-pressed="false">Desktop</button>
+        <button type="button" class="wf-chip" data-filter="game" aria-pressed="false">Games &amp; ROM hacks</button>
+        <button type="button" class="wf-chip" data-filter="design" aria-pressed="false">Game design</button>
       </div>
 
       <div class="work-grid">
 
-        <a class="panel work-card" href="work/beyond-the-health-bar.html" data-reveal>
+        <a class="panel work-card" href="work/tft-lab.html" data-cat="web" data-reveal style="--d:0ms">
+          <span class="work-plate"><img src="files/covers/tft-lab.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">Web</span>
+              <span class="disc">Systems</span>
+              <span class="disc">AI-directed</span>
+            </span>
+            <h3>TFT Lab</h3>
+            <p>A study site for Teamfight Tactics that keeps itself current: a trainer with drills and puzzles, a team planner with a fight simulator, and a pipeline that syncs every patch on its own.</p>
+            <span class="work-go">See the case study &rarr;</span>
+          </span>
+        </a>
+
+        <a class="panel work-card" href="work/soul-esmeralda.html" data-cat="game" data-reveal style="--d:60ms">
+          <span class="work-plate"><img src="files/covers/soul-esmeralda.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">ROM hack</span>
+              <span class="disc">Multiplayer</span>
+              <span class="disc">AI-directed</span>
+            </span>
+            <h3>Pok&eacute;mon Soul Esmeralda</h3>
+            <p>A fan ROM hack of Pok&eacute;mon Emerald where two players share the same world at the same time, with soul-linked catches, a seeded randomizer and Nuzlocke rules.</p>
+            <span class="work-go">See the case study &rarr;</span>
+          </span>
+        </a>
+
+        <a class="panel work-card" href="work/xueban.html" data-cat="web" data-reveal style="--d:120ms">
+          <span class="work-plate"><img src="files/covers/xueban.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">Web</span>
+              <span class="disc">Learning</span>
+              <span class="disc">AI-directed</span>
+            </span>
+            <h3>Xu&eacute;b&agrave;n</h3>
+            <p>A local-first site for learning Chinese that I use in my own classes: course, exercises, spaced-repetition flashcards, a dictionary and a notebook for class notes.</p>
+            <span class="work-go">See the case study &rarr;</span>
+          </span>
+        </a>
+
+        <a class="panel work-card" href="work/lexa.html" data-cat="desktop" data-reveal style="--d:180ms">
+          <span class="work-plate"><img src="files/covers/lexa.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">Desktop</span>
+              <span class="disc">UX</span>
+              <span class="disc">AI-directed</span>
+            </span>
+            <h3>Lexa</h3>
+            <p>A floating English&ndash;Spanish translator for Windows that never gets in the way: one shortcut translates the selected text in any app.</p>
+            <span class="work-go">See the case study &rarr;</span>
+          </span>
+        </a>
+
+        <a class="panel work-card" href="work/torre-sin-cima.html" data-cat="design" data-reveal style="--d:240ms">
+          <span class="work-plate"><canvas data-plate="torre-sin-cima" data-dot="10" aria-hidden="true"></canvas></span>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">Game design</span>
+              <span class="disc">Pre-production</span>
+              <span class="disc">AI-directed</span>
+            </span>
+            <h3>La Torre sin Cima</h3>
+            <p>A roguelike in pre-production: the design document, balance tables, two design audits and the prompts that produced and checked them.</p>
+            <span class="work-go">See the case study &rarr;</span>
+          </span>
+        </a>
+
+        <a class="panel work-card" href="work/beyond-the-health-bar.html" data-cat="design" data-reveal>
           <span class="work-plate"><img src="files/covers/beyond-the-health-bar.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -104,7 +188,7 @@
           </span>
         </a>
 
-        <a class="panel work-card" href="play.html" data-reveal style="--d:60ms">
+        <a class="panel work-card" href="play.html" data-cat="game" data-reveal style="--d:60ms">
           <span class="work-plate"><img src="files/covers/automatic-combat-autobattler.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -118,7 +202,7 @@
           </span>
         </a>
 
-        <a class="panel work-card" href="work/infinite-runner.html" data-reveal style="--d:120ms">
+        <a class="panel work-card" href="work/infinite-runner.html" data-cat="game" data-reveal style="--d:120ms">
           <span class="work-plate"><img src="files/covers/infinite-runner.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -132,7 +216,7 @@
           </span>
         </a>
 
-        <a class="panel work-card" href="work/tft-set.html" data-reveal style="--d:180ms">
+        <a class="panel work-card" href="work/tft-set.html" data-cat="design" data-reveal style="--d:180ms">
           <span class="work-plate"><img src="files/covers/tft-set.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -146,7 +230,7 @@
           </span>
         </a>
 
-        <a class="panel work-card" href="work/enemy-design.html" data-reveal style="--d:240ms">
+        <a class="panel work-card" href="work/enemy-design.html" data-cat="design" data-reveal style="--d:240ms">
           <span class="work-plate"><img src="files/covers/enemy-design.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -160,7 +244,7 @@
           </span>
         </a>
 
-        <a class="panel work-card" href="work/uniformity-rpg.html" data-reveal style="--d:300ms">
+        <a class="panel work-card" href="work/uniformity-rpg.html" data-cat="design" data-reveal style="--d:300ms">
           <span class="work-plate"><img src="files/covers/uniformity-rpg.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -174,7 +258,7 @@
           </span>
         </a>
 
-        <a class="panel work-card" href="work/genre-hybridization.html" data-reveal style="--d:360ms">
+        <a class="panel work-card" href="work/genre-hybridization.html" data-cat="design" data-reveal style="--d:360ms">
           <span class="work-plate"><img src="files/covers/genre-hybridization.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -187,7 +271,7 @@
           </span>
         </a>
 
-        <a class="panel work-card" href="work/ravenswatch-analysis.html" data-reveal style="--d:420ms">
+        <a class="panel work-card" href="work/ravenswatch-analysis.html" data-cat="design" data-reveal style="--d:420ms">
           <span class="work-plate"><img src="files/covers/ravenswatch-analysis.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="work-body">
             <span class="disc-row">
@@ -200,9 +284,57 @@
           </span>
         </a>
 
+        <a class="panel work-card" href="https://hugolacaci.github.io/umbral/" target="_blank" rel="noopener" data-cat="web" data-reveal>
+          <span class="work-plate"><img src="files/covers/umbral.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">Web</span>
+              <span class="disc">Learning</span>
+              <span class="disc">AI-directed</span>
+            </span>
+            <h3>Umbral</h3>
+            <p>Free practice for the TOEFL iBT and IELTS Academic, with original material, timed mocks and an unofficial score estimate. Not affiliated with ETS or IELTS.</p>
+            <span class="work-go">Open the site &#8599;</span>
+          </span>
+        </a>
+
+        <article class="panel work-card work-card-compact" data-cat="game" data-reveal>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">3DS mod</span>
+              <span class="disc">In progress</span>
+            </span>
+            <h3>Pok&eacute;mon X Randomlocke Duo</h3>
+            <p>The sister project of Soul Esmeralda, for Pok&eacute;mon X: a randomizer, a plugin with gacha, shop, level cap and duels, and a server for two players.</p>
+          </span>
+        </article>
+
+        <article class="panel work-card work-card-compact" data-cat="game" data-reveal>
+          <span class="work-body">
+            <span class="disc-row">
+              <span class="disc disc-on">Fan game</span>
+              <span class="disc">Narrative</span>
+            </span>
+            <h3>Pok&eacute;mon Reminiscence</h3>
+            <p>A fan game in Pok&eacute;mon Essentials that grew from a randomizer into a story of detective cases, with a prologue and two cases built.</p>
+          </span>
+        </article>
+
+
 
 
       </div>
+    </div>
+  </section>
+
+  <section class="section ai-band" id="ai" data-chapter="AI">
+    <div class="wrap">
+      <a class="panel ai-band-card" href="ai.html" data-reveal>
+        <span class="label">How I work</span>
+        <span class="ai-band-title display">How I direct AI</span>
+        <span class="ai-band-text">The specs, permanent rules, phases and reviews behind every product above. I decide and check; the model writes the code.</span>
+        <span class="work-go">Read the method &rarr;</span>
+      </a>
     </div>
   </section>
 
@@ -235,5 +367,6 @@
 </main>
 
 <script src="site.js"></script>
+<script src="work-filter.js" defer></script>
 </body>
 </html>

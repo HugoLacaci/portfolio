@@ -1,0 +1,784 @@
+{
+  "slug": "_components",
+  "title": "Component gallery",
+  "description": "Internal gallery of the case-study components, rendered with sample data. Not linked from the site.",
+  "noindex": true,
+  "hero": {
+    "nav": "Hero",
+    "eyebrow": "Component gallery · Sample data",
+    "title": "TFT Lab",
+    "one_liner": "Sample hero. A self-updating static site for studying Teamfight Tactics: guides, a trainer with drills and puzzles, and a lab with a team planner and a fight simulator.",
+    "role": "Sample role line",
+    "dates": {
+      "start": "Sep 2026",
+      "start_iso": "2026-09-20",
+      "end": "Nov 2026",
+      "end_iso": "2026-11-27"
+    },
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "Zod",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "kind": "live",
+        "href": "https://hugolacaci.github.io/tft-lab/"
+      },
+      {
+        "kind": "download",
+        "href": null,
+        "note": "sample, no file"
+      },
+      {
+        "kind": "code",
+        "href": "https://github.com/HugoLacaci/tft-lab"
+      }
+    ],
+    "media": {
+      "frame": "browser",
+      "url": "hugolacaci.github.io/tft-lab/lab/board",
+      "video": "files/work/tft-lab/video/hero-loop.mp4",
+      "poster": "files/work/tft-lab/poster/hero-loop.webp",
+      "alt": "Looping clip: champions dragged onto the Team Planner board.",
+      "caption": "Hero loop: muted, starts when on screen, pauses off-screen. With reduced motion only the poster shows."
+    }
+  },
+  "sections": [
+    {
+      "id": "stats",
+      "nav": "Stats",
+      "label": "Component 01",
+      "title": "Stats",
+      "intro": "Verified figures only: every item must carry a source, or the build fails. These four are TFT Lab's, read from the repo on 2026-11-27.",
+      "blocks": [
+        {
+          "type": "stats",
+          "usage": "type: \"stats\" · items[]: value, suffix?, label, source",
+          "items": [
+            {
+              "value": "187",
+              "label": "commits",
+              "source": "`git log`, 2026-11-27"
+            },
+            {
+              "value": "165",
+              "label": "of them by the sync bot",
+              "source": "`git shortlog -sn`"
+            },
+            {
+              "value": "162",
+              "label": "scenario files",
+              "source": "`content/scenarios/**`"
+            },
+            {
+              "value": "6",
+              "suffix": "h",
+              "label": "between scheduled syncs",
+              "source": "`.github/workflows/sync-set.yml`"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "usage": "type: \"prose\" · title?, paragraphs[] (supports **bold**, `code`, [link](url))",
+          "title": "Prose block",
+          "paragraphs": [
+            "Sample paragraph. Body copy keeps the site's reading measure and muted colour, so long text sits calmly next to the media components.",
+            "A second sample paragraph with **bold**, `inline code` and [a link](https://hugolacaci.github.io/tft-lab/)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "annotated",
+      "nav": "Annotated",
+      "label": "Component 02",
+      "title": "Annotated media",
+      "intro": "Numbered hotspots placed in percentages. Tab to the first one, then arrow keys move between them, Enter opens, Escape closes. Below 720 px they turn into a numbered list under the image.",
+      "blocks": [
+        {
+          "type": "annotated",
+          "usage": "type: \"annotated\" · media, frame, url, hotspots[]: x, y, title, text",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/lab/board",
+          "media": {
+            "image": "files/work/tft-lab/img/lab-board-desktop-fold.webp",
+            "w": 1440,
+            "h": 900,
+            "alt": "TFT Lab Team Planner with an empty versus board and the champion list."
+          },
+          "hotspots": [
+            {
+              "x": 21.5,
+              "y": 30.3,
+              "title": "Mode and side",
+              "text": "Sample note. The Planner / Versus switch and which board you are editing."
+            },
+            {
+              "x": 18.5,
+              "y": 50,
+              "title": "Board summary",
+              "text": "Sample note. Unit count per side; the trait tracker fills in here as units land."
+            },
+            {
+              "x": 44.5,
+              "y": 54,
+              "title": "Two boards, one grid",
+              "text": "Sample note. Enemy rows above the line, yours below."
+            },
+            {
+              "x": 76,
+              "y": 66,
+              "title": "Champion list",
+              "text": "Sample note. Search, cost filters 1 to 5 and a trait filter above the roster."
+            },
+            {
+              "x": 83,
+              "y": 30.3,
+              "title": "Runs and simulate",
+              "text": "Sample note. Pick how many fights to run, then simulate."
+            }
+          ],
+          "caption": "Sample caption. Real capture of TFT Lab's Team Planner."
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "nav": "Chapters",
+      "label": "Component 03",
+      "title": "Chaptered video",
+      "intro": "Click a chapter to jump; the active one follows playback. Captions come from an optional .vtt track. Chapter times and text below come from the recording script's own log.",
+      "blocks": [
+        {
+          "type": "chaptered",
+          "usage": "type: \"chaptered\" · video, poster, captions?, chapters[]: t (s), title, text",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/trainer",
+          "video": "files/work/tft-lab/video/demo-drill.mp4",
+          "poster": "files/work/tft-lab/poster/demo-drill.webp",
+          "alt": "Demo: a positioning drill with a hint, a wrong placement and the drawn solution.",
+          "captions": {
+            "src": "files/work/tft-lab/video/demo-drill.en.vtt",
+            "lang": "en",
+            "label": "English"
+          },
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Open a drill",
+              "text": "Positioning drill: a 2-cost carry sits on the bench."
+            },
+            {
+              "t": 3.81,
+              "title": "Ask for a hint",
+              "text": "The hint nudges without giving the answer."
+            },
+            {
+              "t": 9.1,
+              "title": "Place the unit",
+              "text": "A wrong spot on purpose, to see the feedback."
+            },
+            {
+              "t": 15.75,
+              "title": "Submit",
+              "text": "Submit the answer."
+            },
+            {
+              "t": 21.14,
+              "title": "Solution drawn",
+              "text": "Correct placement drawn on the board, with the principle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "nav": "Compare",
+      "label": "Component 04",
+      "title": "Comparison",
+      "intro": "Two variants. Synced videos share one play/pause control and stay within a few frames of each other. The before/after slider is a native range input, so arrow keys, Home and End work.",
+      "blocks": [
+        {
+          "type": "compare-sync",
+          "usage": "type: \"compare-sync\" · left/right: label, video, poster",
+          "left": {
+            "label": "Player 1",
+            "video": "files/work/tft-lab/video/demo-puzzle.mp4",
+            "poster": "files/work/tft-lab/poster/demo-puzzle.webp"
+          },
+          "right": {
+            "label": "Player 2",
+            "video": "files/work/tft-lab/video/demo-search.mp4",
+            "poster": "files/work/tft-lab/poster/demo-search.webp"
+          },
+          "caption": "Sample pairing: two unrelated TFT Lab clips stand in for a split-screen recording."
+        },
+        {
+          "type": "before-after",
+          "usage": "type: \"before-after\" · before/after: image, alt, label · start (0-100)",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/trainer",
+          "w": 1440,
+          "h": 900,
+          "before": {
+            "image": "files/work/tft-lab/img/drill-before.webp",
+            "alt": "Drill before the move: the carry waits on the bench.",
+            "label": "Before"
+          },
+          "after": {
+            "image": "files/work/tft-lab/img/drill-after.webp",
+            "alt": "Drill after the move: the carry has been placed on the board.",
+            "label": "After"
+          },
+          "start": 50,
+          "caption": "Sample: two frames from the drill recording, before and after placing the unit."
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "nav": "Live demo",
+      "label": "Component 05",
+      "title": "Live demo embed",
+      "intro": "Poster first. The iframe is only created on click. If it does not load in time, or errors, a notice and an \"Open in new tab\" button replace it.",
+      "blocks": [
+        {
+          "type": "demo",
+          "usage": "type: \"demo\" · src, poster, url_label?, note?, timeout_ms?, aspect?",
+          "src": "https://hugolacaci.github.io/tft-lab/",
+          "title": "TFT Lab, live",
+          "poster": "files/work/tft-lab/img/home-desktop-fold.webp",
+          "note": "Loads the live site inside this frame.",
+          "aspect": "16 / 10"
+        },
+        {
+          "type": "demo",
+          "usage": "Same component with timeout_ms: 1, to preview the fallback state",
+          "src": "https://hugolacaci.github.io/tft-lab/",
+          "title": "TFT Lab, fallback preview",
+          "poster": "files/work/tft-lab/img/home-desktop-fold.webp",
+          "note": "Forced timeout: shows what a reader sees when embedding fails.",
+          "timeout_ms": 1,
+          "aspect": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "frames",
+      "nav": "Frames",
+      "label": "Component 06",
+      "title": "Device frames",
+      "intro": "Neutral frames, so a product's own palette never fights the portfolio's. The GBA screen scales by whole numbers only (240×160 at ×1 to ×4, pixelated), picking the largest that fits.",
+      "blocks": [
+        {
+          "type": "frames",
+          "usage": "type: \"frames\" · items[]: frame (browser | win11 | gba | none), url/title, media",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab",
+              "media": {
+                "image": "files/work/tft-lab/img/home-desktop-fold.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "TFT Lab home page."
+              },
+              "caption": "Browser frame."
+            },
+            {
+              "frame": "win11",
+              "title": "Sample app window",
+              "media": {
+                "image": "files/work/tft-lab/img/trainer-desktop-fold.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "Sample content: a web capture standing in for a desktop app."
+              },
+              "caption": "Windows 11 window. Sample content: a web capture stands in for a desktop app."
+            },
+            {
+              "frame": "gba",
+              "title": "GAME BOY ADVANCE",
+              "media": {
+                "image": "files/work/_sample/gba-placeholder.png",
+                "w": 240,
+                "h": 160,
+                "pixelated": true,
+                "alt": "Placeholder test pattern at the GBA's 240 by 160 resolution."
+              },
+              "caption": "GBA screen. Generated placeholder; no ROM capture yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "nav": "AI direction",
+      "label": "Component 07",
+      "title": "How I directed the AI",
+      "intro": "Process material sits on paper: mono type, riso-printed. Everything inside this block is sample text.",
+      "blocks": [
+        {
+          "type": "ai",
+          "usage": "type: \"ai\" · steps[], excerpts[]: quote, source, note · iterations[] · mistakes[]",
+          "title": "Sample: the method, in four moves",
+          "intro": "Sample intro. One or two sentences on how the work was split between me and the model.",
+          "steps": [
+            {
+              "name": "Spec",
+              "text": "Sample. What the product must do, for whom, and what is out of scope."
+            },
+            {
+              "name": "Permanent rules",
+              "text": "Sample. Constraints the model reads every session: data policy, style, what never to do."
+            },
+            {
+              "name": "Phases with exit criteria",
+              "text": "Sample. Small phases, each closed by a check that can fail."
+            },
+            {
+              "name": "Review and audit",
+              "text": "Sample. I read the diff, run the checks, and audit claims against sources."
+            }
+          ],
+          "excerpts": [
+            {
+              "quote": "Sample rule: every figure on a page points to a file, a commit or a measurement.",
+              "source": "docs/EXAMPLE.md:12 (sample)",
+              "note": "Sample note: why the rule is phrased as a hard constraint rather than a preference."
+            },
+            {
+              "quote": "Sample rule: a phase is done when its check passes, not when the code compiles.",
+              "source": "docs/EXAMPLE.md:40 (sample)",
+              "note": "Sample note: what went wrong before this line existed."
+            }
+          ],
+          "iterations": [
+            {
+              "title": "Sample iteration: prompt → result → correction → final",
+              "prompt": {
+                "code": "Sample prompt.\nAdd a filter by cost to the champion list.\nKeep the existing keyboard shortcuts."
+              },
+              "result": "Sample result: the filter works, but it resets the search box.",
+              "correction": {
+                "code": "Sample correction.\nThe filter must not clear the search.\nAdd a test that types, filters, and checks both."
+              },
+              "final": "Sample final: both persist, and the test guards it."
+            }
+          ],
+          "mistakes": [
+            {
+              "what": "Sample: the model used a value it had not read from the data.",
+              "caught": "Sample: a test comparing the page against the source file.",
+              "fix": "Sample: read it from the file; the test stays."
+            },
+            {
+              "what": "Sample: a scheduled job assumed something only true locally.",
+              "caught": "Sample: the first failed run of the job.",
+              "fix": "Sample: move the check to where it holds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "nav": "Timeline",
+      "label": "Component 08",
+      "title": "Process timeline",
+      "intro": "Milestones with dates. The first and last entries are TFT Lab's real first and latest commits; the two in between are samples.",
+      "blocks": [
+        {
+          "type": "timeline",
+          "usage": "type: \"timeline\" · items[]: date, iso?, title, text?, source?",
+          "items": [
+            {
+              "date": "2026-09-20",
+              "title": "First commit",
+              "source": "`9b5ef2e`"
+            },
+            {
+              "date": "2026-10",
+              "title": "Sample milestone",
+              "text": "Sample text for a mid-project milestone."
+            },
+            {
+              "date": "2026-11",
+              "title": "Sample milestone",
+              "text": "Sample text for a second milestone."
+            },
+            {
+              "date": "2026-11-27",
+              "title": "Curated content fixed for patch 18.7",
+              "text": "Latest commit at the time of writing.",
+              "source": "`c601fbc`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "nav": "Architecture",
+      "label": "Component 09",
+      "title": "Architecture diagram",
+      "intro": "Inline SVG from a JSON spec: nodes, arrows, thin lines, mono labels, theme colours. A real example: TFT Lab's update pipeline. Below 720 px an optional vertical layout replaces it, and a list version always sits under it.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "usage": "type: \"diagram\" · width, height, nodes[]: id, x, y, w, h, label, sub?, kind? · edges[]: from, to, label?, kind?",
+          "id": "tft-pipeline",
+          "title": "TFT Lab update pipeline",
+          "desc": "CommunityDragon and Riot patch notes feed a GitHub Action that runs every six hours. It runs the sync scripts, then validation and tests. A clean run on the same set commits and deploys to GitHub Pages; a validation error or a new set opens a pull request for human review; stale curated content opens an issue.",
+          "width": 1340,
+          "height": 430,
+          "min_width": 820,
+          "groups": [
+            {
+              "x": 10,
+              "y": 30,
+              "w": 230,
+              "h": 370,
+              "label": "SOURCES"
+            },
+            {
+              "x": 1112,
+              "y": 10,
+              "w": 218,
+              "h": 410,
+              "label": "OUTCOMES"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "cd",
+              "x": 30,
+              "y": 90,
+              "w": 190,
+              "h": 64,
+              "label": "CommunityDragon",
+              "sub": "set data",
+              "kind": "source"
+            },
+            {
+              "id": "rn",
+              "x": 30,
+              "y": 270,
+              "w": 190,
+              "h": 64,
+              "label": "Riot patch notes",
+              "sub": "patch text",
+              "kind": "source"
+            },
+            {
+              "id": "gha",
+              "x": 290,
+              "y": 180,
+              "w": 210,
+              "h": 64,
+              "label": "GitHub Action",
+              "sub": "scheduled · every 6 h"
+            },
+            {
+              "id": "sync",
+              "x": 545,
+              "y": 180,
+              "w": 190,
+              "h": 64,
+              "label": "sync scripts",
+              "sub": "scripts/sync-*.ts"
+            },
+            {
+              "id": "val",
+              "x": 780,
+              "y": 180,
+              "w": 180,
+              "h": 64,
+              "label": "validate + tests"
+            },
+            {
+              "id": "ok",
+              "x": 1130,
+              "y": 50,
+              "w": 190,
+              "h": 64,
+              "label": "commit + deploy",
+              "sub": "GitHub Pages",
+              "kind": "ok"
+            },
+            {
+              "id": "pr",
+              "x": 1130,
+              "y": 180,
+              "w": 190,
+              "h": 64,
+              "label": "open PR",
+              "sub": "human review",
+              "kind": "review"
+            },
+            {
+              "id": "issue",
+              "x": 1130,
+              "y": 310,
+              "w": 190,
+              "h": 64,
+              "label": "open issue",
+              "sub": "for a human",
+              "kind": "issue"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cd",
+              "to": "gha",
+              "elbow_x": 255
+            },
+            {
+              "from": "rn",
+              "to": "gha",
+              "elbow_x": 255
+            },
+            {
+              "from": "gha",
+              "to": "sync"
+            },
+            {
+              "from": "sync",
+              "to": "val"
+            },
+            {
+              "from": "val",
+              "to": "ok",
+              "kind": "ok",
+              "elbow_x": 990,
+              "label": "same set\n& clean",
+              "label_at": [
+                1060,
+                60
+              ]
+            },
+            {
+              "from": "val",
+              "to": "pr",
+              "kind": "review",
+              "label": "validation error\nor new set",
+              "label_at": [
+                1060,
+                186
+              ]
+            },
+            {
+              "from": "val",
+              "to": "issue",
+              "kind": "issue",
+              "elbow_x": 990,
+              "label": "curated\ncontent stale",
+              "label_at": [
+                1060,
+                318
+              ]
+            }
+          ],
+          "legend": [
+            [
+              "ok",
+              "ships on its own"
+            ],
+            [
+              "review",
+              "waits for me"
+            ],
+            [
+              "issue",
+              "flags for me"
+            ]
+          ],
+          "caption": "Source: `.github/workflows/sync-set.yml` and `deploy.yml` in the TFT Lab repo.",
+          "narrow": {
+            "width": 360,
+            "height": 760,
+            "groups": [
+              {
+                "x": 0,
+                "y": 8,
+                "w": 360,
+                "h": 104,
+                "label": "SOURCES"
+              },
+              {
+                "x": 140,
+                "y": 448,
+                "w": 220,
+                "h": 306,
+                "label": "OUTCOMES"
+              }
+            ],
+            "nodes": {
+              "cd": [
+                10,
+                40,
+                165,
+                60
+              ],
+              "rn": [
+                185,
+                40,
+                165,
+                60
+              ],
+              "gha": [
+                70,
+                150,
+                220,
+                60
+              ],
+              "sync": [
+                70,
+                250,
+                220,
+                60
+              ],
+              "val": [
+                70,
+                350,
+                220,
+                56
+              ],
+              "ok": [
+                150,
+                480,
+                200,
+                60
+              ],
+              "pr": [
+                150,
+                580,
+                200,
+                60
+              ],
+              "issue": [
+                150,
+                680,
+                200,
+                60
+              ]
+            },
+            "edges": [
+              {
+                "from": "cd",
+                "to": "gha",
+                "from_side": "bottom",
+                "to_side": "top",
+                "elbow_y": 128
+              },
+              {
+                "from": "rn",
+                "to": "gha",
+                "from_side": "bottom",
+                "to_side": "top",
+                "elbow_y": 128
+              },
+              {
+                "from": "gha",
+                "to": "sync",
+                "from_side": "bottom",
+                "to_side": "top"
+              },
+              {
+                "from": "sync",
+                "to": "val",
+                "from_side": "bottom",
+                "to_side": "top"
+              },
+              {
+                "from": "val",
+                "to": "ok",
+                "from_side": "bottom",
+                "to_side": "left",
+                "via": [
+                  [
+                    180,
+                    428
+                  ],
+                  [
+                    22,
+                    428
+                  ],
+                  [
+                    22,
+                    510
+                  ]
+                ],
+                "label_at": [
+                  84,
+                  486
+                ]
+              },
+              {
+                "from": "val",
+                "to": "pr",
+                "from_side": "bottom",
+                "to_side": "left",
+                "via": [
+                  [
+                    180,
+                    428
+                  ],
+                  [
+                    22,
+                    428
+                  ],
+                  [
+                    22,
+                    610
+                  ]
+                ],
+                "label_at": [
+                  84,
+                  586
+                ]
+              },
+              {
+                "from": "val",
+                "to": "issue",
+                "from_side": "bottom",
+                "to_side": "left",
+                "via": [
+                  [
+                    180,
+                    428
+                  ],
+                  [
+                    22,
+                    428
+                  ],
+                  [
+                    22,
+                    710
+                  ]
+                ],
+                "label_at": [
+                  84,
+                  686
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "next": {
+    "slug": "tft-set",
+    "previous": "beyond-the-health-bar"
+  }
+}

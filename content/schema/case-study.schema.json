@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hugolacaci.github.io/schema/case-study.schema.json",
+  "title": "Case study page",
+  "description": "One file per project in content/work/<slug>.json, built into docs/work/<slug>.html by tools/build_case_studies.py. Media paths are relative to docs/ (e.g. files/work/<slug>/img/x.webp); full URLs pass through. Text fields accept **bold**, `code` and [text](url).",
+  "type": "object",
+  "required": ["slug", "title", "hero"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^_?[a-z0-9-]+$", "description": "Must match the file name. Must not collide with a page owned by build_work_pages.py." },
+    "title": { "type": "string", "description": "Document <title>; also the hero title unless hero.title is set." },
+    "description": { "type": "string", "description": "Meta description (first 180 chars). Defaults to hero.one_liner." },
+    "noindex": { "type": "boolean", "default": false },
+    "share_image": { "type": "string", "description": "docs/-relative path for og:image. Defaults to the site share card." },
+    "scripts": { "type": "array", "items": { "type": "string" }, "description": "Extra scripts loaded after components.js." },
+    "hero": { "$ref": "#/$defs/hero" },
+    "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "next": {
+      "description": "Next project footer. A slug (case study or existing page, e.g. tft-set, play.html) or an object.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object", "required": ["slug"], "properties": { "slug": { "type": "string" }, "previous": { "type": "string" } } }
+      ]
+    }
+  },
+  "$defs": {
+    "media": {
+      "type": "object",
+      "description": "An image or a video. Images: image, alt, w, h, pixelated?. Videos: video, poster, alt.",
+      "properties": {
+        "image": { "type": "string" }, "video": { "type": "string" }, "poster": { "type": "string" },
+        "alt": { "type": "string" }, "w": { "type": "integer" }, "h": { "type": "integer" },
+        "pixelated": { "type": "boolean" }
+      }
+    },
+    "frameOpts": {
+      "type": "object",
+      "properties": {
+        "frame": { "enum": ["browser", "win11", "gba", "none"], "default": "browser" },
+        "url": { "type": "string", "description": "Shown in the browser frame's address bar." },
+        "title": { "type": "string", "description": "Window title (win11) or bezel label (gba)." },
+        "scale": { "description": "gba only: 'auto' (x1-x3 by width) or a fixed integer 1-4.", "oneOf": [{ "const": "auto" }, { "type": "integer", "minimum": 1, "maximum": 4 }] }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": ["one_liner"],
+      "properties": {
+        "title": { "type": "string" },
+        "eyebrow": { "type": "string" },
+        "nav": { "type": "string", "default": "Top", "description": "Rail label for the hero." },
+        "one_liner": { "type": "string" },
+        "role": { "type": "string" },
+        "dates": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "object", "required": ["start"], "properties": { "start": { "type": "string" }, "start_iso": { "type": "string" }, "end": { "type": "string" }, "end_iso": { "type": "string" } } }
+          ]
+        },
+        "facts": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }] }, "description": "Extra [label, value] pairs next to Role and Dates." },
+        "stack": { "type": "array", "items": { "type": "string" } },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["live", "download", "code"] },
+              "href": { "type": ["string", "null"], "description": "null renders a disabled button with 'note'." },
+              "label": { "type": "string" }, "size": { "type": "string" }, "note": { "type": "string" }
+            }
+          }
+        },
+        "media": {
+          "allOf": [{ "$ref": "#/$defs/media" }, { "$ref": "#/$defs/frameOpts" }],
+          "properties": { "caption": { "type": "string" } },
+          "description": "A video here becomes the muted hero loop (needs poster)."
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string" }, "nav": { "type": "string" }, "label": { "type": "string" },
+        "title": { "type": "string" }, "intro": { "type": "string" },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["prose", "stats", "annotated", "chaptered", "compare-sync", "before-after", "demo", "frame", "frames", "ai", "timeline", "diagram", "html"] },
+        "usage": { "type": "string", "description": "Gallery only: a mono note shown above the block." },
+        "caption": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "prose" } } }, "then": { "required": ["paragraphs"], "properties": { "title": { "type": "string" }, "paragraphs": { "type": "array", "items": { "type": "string" } } } } },
+        { "if": { "properties": { "type": { "const": "stats" } } }, "then": { "required": ["items"], "properties": { "note": { "type": "string" }, "items": { "type": "array", "items": { "type": "object", "required": ["value", "label", "source"], "properties": { "value": { "type": "string" }, "suffix": { "type": "string" }, "label": { "type": "string" }, "source": { "type": "string", "description": "Required: where the figure was verified." }, "count": { "type": "boolean", "default": true } } } } } } },
+        { "if": { "properties": { "type": { "const": "annotated" } } }, "then": { "required": ["media", "hotspots"], "properties": { "media": { "$ref": "#/$defs/media" }, "hotspots": { "type": "array", "items": { "type": "object", "required": ["x", "y", "title"], "properties": { "x": { "type": "number", "minimum": 0, "maximum": 100 }, "y": { "type": "number", "minimum": 0, "maximum": 100 }, "title": { "type": "string" }, "text": { "type": "string" } } } } } } },
+        { "if": { "properties": { "type": { "const": "chaptered" } } }, "then": { "required": ["video", "chapters"], "properties": { "video": { "type": "string" }, "poster": { "type": "string" }, "alt": { "type": "string" }, "captions": { "type": "object", "required": ["src"], "properties": { "src": { "type": "string" }, "lang": { "type": "string" }, "label": { "type": "string" } } }, "chapters": { "type": "array", "items": { "type": "object", "required": ["t", "title"], "properties": { "t": { "type": "number", "description": "Seconds." }, "title": { "type": "string" }, "text": { "type": "string" } } } } } } },
+        { "if": { "properties": { "type": { "const": "compare-sync" } } }, "then": { "required": ["left", "right"], "properties": { "left": { "type": "object", "required": ["video"], "properties": { "label": { "type": "string" }, "video": { "type": "string" }, "poster": { "type": "string" } } }, "right": { "type": "object", "required": ["video"] } } } },
+        { "if": { "properties": { "type": { "const": "before-after" } } }, "then": { "required": ["before", "after"], "properties": { "before": { "type": "object", "required": ["image"] }, "after": { "type": "object", "required": ["image"] }, "w": { "type": "integer" }, "h": { "type": "integer" }, "start": { "type": "integer", "minimum": 0, "maximum": 100 }, "label": { "type": "string" } } } },
+        { "if": { "properties": { "type": { "const": "demo" } } }, "then": { "required": ["src"], "properties": { "src": { "type": "string" }, "title": { "type": "string" }, "poster": { "type": "string" }, "url_label": { "type": "string" }, "note": { "type": "string" }, "timeout_ms": { "type": "integer", "default": 12000 }, "aspect": { "type": "string", "default": "16 / 10" } } } },
+        { "if": { "properties": { "type": { "const": "frame" } } }, "then": { "required": ["media"] } },
+        { "if": { "properties": { "type": { "const": "frames" } } }, "then": { "required": ["items"] } },
+        { "if": { "properties": { "type": { "const": "ai" } } }, "then": { "properties": {
+          "kicker": { "type": "string" }, "title": { "type": "string" }, "intro": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "text": { "type": "string" } } } },
+          "excerpts": { "type": "array", "items": { "type": "object", "required": ["quote", "source"], "properties": { "quote": { "type": "string", "description": "Verbatim." }, "source": { "type": "string", "description": "path:line" }, "note": { "type": "string" } } } },
+          "iterations": { "type": "array", "items": { "type": "object", "properties": { "title": { "type": "string" }, "prompt": {}, "result": {}, "correction": {}, "final": {} }, "description": "Each step is a string or {text?, code?, image?, alt?}." } },
+          "mistakes": { "type": "array", "items": { "type": "object", "required": ["what"], "properties": { "what": { "type": "string" }, "caught": { "type": "string" }, "fix": { "type": "string" }, "source": { "type": "string" } } } }
+        } } },
+        { "if": { "properties": { "type": { "const": "timeline" } } }, "then": { "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "object", "required": ["date", "title"], "properties": { "date": { "type": "string" }, "iso": { "type": "string" }, "title": { "type": "string" }, "text": { "type": "string" }, "source": { "type": "string" } } } } } } },
+        { "if": { "properties": { "type": { "const": "diagram" } } }, "then": { "required": ["width", "height", "nodes"], "properties": {
+          "id": { "type": "string" }, "title": { "type": "string" }, "desc": { "type": "string" },
+          "width": { "type": "integer" }, "height": { "type": "integer" }, "min_width": { "type": "integer", "default": 760 },
+          "groups": { "type": "array", "items": { "type": "object", "required": ["x", "y", "w", "h"], "properties": { "label": { "type": "string" } } } },
+          "nodes": { "type": "array", "items": { "type": "object", "required": ["id", "x", "y", "w", "h", "label"], "properties": { "sub": { "type": "string" }, "kind": { "enum": ["default", "source", "ok", "review", "issue"] } } } },
+          "edges": { "type": "array", "items": { "type": "object", "required": ["from", "to"], "properties": { "kind": { "enum": ["default", "ok", "review", "issue"] }, "label": { "type": "string", "description": "\\n breaks lines." }, "label_at": { "type": "array" }, "from_side": { "enum": ["left", "right", "top", "bottom"] }, "to_side": { "enum": ["left", "right", "top", "bottom"] }, "elbow_x": { "type": "number" }, "elbow_y": { "type": "number" }, "via": { "type": "array" } } } },
+          "legend": { "type": "array", "items": { "type": "array" } },
+          "text_alternative": { "type": "array", "items": { "type": "string" } },
+          "narrow": { "type": "object", "required": ["width", "height"], "description": "Optional layout for < 720 px: nodes {id: [x,y,w,h]}, edges overrides matched by from/to, groups." }
+        } } },
+        { "if": { "properties": { "type": { "const": "html" } } }, "then": { "required": ["html"], "properties": { "html": { "type": "string", "description": "Escape hatch, inserted raw." } } } }
+      ]
+    }
+  }
+}

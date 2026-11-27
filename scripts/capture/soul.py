@@ -8,8 +8,10 @@ def pids():
         capture_output=True, text=True).stdout
     d = {}
     for l in out.splitlines():
-        if '|' in l:
-            pid, cl = l.split('|', 1); d['p1' if r'\p1\lua' in cl else 'p2'] = int(pid)
+        if '|' not in l: continue
+        pid, cl = l.split('|', 1)
+        for k in ('p1', 'p2', 's1', 's2'):
+            if (chr(92) + k + chr(92) + 'lua') in cl or (chr(92) + k + chr(92) + 'driver') in cl: d[k] = int(pid)
     return d
 def hwnds():
     d = {}
@@ -35,3 +37,10 @@ def view(tag, scale=0.6):
     W.shot(SPD + rf'\{tag}.full.png', 270, 290, 1580, 560)
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',SPD+rf'\{tag}.full.png','-vf',f'scale=iw*{scale}:-1',SPD+rf'\{tag}.png'])
     return SPD + rf'\{tag}.png'
+def waitmark(tag, players=('p1', 'p2'), timeout=90):
+    """Block until every player's driver.log contains 'say <tag>' (frame-accurate sync, independent of emulator speed)."""
+    t = time.time()
+    while time.time() - t < timeout:
+        if all(('say ' + tag) in open(rf'{RUN}\{p}\driver.log', encoding='utf-8', errors='ignore').read()[-4000:] for p in players): return True
+        time.sleep(0.1)
+    return False

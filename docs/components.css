@@ -1108,3 +1108,34 @@
 }
 .cs-ch-static{ cursor: default; }
 .cs-ch-static:hover{ background: transparent; }
+
+/* ---------- Fixes after the first case studies ---------- */
+.frame-win-bare{ border-radius: 9px; overflow: hidden; }
+.frame-win-bare .frame-body{ border-top: 0; }
+.cs-stats{ grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.cs-stat{ min-width: 0; }
+.cs-stat-src{ overflow-wrap: anywhere; }
+/* Symbols such as ⏸ ✓ → come from the system symbol font, drawn as text, not emoji */
+.cs-paper, .cs-ai{ font-variant-emoji: text; }
+.cs-paper code, .cs-ai code, .cs-quote{ font-family: var(--mono), 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif; }
+
+/* Placeholder with a real still: the still stays readable, the badge goes to a corner */
+.cs-vph:has(.cs-vph-still){
+  place-items: end start;
+  align-content: end;
+  padding: var(--s4);
+}
+.cs-vph:has(.cs-vph-still) .cs-vph-still{ opacity: 1; filter: none; }
+.cs-vph:has(.cs-vph-still) .cs-vph-label{ display: none; }
+.cs-vph:has(.cs-vph-still) .cs-vph-badge{
+  padding: 6px 12px;
+  font-size: 12px;
+  box-shadow: 0 4px 18px rgba(11,7,16,.45);
+}
+/* Grid children default to min-width:auto and push the page wider on phones */
+.cs-chaptered-grid > *, .cs-sync-grid > *{ min-width: 0; }
+.cs-chaptered-player .frame, .cs-chaptered-player video{ max-width: 100%; }
+/* Stat numbers size to their own column, so "3,486" never runs into the next one */
+.cs-stat{ container-type: inline-size; }
+.cs-stat-value{ font-size: clamp(36px, 30cqi, 84px); white-space: nowrap; }
+.frame-bar{ min-width: 0; }

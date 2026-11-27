@@ -36,6 +36,7 @@
       "type": "object",
       "properties": {
         "frame": { "enum": ["browser", "win11", "gba", "none"], "default": "browser" },
+        "bare": { "type": "boolean", "description": "win11 only: the capture already shows the app title bar, so no bar is drawn." },
         "url": { "type": "string", "description": "Shown in the browser frame's address bar." },
         "title": { "type": "string", "description": "Window title (win11) or bezel label (gba)." },
         "scale": { "description": "gba only: 'auto' (x1-x3 by width) or a fixed integer 1-4.", "oneOf": [{ "const": "auto" }, { "type": "integer", "minimum": 1, "maximum": 4 }] }

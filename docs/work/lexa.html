@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexa · Hugo Lacaci Torres</title>
+<meta name="description" content="Lexa is a floating English-Spanish translator for Windows. It translates the text you select in any app, and it never gets in the way. Case study: design, routing between engines a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lexa · Hugo Lacaci Torres">
+<meta property="og:description" content="Lexa is a floating English-Spanish translator for Windows. It translates the text you select in any app, and it never gets in the way. Case study: design, routing between engines a">
+<meta property="og:url" content="https://hugolacaci.github.io/work/lexa.html">
+<meta property="og:image" content="https://hugolacaci.github.io/files/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugo Lacaci, Game Designer. Eight projects.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0710">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0710'/><circle cx='13' cy='16' r='9' fill='%23FF3D57'/><circle cx='20' cy='16' r='9' fill='%237C4DFF' fill-opacity='.8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../components.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-screen" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-mark" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Lacaci</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a href="../play.html">Play</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+  <span class="nav-progress" aria-hidden="true"></span>
+</nav>
+
+<nav class="rail" aria-label="Page sections"></nav>
+
+<main class="shell">
+
+  <header class="cs-hero" id="top" data-chapter="Top">
+    <canvas class="page-head-scope" data-seed="lexa" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <a class="backlink" href="../index.html#work">← All work</a>
+      <div class="cs-hero-grid">
+        <div class="cs-hero-text">
+          <p class="label">Case study · Desktop app</p>
+          <h1 class="display page-title cs-title"><span class="misprint" data-text="Lexa">Lexa</span></h1>
+          <p class="lead">A floating English to Spanish translator for Windows. Select text in any app, press Ctrl+Alt+T, read it in a serif that feels like Windows 11. It never hides itself.</p>
+        </div>
+        <div class="cs-hero-meta">
+          <dl class="cs-facts">
+            <div><dt>Role</dt><dd>Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</dd></div>
+            <div><dt>Dates</dt><dd>27 Nov 2026 (based on file dates)</dd></div>
+            <div><dt>Platform</dt><dd>Windows 11, desktop</dd></div>
+            <div><dt>Status</dt><dd>Installer built, not published</dd></div>
+          </dl>
+          <ul class="cs-stack" aria-label="Stack">
+            <li class="disc">Tauri 2</li><li class="disc">Svelte 5</li><li class="disc">SvelteKit</li><li class="disc">TypeScript</li><li class="disc">Rust</li><li class="disc">SQLite</li><li class="disc">Windows Credential Manager</li><li class="disc">Ollama</li>
+          </ul>
+          <div class="btn-row cs-hero-links"><span class="btn btn-idle"><span>Download: coming soon · 3.5 MB · The Windows installer exists but is not published yet.</span></span></div>
+        </div>
+      </div>
+      <div class="cs-hero-media" data-reveal>
+        <div class="frame frame-win frame-win-bare"><div class="frame-body"><div class="cs-vph" role="img" aria-label="Video coming soon: Lexa in Full mode: an English sentence on the left, its Spanish translation in the middle, and a word card for &quot;budget&quot; on the right." style="aspect-ratio:16/10"><img class="cs-vph-still" src="../files/work/lexa/poster/word-card.webp" alt="" loading="lazy" decoding="async"><span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span><span class="cs-vph-label">Lexa in Full mode: an English sentence on the left, its Spanish translation in the middle, and a word card for &quot;budget&quot; on the right.</span></div></div></div>
+        <p class="figure-caption cs-caption">Full mode with a word card open. The interface is in Spanish; the text being translated is English. The translation came from a local model (Ollama), not from DeepL.</p>
+      </div>
+    </div>
+  </header>
+  <nav class="cs-secnav" aria-label="On this page" data-secnav>
+    <div class="wrap"><ol class="cs-secnav-list"><li><a href="#summary">In short</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#process">Process</a></li><li><a href="#tour">Product tour</a></li><li><a href="#built">How it was built</a></li><li><a href="#ai">AI direction</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#links">Links</a></li></ol></div>
+  </nav>
+  <section class="section cs-section" id="summary" data-chapter="In short">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">01</p>
+          <h2 class="cs-h2">In short</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>What it is.</strong> A desktop translator between English and Spanish for Windows. The window floats on top of your work, like PureRef does for reference images, and it has three sizes: Mini, Compact and Full.</p>
+<p><strong>Who it is for.</strong> Spanish speakers who work in English: projects, management, consulting. I built it for myself, and the owner&#x27;s own machine, a local model and a Windows 11 desktop, shaped every decision.</p>
+<p><strong>The problem.</strong> Translating in a business setting usually means leaving the app you are in, pasting text into a website and pasting the result back. I wanted the translation to come to the text, not the other way round.</p>
+<p><strong>My role.</strong> Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</p>
+<p><strong>Status.</strong> Working, with an installer built on my machine. It is not published anywhere yet, so the download button below is disabled. The code is not public either.</p>
+</div>
+<div class="cs-stats" data-reveal>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="3" data-dec="0">3</span></p><p class="cs-stat-label">window sizes: Mini, Compact, Full</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>CLAUDE.md:31</code> (Layout) and <code>src/lib/components/TitleBar.svelte:24-26</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="3" data-dec="0">3</span></p><p class="cs-stat-label">translation engines: DeepL, local LLM, MyMemory</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>src-tauri/src/providers/auto.rs:12-17</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="19" data-dec="0">19</span></p><p class="cs-stat-label">test inputs in the eval bank: 15 sentences, 4 words</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>src-tauri/src/providers/eval_live.rs:17-33</code> and <code>:60-65</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num">3.5<span class="suffix"> MB</span></p><p class="cs-stat-label">installer size, built but unpublished</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>src-tauri/target/release/bundle/nsis/Lexa_0.1.0_x64-setup.exe</code>, 3,475,285 bytes</p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="3182" data-dec="0">3182</span></p><p class="cs-stat-label">lines of Rust, plus 5065 of front-end code</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>wc -l</code> over <code>src-tauri/src/<strong>/*.rs</code> and <code>src/</strong></code>, 2026-11-28</p></div>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="challenge" data-chapter="Challenge">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">02</p>
+          <h2 class="cs-h2">The challenge</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p>A translator is a tool you use for a few seconds, many times a day, in the middle of something else. So the main design problem was not what to show. It was what to <strong>never do</strong>: never steal the window you are working in, never hide when you click away, never leave your clipboard changed.</p>
+<p>The second problem was quality. A generic translation of &quot;let&#x27;s circle back&quot; or &quot;we&#x27;re over budget and the client wants a sync&quot; is wrong in a meeting. The text had to come out in a professional register, in Spanish from Spain, without stiff or archaic words.</p>
+<p>The third one was cost and privacy. A good model can run locally and send nothing out. A cloud engine such as DeepL can be better on whole sentences but sends the text away and has a monthly quota. I needed the app to choose between them without asking.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="process" data-chapter="Process">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">03</p>
+          <h2 class="cs-h2">Creative process</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">There is no git history for this project: I keep it as a local folder. What I can show is the spec rules, the phase list and the notes I left in <code>CLAUDE.md</code>.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">From idea to spec</h3>
+<p>I gave Claude Code the full spec in the first session. <code>CLAUDE.md</code> keeps the working rules it came with: phases, checkpoints, minimal replies and targeted edits. The file also holds the interfaces between Rust and TypeScript, so both sides agree on names before any code exists.</p>
+<p>I chose a floating window because a translator should sit next to the work, not replace it. The three sizes are chosen by the window&#x27;s real size, not by a setting: under 120 px high it is a bar, under 560 px wide it is compact, and above that it is full. Ctrl+1, Ctrl+2 and Ctrl+3 jump between the presets.</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Decisions and why</h3>
+<p><strong>The window never hides on its own.</strong> Not on blur, not on Esc. If a window disappears, you have to remember a shortcut to find it again. Esc only closes panels inside the app. A &quot;dim on blur&quot; option exists, but it only makes the window less opaque and it is off by default.</p>
+<p><strong>One click only places the cursor.</strong> A single click in the source text does not open the word card, because that would get in the way of editing. The card opens with a double click or Ctrl+click.</p>
+<p><strong>Serif for the result, system font for the interface.</strong> Translations and alternatives are set in Source Serif 4, so they read like text and not like controls. The interface uses Segoe UI Variable, the Windows 11 font. The window uses Mica, and Lexa asks Windows for the accent colour.</p>
+<p><strong>Database in Rust, not a plugin.</strong> I chose <code>rusqlite</code> over the Tauri SQL plugin to keep it lighter. The cache and history live on the Rust side. API keys go to the Windows Credential Manager, never to a settings file.</p>
+<p><strong>Private by default.</strong> The online fallback is off by default. If a word card or a translation would send text to MyMemory, it only does so with my permission or when I press a button.</p>
+</div>
+<ol class="cs-timeline" data-reveal>
+<li class="cs-tl-item"><p class="cs-tl-date num">27 Nov 2026</p><div class="cs-tl-body"><p class="cs-tl-title">All source files modified on this day</p><p class="cs-tl-text">Based on file dates: 56 source files, between 17:30 and 19:30. These may come from copying the folder, so I do not read this as the real build time. There are no commits.</p><p class="cs-tl-src">File modification times under <code>src/</code> and <code>src-tauri/src/</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num">Phase 1</p><div class="cs-tl-body"><p class="cs-tl-title">Window, tray, theme and Mica</p><p class="cs-tl-text">Toggle rule: if the window is visible and focused it minimises, otherwise it shows.</p><p class="cs-tl-src"><code>CLAUDE.md:34</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num">Phase 2</p><div class="cs-tl-body"><p class="cs-tl-title">Engines, cache, keyring</p><p class="cs-tl-text">11 tests passing. Real HTTP calls were still untested at that point.</p><p class="cs-tl-src"><code>CLAUDE.md:35</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num">Phases 3 and 4</p><div class="cs-tl-body"><p class="cs-tl-title">Adaptive UI, then word card</p><p class="cs-tl-text">I tried the connected app myself: move, pin, minimise and the shortcut all worked.</p><p class="cs-tl-src"><code>CLAUDE.md:36-37, 39</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num">Phase 5</p><div class="cs-tl-body"><p class="cs-tl-title">History, settings, translate-selection shortcut</p><p class="cs-tl-text">Marked with a checkpoint: waiting for my test.</p><p class="cs-tl-src"><code>CLAUDE.md:39</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num">Phase 6</p><div class="cs-tl-body"><p class="cs-tl-title">Polish, glossary, prompts, installer</p><p class="cs-tl-text">Prompts rewritten and checked against the eval bank. NSIS installer built for the current user, no admin rights.</p><p class="cs-tl-src"><code>CLAUDE.md:40</code></p></div></li>
+</ol>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">What I left out or changed</h3>
+<p>Two ideas are still open in <code>CLAUDE.md</code>: a floating panel for Bar mode as a second Tauri window, and using DeepL&#x27;s own glossaries (<code>CLAUDE.md:42</code>).</p>
+<p>The default shortcut Ctrl+Alt+Space was already taken by another app on my PC. Both global shortcuts are now settings, with Ctrl+Alt+Space and Ctrl+Alt+T as defaults (<code>src-tauri/src/window.rs:11-12</code>).</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="tour" data-chapter="Product tour">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">04</p>
+          <h2 class="cs-h2">Product tour</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">The captures show the interface in Spanish. The engine line under each translation reads &quot;LLM local · caché · Local · no sale de este equipo&quot;: every translation here came from a local model through Ollama. No DeepL key was used in any capture. Videos are not recorded yet.</p>
+      <div class="cs-blocks">
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-win frame-win-bare"><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/lexa/img/business-mode.webp" alt="Lexa in Full mode with Business selected. The English source sentence is on the left, the Spanish translation in the middle, and four alternatives on the right." width="1056" height="668" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-pin-1" aria-expanded="false" aria-controls="annot-note-1" style="--x:85%;--y:3%" aria-label="Hotspot 1: Three sizes"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-pin-2" aria-expanded="false" aria-controls="annot-note-2" style="--x:30%;--y:94%" aria-label="Hotspot 2: Quiet hints"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-pin-3" aria-expanded="false" aria-controls="annot-note-3" style="--x:53%;--y:88%" aria-label="Hotspot 3: Where it ran"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-pin-4" aria-expanded="false" aria-controls="annot-note-4" style="--x:62%;--y:93.5%" aria-label="Hotspot 4: Register"><span aria-hidden="true">4</span></button><button class="cs-pin" type="button" id="annot-pin-5" aria-expanded="false" aria-controls="annot-note-5" style="--x:82%;--y:22%" aria-label="Hotspot 5: Four alternatives"><span aria-hidden="true">5</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-note-1" data-pin="annot-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Three sizes</p><p>Mini, Compact and Full, also on Ctrl+1, Ctrl+2 and Ctrl+3. Next to them, pin and minimise. Close sends Lexa to the tray or quits, depending on a setting.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-2" data-pin="annot-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Quiet hints</p><p>A single line of hints under the source: Enter translates now, Shift+Enter adds a line, double click on a word opens its card.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-3" data-pin="annot-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">Where it ran</p><p>&quot;LLM local · caché · Local · no sale de este equipo&quot;: local model, answer came from the cache, nothing left the PC.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-4" data-pin="annot-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">Register</p><p>Auto, Formal, Informal or Business. Business tells the model to use corporate and project-management vocabulary.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-5" data-pin="annot-pin-5"><span class="cs-note-num" aria-hidden="true">5</span><div class="cs-note-body"><p class="cs-note-title">Four alternatives</p><p>Neutral, formal, colloquial and business, all with the same meaning. They are fetched lazily, only when you ask for them, which saves DeepL quota.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">Full mode, Business register, English to Spanish.</figcaption></figure>
+<figure class="cs-ba-fig" data-reveal><div class="frame frame-win frame-win-bare"><div class="frame-body"><div class="cs-ba" data-before-after style="--pos:50%"><img class="cs-ba-after" src="../files/work/lexa/img/business-mode.webp" alt="The same sentence translated with the Business register: Necesitamos alinear el presupuesto." width="1056" height="668" loading="lazy" decoding="async"><div class="cs-ba-before"><img src="../files/work/lexa/img/business-informal.webp" alt="The sentence translated with the Informal register: Tenemos que ponernos de acuerdo con el presupuesto." width="1056" height="668" loading="lazy" decoding="async"></div><span class="cs-tag cs-ba-tag is-before" aria-hidden="true">Informal</span><span class="cs-tag cs-ba-tag is-after" aria-hidden="true">Business</span><span class="cs-ba-line" aria-hidden="true"></span><span class="cs-ba-knob" aria-hidden="true"></span><input class="cs-ba-range" id="ba" type="range" min="0" max="100" step="1" value="50" aria-label="Compare the Informal and Business registers"></div></div></div><figcaption class="figure-caption cs-caption">The same English sentence, two registers. Informal gives &quot;Tenemos que ponernos de acuerdo con el presupuesto&quot;; Business gives &quot;Necesitamos alinear el presupuesto&quot;. Drag the handle.</figcaption></figure>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-win frame-win-bare"><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/lexa/img/word-card.webp" alt="The word card for budget, with its pronunciation, the sense that fits the sentence and other senses." width="1056" height="668" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-2-pin-1" aria-expanded="false" aria-controls="annot-2-note-1" style="--x:25%;--y:16%" aria-label="Hotspot 1: Pick a word"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-2-pin-2" aria-expanded="false" aria-controls="annot-2-note-2" style="--x:80%;--y:16%" aria-label="Hotspot 2: Headword and IPA"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-2-pin-3" aria-expanded="false" aria-controls="annot-2-note-3" style="--x:82%;--y:42%" aria-label="Hotspot 3: In this context"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-2-pin-4" aria-expanded="false" aria-controls="annot-2-note-4" style="--x:80%;--y:80%" aria-label="Hotspot 4: Other senses"><span aria-hidden="true">4</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-2-note-1" data-pin="annot-2-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Pick a word</p><p>Double click or Ctrl+click a word in the source. A single click only moves the cursor, so editing is not interrupted.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-2" data-pin="annot-2-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Headword and IPA</p><p>Dictionary form, pronunciation and parts of speech, written by the model as JSON and checked by the app.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-3" data-pin="annot-2-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">In this context</p><p>The model also says which sense fits the sentence you selected from. Here, &quot;presupuesto&quot;, tagged business.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-4" data-pin="annot-2-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">Other senses</p><p>Each sense has a short definition and an example in both languages.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">Word card in context. Only the local model makes cards; the online dictionary is a fallback that is off by default.</figcaption></figure>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-win frame-win-bare"><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/lexa/img/uk-vs-us.webp" alt="Spanish to English translation with a panel that shows the British and American versions side by side, and four alternatives on the right." width="1056" height="668" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-3-pin-1" aria-expanded="false" aria-controls="annot-3-note-1" style="--x:50%;--y:79%" aria-label="Hotspot 1: British vs American"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-3-pin-2" aria-expanded="false" aria-controls="annot-3-note-2" style="--x:80%;--y:36%" aria-label="Hotspot 2: A blemish I kept in"><span aria-hidden="true">2</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-3-note-1" data-pin="annot-3-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">British vs American</p><p>When the English side would be worded or spelled differently in the UK and the US, the app shows both. Here: &quot;autumn&quot; and &quot;fall&quot;. Each has a speaker button.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-3-note-2" data-pin="annot-3-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">A blemish I kept in</p><p>The Formal alternative says &quot;I shall be taking leave&quot;. The prompt asks the model to avoid &quot;shall&quot;, and this model did not obey. I read these outputs by hand, which is how I see it.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">Spanish to English, with the UK and US panel.</figcaption></figure>
+<div class="cs-frames"><div class="cs-frames-cell is-win11"><figure class="cs-frame-fig" data-reveal><div class="frame frame-win frame-win-bare"><div class="frame-body"><img class="cs-media" src="../files/work/lexa/img/mode-compact.webp" alt="Lexa in Compact mode: source text on top, the English translation below, the UK and US panel and a register switch." width="456" height="568" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Compact: a narrow column for the side of the screen.</figcaption></figure></div><div class="cs-frames-cell is-win11"><figure class="cs-frame-fig" data-reveal><div class="frame frame-win frame-win-bare"><div class="frame-body"><img class="cs-media" src="../files/work/lexa/img/mode-mini.webp" alt="Lexa in Mini mode: a thin bar with the Spanish source sentence and its English translation." width="536" height="96" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Mini: a bar with source and result and nothing else.</figcaption></figure></div></div>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-win frame-win-bare"><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/lexa/img/glossary.webp" alt="The Settings panel open over Lexa, with the engine choices, the default register and a company glossary with one entry." width="1056" height="668" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-4-pin-1" aria-expanded="false" aria-controls="annot-4-note-1" style="--x:76%;--y:24%" aria-label="Hotspot 1: Four engine choices"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-4-pin-2" aria-expanded="false" aria-controls="annot-4-note-2" style="--x:87%;--y:49%" aria-label="Hotspot 2: Default register"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-4-pin-3" aria-expanded="false" aria-controls="annot-4-note-3" style="--x:76%;--y:68%" aria-label="Hotspot 3: Company glossary"><span aria-hidden="true">3</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-4-note-1" data-pin="annot-4-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Four engine choices</p><p>Automatic, DeepL, LLM or MyMemory. Automatic picks per text, as explained in the next section.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-4-note-2" data-pin="annot-4-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Default register</p><p>Automatic, Formal, Informal or Business. Business is selected here.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-4-note-3" data-pin="annot-4-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">Company glossary</p><p>One entry per line, &quot;term = preferred translation&quot;. It is added to the prompt only when the term appears in the text, in either direction. Only the LLM engine uses it.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">Settings: engine, register and glossary. I keep API keys out of these captures.</figcaption></figure>
+<figure class="cs-chaptered" data-reveal><div class="cs-chaptered-grid"><div class="cs-chaptered-player"><div class="frame frame-win frame-win-bare"><div class="frame-body"><div class="cs-vph" role="img" aria-label="Video coming soon: Demo planned: Ctrl+Alt+T on text in another app, the three sizes, and a word card." style="aspect-ratio:16/10"><img class="cs-vph-still" src="../files/work/lexa/poster/word-card.webp" alt="" loading="lazy" decoding="async"><span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span><span class="cs-vph-label">Demo planned: Ctrl+Alt+T on text in another app, the three sizes, and a word card.</span></div></div></div></div><nav class="cs-chapters" aria-label="Chapters"><p class="cs-mono-label">Chapters</p><ol class="cs-ch-list"><li><span class="cs-ch cs-ch-static"><span class="cs-ch-time num">0:00</span><span class="cs-ch-main"><span class="cs-ch-title">Select text in another app</span><span class="cs-ch-desc">Press Ctrl+Alt+T. Lexa copies the selection, translates it and does not move or resize.</span></span></span></li><li><span class="cs-ch cs-ch-static"><span class="cs-ch-time num">0:10</span><span class="cs-ch-main"><span class="cs-ch-title">Switch size</span><span class="cs-ch-desc">Ctrl+1, Ctrl+2, Ctrl+3: Mini, Compact, Full.</span></span></span></li><li><span class="cs-ch cs-ch-static"><span class="cs-ch-time num">0:20</span><span class="cs-ch-main"><span class="cs-ch-title">Open a word card</span><span class="cs-ch-desc">Double click a word to see the sense that fits the sentence.</span></span></span></li><li><span class="cs-ch cs-ch-static"><span class="cs-ch-time num">0:30</span><span class="cs-ch-main"><span class="cs-ch-title">Press Esc</span><span class="cs-ch-desc">Esc closes the panel and leaves the window where it is.</span></span></span></li></ol></nav></div></figure>
+<div class="cs-frames"><div class="cs-frames-cell is-win11"><figure class="cs-frame-fig" data-reveal><div class="frame frame-win frame-win-bare"><div class="frame-body"><img class="cs-media" src="../files/work/lexa/img/history.webp" alt="The History tab: a searchable list of earlier translations with a favourite star on each." width="1056" height="668" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">History: searchable, with favourites. How long it keeps entries is a setting, and it can be turned off.</figcaption></figure></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="built" data-chapter="How it was built">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">05</p>
+          <h2 class="cs-h2">How it was built</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">The hard part, in plain words: translating text from another app</h3>
+<p>Windows does not let one app ask another &quot;what text is selected?&quot;. The only reliable route is the clipboard. So when you press Ctrl+Alt+T, Lexa does what you would do by hand: it presses Ctrl+C for you.</p>
+<p>That sounds easy and is not. You are still holding Ctrl and Alt, so Lexa first waits up to 400 ms for you to let go, and if you have not, it releases the keys virtually. Otherwise the app in front would receive Ctrl+Alt+C. Then it writes a unique marker to the clipboard and sends Ctrl+C. When the clipboard no longer holds the marker, whatever is there is your selection. It waits up to half a second for that. At the end it puts back what you had on the clipboard before, or clears it if it was empty.</p>
+<p>The result: you get a translation and your clipboard is as you left it. The window is shown, focused and updated without changing its size or position (<code>src-tauri/src/window.rs:160-251</code>).</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Stack</h3>
+<p>Tauri 2 with Rust, a SvelteKit single page with Svelte 5 and TypeScript for the interface, <code>rusqlite</code> for cache and history, <code>keyring</code> for API keys, <code>reqwest</code> for all network calls, <code>window-vibrancy</code> for Mica and the Win32 API for window opacity. The network is only used from Rust, never from the page, and the content security policy is closed to anything else (<code>src-tauri/tauri.conf.json</code>).</p>
+<p>The first start has a setup assistant. It reads the GPU and memory, recommends a model size, and can install Ollama and check its Authenticode signature before running it (<code>src-tauri/src/setup.rs</code>). My own machine has an RTX 5070 with 8 GB, which maps to <code>qwen3.5:9b</code> in that table.</p>
+</div>
+<figure class="cs-diagram has-narrow" id="lexa-routing" data-diagram data-reveal><div class="cs-diagram-scroll"><svg class="dg dg-wide" viewBox="0 0 1200 440" role="img" aria-labelledby="lexa-routing-t lexa-routing-d" style="--dg-min:820px"><title id="lexa-routing-t">How Lexa routes a translation</title><desc id="lexa-routing-d">Text arrives, either typed or from the selection shortcut. Lexa first looks in the SQLite cache. If there is no hit, Auto routing counts the words. A phrase of several words goes to DeepL when a key exists, otherwise to the local LLM. A single word goes to the local LLM first, then to DeepL if a key exists. MyMemory is only added if the user allowed external fallback. The first engine that answers wins, and a notice says when a fallback was used.</desc><defs><marker id="lexa-routing-arr-default" class="dg-arrow is-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="lexa-routing-arr-ok" class="dg-arrow is-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="lexa-routing-arr-review" class="dg-arrow is-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="lexa-routing-arr-issue" class="dg-arrow is-issue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><g class="dg-group"><rect x="700" y="20" width="230" height="400" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="712" y="34">ENGINES</tspan></text></g><path class="dg-edge is-default" d="M180 222 L230 222" marker-end="url(#lexa-routing-arr-default)"/><path class="dg-flow is-default" d="M180 222 L230 222"/><path class="dg-edge is-default" d="M400 222 L450 222" marker-end="url(#lexa-routing-arr-default)"/><path class="dg-flow is-default" d="M400 222 L450 222"/><path class="dg-edge is-default" d="M650 222 L685 222 L685 92 L720 92" marker-end="url(#lexa-routing-arr-default)"/><path class="dg-flow is-default" d="M650 222 L685 222 L685 92 L720 92"/><path class="dg-edge is-default" d="M650 222 L720 222" marker-end="url(#lexa-routing-arr-default)"/><path class="dg-flow is-default" d="M650 222 L720 222"/><path class="dg-edge is-issue" d="M650 222 L685 222 L685 352 L720 352" marker-end="url(#lexa-routing-arr-issue)"/><path class="dg-flow is-issue" d="M650 222 L685 222 L685 352 L720 352"/><path class="dg-edge is-default" d="M910 92 L950 92 L950 222 L990 222" marker-end="url(#lexa-routing-arr-default)"/><path class="dg-flow is-default" d="M910 92 L950 92 L950 222 L990 222"/><path class="dg-edge is-default" d="M910 222 L990 222" marker-end="url(#lexa-routing-arr-default)"/><path class="dg-flow is-default" d="M910 222 L990 222"/><path class="dg-edge is-issue" d="M910 352 L950 352 L950 222 L990 222" marker-end="url(#lexa-routing-arr-issue)"/><path class="dg-flow is-issue" d="M910 352 L950 352 L950 222 L990 222"/><g class="dg-node is-source"><rect x="20" y="190" width="160" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="100" y="213">Text</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="100" y="234">typed or Ctrl+Alt+T</tspan></text></g><g class="dg-node is-default"><rect x="230" y="190" width="170" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="315" y="213">Cache</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="315" y="234">SQLite · 30 days</tspan></text></g><g class="dg-node is-default"><rect x="450" y="190" width="200" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="550" y="213">Auto routing</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="550" y="234">one word or more?</tspan></text></g><g class="dg-node is-default"><rect x="720" y="60" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="815" y="83">DeepL</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="815" y="104">only with a key</tspan></text></g><g class="dg-node is-default"><rect x="720" y="190" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="815" y="213">Local LLM</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="815" y="234">Ollama, OpenAI-compatible</tspan></text></g><g class="dg-node is-issue"><rect x="720" y="320" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="815" y="343">MyMemory</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="815" y="364">only if allowed</tspan></text></g><g class="dg-node is-ok"><rect x="990" y="190" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1085" y="213">Translation</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1085" y="234">+ notice if fallback</tspan></text></g><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="425" y="182">miss</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="600" y="123">phrase,</tspan><tspan x="600" y="137">key set</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="650" y="229">word, or</tspan><tspan x="650" y="243">no key</tspan></text><text class="dg-edge-label is-issue" text-anchor="middle" dominant-baseline="middle"><tspan x="600" y="330">last resort</tspan></text></svg><svg class="dg dg-narrow" viewBox="0 0 360 780" role="img" aria-labelledby="lexa-routing-n-t lexa-routing-n-d" style="--dg-min:0px"><title id="lexa-routing-n-t">How Lexa routes a translation</title><desc id="lexa-routing-n-d">Text arrives, either typed or from the selection shortcut. Lexa first looks in the SQLite cache. If there is no hit, Auto routing counts the words. A phrase of several words goes to DeepL when a key exists, otherwise to the local LLM. A single word goes to the local LLM first, then to DeepL if a key exists. MyMemory is only added if the user allowed external fallback. The first engine that answers wins, and a notice says when a fallback was used.</desc><defs><marker id="lexa-routing-n-arr-default" class="dg-arrow is-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="lexa-routing-n-arr-ok" class="dg-arrow is-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="lexa-routing-n-arr-review" class="dg-arrow is-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="lexa-routing-n-arr-issue" class="dg-arrow is-issue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><g class="dg-group"><rect x="20" y="400" width="320" height="270" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="32" y="414">ENGINES</tspan></text></g><path class="dg-edge is-default" d="M180 80 L180 130" marker-end="url(#lexa-routing-n-arr-default)"/><path class="dg-flow is-default" d="M180 80 L180 130"/><path class="dg-edge is-default" d="M180 190 L180 250" marker-end="url(#lexa-routing-n-arr-default)"/><path class="dg-flow is-default" d="M180 190 L180 250"/><path class="dg-edge is-default" d="M180 310 L180 370 L110 370 L110 430" marker-end="url(#lexa-routing-n-arr-default)"/><path class="dg-flow is-default" d="M180 310 L180 370 L110 370 L110 430"/><path class="dg-edge is-default" d="M180 310 L180 370 L265 370 L265 430" marker-end="url(#lexa-routing-n-arr-default)"/><path class="dg-flow is-default" d="M180 310 L180 370 L265 370 L265 430"/><path class="dg-edge is-issue" d="M180 310 L180 340 L22 340 L22 540 L110 540 L110 560" marker-end="url(#lexa-routing-n-arr-issue)"/><path class="dg-flow is-issue" d="M180 310 L180 340 L22 340 L22 540 L110 540 L110 560"/><path class="dg-edge is-default" d="M110 486 L110 660 L180 660 L180 700" marker-end="url(#lexa-routing-n-arr-default)"/><path class="dg-flow is-default" d="M110 486 L110 660 L180 660 L180 700"/><path class="dg-edge is-default" d="M265 486 L265 660 L180 660 L180 700" marker-end="url(#lexa-routing-n-arr-default)"/><path class="dg-flow is-default" d="M265 486 L265 660 L180 660 L180 700"/><path class="dg-edge is-issue" d="M110 616 L110 660 L180 660 L180 700" marker-end="url(#lexa-routing-n-arr-issue)"/><path class="dg-flow is-issue" d="M110 616 L110 660 L180 660 L180 700"/><g class="dg-node is-source"><rect x="90" y="20" width="180" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="41">Text</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="62">typed or Ctrl+Alt+T</tspan></text></g><g class="dg-node is-default"><rect x="90" y="130" width="180" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="151">Cache</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="172">SQLite · 30 days</tspan></text></g><g class="dg-node is-default"><rect x="90" y="250" width="180" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="271">Auto routing</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="292">one word or more?</tspan></text></g><g class="dg-node is-default"><rect x="40" y="430" width="140" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="110" y="449">DeepL</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="110" y="470">only with a key</tspan></text></g><g class="dg-node is-default"><rect x="200" y="430" width="130" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="265" y="449">Local LLM</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="265" y="470">Ollama, OpenAI-compatible</tspan></text></g><g class="dg-node is-issue"><rect x="40" y="560" width="140" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="110" y="579">MyMemory</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="110" y="600">only if allowed</tspan></text></g><g class="dg-node is-ok"><rect x="90" y="700" width="180" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="721">Translation</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="742">+ notice if fallback</tspan></text></g><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="190" y="222">miss</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="40" y="359">phrase,</tspan><tspan x="40" y="373">key set</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="359">word, or</tspan><tspan x="250" y="373">no key</tspan></text><text class="dg-edge-label is-issue" text-anchor="middle" dominant-baseline="middle"><tspan x="40" y="330">last resort</tspan></text></svg></div><ul class="dg-legend"><li><span class="dg-key is-ok" aria-hidden="true"></span>answer shown</li><li><span class="dg-key is-issue" aria-hidden="true"></span>off unless I allow it</li></ul><details class="cs-diagram-alt"><summary>Read the diagram as a list</summary><ol><li>Text → Cache</li><li>Cache → Auto routing (miss)</li><li>Auto routing → DeepL (phrase, key set)</li><li>Auto routing → Local LLM (word, or no key)</li><li>Auto routing → MyMemory (last resort)</li><li>DeepL → Translation</li><li>Local LLM → Translation</li><li>MyMemory → Translation</li></ol></details><figcaption class="figure-caption cs-caption">Source: <code>src-tauri/src/providers/auto.rs:151-215</code>, <code>src-tauri/src/db.rs:8</code>. If the first engine fails, the next one in the chain answers and the UI shows a notice. An engine chosen by hand never falls back; it shows the error.</figcaption></figure>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Speed and cost, from testing with the real model</h3>
+<p>The local model thinks before it answers by default, which took about 40 seconds per translation. Lexa sends <code>reasoning_effort: none</code> when the server is Ollama, and answers come back in under one second. The first call after boot can take about 95 seconds while the model loads, so Lexa warms it up at start.</p>
+<p>The cache key includes the model name and the glossary, so changing either gives fresh results. Entries expire after 30 days (<code>src-tauri/src/db.rs:8</code>).</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="ai" data-chapter="AI direction">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">06</p>
+          <h2 class="cs-h2">How I directed the AI</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">Claude Code wrote the code. I wrote the spec and the rules, tested every phase and decided when it was done. There is no commit history, so the evidence below comes from <code>CLAUDE.md</code> and the code.</p>
+      <div class="cs-blocks">
+<div class="cs-paper cs-ai" data-reveal>
+<header class="cs-paper-head">
+<p class="cs-paper-kicker">Process · How I directed the AI</p>
+<h3 class="cs-paper-title">The method, in four moves</h3>
+<p class="cs-paper-intro">The same system I use in my other projects, adapted to a desktop app where only the real machine can tell you if it works.</p>
+</header>
+<ol class="cs-ai-steps">
+<li><span class="cs-ai-n">01</span><p class="cs-ai-name">Spec</p><p class="cs-ai-text">A full spec in the first session. What the app does, who it is for, what is out of scope.</p></li>
+<li><span class="cs-ai-n">02</span><p class="cs-ai-name">Permanent rules</p><p class="cs-ai-text"><code>CLAUDE.md</code> holds the stack, the interfaces between Rust and TypeScript and the rules the model must read each time. For example, the window never hides.</p></li>
+<li><span class="cs-ai-n">03</span><p class="cs-ai-name">Phases with checkpoints</p><p class="cs-ai-text">Numbered phases, each closed by my own test. The file still carries a pause marked &quot;esperando prueba&quot; (waiting for my test) after phases 4 and 5, because a window, a global shortcut and a local model cannot be judged from a diff.</p></li>
+<li><span class="cs-ai-n">04</span><p class="cs-ai-name">Human review</p><p class="cs-ai-text">I try each phase on my PC. For translation quality there is an eval bank that prints results for me to read.</p></li>
+</ol>
+<h4 class="cs-paper-sub">Excerpts</h4>
+<div class="cs-excerpts">
+<figure class="cs-excerpt"><blockquote><p>Spec completa: la dio el usuario en la 1ª sesión (reglas: fases, ⏸, respuestas mínimas, ediciones puntuales).</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:2</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The spec was given once, in the first session. This file keeps only what has to be re-read every time: phases, checkpoints, short replies and small, targeted edits. (&quot;Full spec: the user gave it in session 1.&quot;)</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Ventana NUNCA se oculta por blur/Esc. CloseRequested → misma lógica que botón cerrar.</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:9</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>A product rule, in capitals so it cannot be missed. (&quot;The window NEVER hides on blur or Esc. CloseRequested follows the same logic as the close button.&quot;)</p></figure>
+<figure class="cs-excerpt"><blockquote><p>// Esc solo cierra paneles internos. NUNCA oculta ni minimiza la ventana.</p></blockquote><figcaption><span class="cs-src">src/routes/+page.svelte:95</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The same rule, as a comment next to the key handler, so an edit there is read against it. (&quot;Esc only closes inner panels. It NEVER hides or minimises the window.&quot;)</p></figure>
+<figure class="cs-excerpt"><blockquote><p>5. English output: natural professional American English unless told otherwise; avoid stiff or archaic wording (no &#x27;shall&#x27;, &#x27;utilize&#x27;, &#x27;it is imperative&#x27;).</p></blockquote><figcaption><span class="cs-src">src-tauri/src/providers/llm.rs:22</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>Rule 5 of the system prompt. American English by default; the UK/US panel handles the rest.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Use a professional business register for &quot;translation&quot;: corporate, project-management and management vocabulary, as a Spanish professional would write it (usted in client-facing text).</p></blockquote><figcaption><span class="cs-src">src-tauri/src/providers/llm.rs:192</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>What the Business option adds to the prompt when the target is Spanish. The &quot;usted&quot; part keeps client-facing text polite.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>formal = polished and courteous but modern (never archaic or pompous: no shall, utilize, it is imperative, es imperativo, otorgar, sírvase)</p></blockquote><figcaption><span class="cs-src">src-tauri/src/providers/llm.rs:32</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The blocklist is inside the prompt itself. The words are the ones a model reaches for when it hears &quot;formal&quot;.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>prompts reescritos (campo notes, falsos amigos, español de España, alternativas sin pomposidad) validados con providers/eval_live.rs (#[ignore])</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:40</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>How phase 6 closed: the rewritten prompts were checked against the eval bank, not by a test that passes. (&quot;prompts rewritten (notes field, false friends, Spanish from Spain, alternatives without pomposity) validated with eval_live.rs&quot;)</p></figure>
+</div>
+<h4 class="cs-paper-sub">What the AI got wrong, and how I caught it</h4>
+<ol class="cs-mistakes">
+<li><p class="cs-m-what">A model that thinks before every answer: translations took about 40 seconds with the local Qwen model.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>I noticed it as soon as I tried the real model on my PC. Unit tests had passed in phase 2, but real HTTP calls were marked as untested.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Send <code>reasoning_effort: none</code> when the server is Ollama, and warm the model at start. Now under one second once loaded.</p><p class="cs-m-src"><code>CLAUDE.md:35, 38</code>, <code>src-tauri/src/providers/llm.rs:147-150</code></p></li>
+<li><p class="cs-m-what">A default global shortcut (Ctrl+Alt+Space) that another app on my PC already owned.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>Testing the connected app on my machine, in the checkpoint after phase 3.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Both global shortcuts became settings.</p><p class="cs-m-src"><code>CLAUDE.md:37-38</code>, <code>src-tauri/src/window.rs:11-12</code></p></li>
+<li><p class="cs-m-what">Alternatives that sounded stiff or pompous: the words &quot;shall&quot;, &quot;utilize&quot;, &quot;sírvase&quot; and the like.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>Reading the output of the eval bank, which prints each alternative for me to judge.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>A blocklist inside the prompt and a rule that alternatives keep the same meaning. It is not perfect: one capture here still shows &quot;I shall be taking leave&quot;.</p><p class="cs-m-src"><code>CLAUDE.md:40</code>, <code>src-tauri/src/providers/llm.rs:32</code></p></li>
+</ol>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">How the text is routed</h3>
+<p>Auto routing is a plain rule, not a model. If the text has more than one word, it counts as a phrase: DeepL first when a key exists, then the local model. A single word goes to the local model first, then DeepL. MyMemory is only added if I allowed external fallback (<code>src-tauri/src/providers/auto.rs:172-189</code>).</p>
+<p>Language detection is a light heuristic over common Spanish and English words and accented letters. If DeepL is used and disagrees, DeepL wins and the text is translated the other way (<code>auto.rs:48-72, 127-133</code>). A tie goes to English.</p>
+<p>Word cards and alternatives always use the local model. Alternatives are lazy: they are only fetched when I open the tab, to save DeepL characters (<code>CLAUDE.md:18</code>). Only the local model uses the company glossary.</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">The prompt behind Business mode</h3>
+<p>One call to the model returns a strict JSON object: a short note about idioms and false friends in the source, the translation, four alternatives (neutral, formal, colloquial, business) and, only when the English side differs, the British and American versions. If the JSON is not valid, Lexa retries once and then shows an error.</p>
+<p>The system prompt sets the job as a senior translator for a corporate setting and lists the rules: meaning first, idioms resolved by their real meaning, a list of false friends, Spanish from Spain, natural American English, and keep names, numbers and line breaks (<code>src-tauri/src/providers/llm.rs:8-24</code>). The Business line shown above is added per request. All the quoted prompt text is in the excerpts.</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">How I checked quality</h3>
+<p>Translation quality does not fit in an assertion. <code>eval_live.rs</code> is a bank of 15 sentences and 4 words, written to catch the problems I care about: corporate jargon (&quot;circle back&quot;, &quot;boil the ocean&quot;), false friends (&quot;actually&quot;, &quot;eventually&quot;, &quot;realize revenue&quot;), and Spanish idioms and Spain-only words (&quot;ponerse las pilas&quot;, &quot;piso&quot;, &quot;ascensor&quot;). It also runs with a small glossary.</p>
+<p>The tests are marked <code>#[ignore]</code> and have no assertions. They call the real model and print each result, with the alternatives and the UK/US versions, and I read them. I run them with <code>cargo test eval_live -- --ignored --nocapture</code>. Separately, <code>llm.rs</code> has ordinary unit tests, and phase 2 closed with 11 passing.</p>
+<p>What I can say honestly: the bank shows me when a prompt change makes things worse in ways I care about. It does not give a score, and it only covers 19 inputs, one model and my own judgement of Spanish.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="outcome" data-chapter="Outcome">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">07</p>
+          <h2 class="cs-h2">Outcome and lessons</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p>Lexa works end to end on my machine: floating window, three sizes, global shortcuts, Business register, UK and US versions, word cards, history, glossary, and a first-run assistant. It builds to a 3.5 MB installer that needs no admin rights.</p>
+<p><strong>What I learned about design.</strong> For a tool you use in the middle of other work, the list of things it must never do is more useful than the list of features. Most of Lexa&#x27;s rules are negatives: do not hide, do not move, do not keep my clipboard, do not open a card on a single click.</p>
+<p><strong>What I learned about directing AI.</strong> The checkpoints mattered more than the spec. The two biggest problems, 40-second answers and a shortcut clash, only showed up when I used the app on my own PC with the real model. So I mark phases as waiting for my test, instead of calling them done.</p>
+<p><strong>What is still open.</strong> The quality bank is small and read by one person. The local model sometimes ignores a rule in the prompt, as the &quot;shall&quot; in one capture shows. I have not tested DeepL end to end in these captures; none of them uses it. The app is Windows only, and I have not published it.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="links" data-chapter="Links">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">08</p>
+          <h2 class="cs-h2">Links and credits</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>Download.</strong> Not published yet. The Windows installer (<code>Lexa_0.1.0_x64-setup.exe</code>, 3.5 MB) exists on my machine. <strong>Code.</strong> Not public.</p>
+<p><strong>Built with</strong> Tauri, Svelte and SvelteKit, <code>rusqlite</code>, <code>reqwest</code>, <code>keyring</code>, <code>window-vibrancy</code>, and Source Serif 4 for the serif type. The project is marked MIT in <code>package.json</code>.</p>
+<p><strong>Services Lexa can use:</strong> DeepL API, Ollama running a Qwen3.5 model, and MyMemory. I did not use DeepL in any capture on this page.</p>
+<p>Design, technical direction and AI direction by me. Code written by Claude Code under my specs and review.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-next-wrap" aria-label="Next project">
+    <div class="wrap">
+      <a class="panel cs-next" href="torre-sin-cima.html" data-reveal>
+        <span class="cs-next-plate"><img src="../files/covers/torre-sin-cima.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cs-next-body">
+          <span class="label">Next project</span>
+          <span class="cs-next-title">La Torre sin Cima</span>
+          <span class="cs-next-lead">A roguelike where three class Seals, placed in order, rewrite your stats, deck, passives and silhouette. This page covers the design work: a 1,588-line game design…</span>
+          <span class="disc-row"><span class="disc">Game design document (Markdown)</span><span class="disc">CSV balance data</span><span class="disc">Design audits</span></span>
+          <span class="work-go">Read it →</span>
+        </span>
+      </a>
+      
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="display" data-reveal style="--d:80ms"><span class="misprint" data-text="Contact me">Contact me</span></h2>
+          <p class="footer-meta" data-reveal style="--d:140ms">
+            <span>hugo.lacaci@gmail.com</span><span>·</span><span>Madrid, Spain</span>
+          </p>
+        </div>
+        <div class="btn-row" data-reveal style="--d:200ms">
+          <a class="btn btn-solid" href="mailto:hugo.lacaci@gmail.com"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span>Email me</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/hugo-lacaci-torres" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span>LinkedIn ↗</span></a>
+          <a class="btn" href="../index.html#work"><span>All work</span></a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>Hugo Lacaci Torres · Game Designer</span>
+        <span>Madrid · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="../site.js"></script>
+<script src="../components.js"></script>
+</body>
+</html>

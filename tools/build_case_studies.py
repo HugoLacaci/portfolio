@@ -185,6 +185,10 @@ def frame(kind, inner, opt=None):
                 '<span class="frame-dots"><i></i><i></i><i></i></span>'
                 f'<span class="frame-url">{addr}</span><span class="frame-pad"></span></div>'
                 f'<div class="frame-body">{inner}</div></div>')
+    if kind == "win11" and opt.get("bare"):
+        # The capture already contains the app's own title bar: keep the window
+        # shape and shadow, skip the drawn bar so there are not two.
+        return f'<div class="frame frame-win frame-win-bare"><div class="frame-body">{inner}</div></div>'
     if kind == "win11":
         title = esc(opt.get("title", ""))
         return ('<div class="frame frame-win">'
@@ -531,7 +535,7 @@ def b_ai(b, ids):
         out.append('<div class="cs-excerpts">')
         for e in b["excerpts"]:
             out.append('<figure class="cs-excerpt">'
-                       f'<blockquote><p>{esc(need(e, "quote", "excerpt"))}</p></blockquote>'
+                       f'<blockquote><p>{esc(need(e, "quote", "excerpt").replace("**", ""))}</p></blockquote>'
                        f'<figcaption><span class="cs-src">{esc(need(e, "source", "excerpt"))}</span></figcaption>'
                        + (f'<p class="cs-why"><span class="cs-why-k">Why it reads like this</span>{inline(e["note"])}</p>' if e.get("note") else "")
                        + '</figure>')

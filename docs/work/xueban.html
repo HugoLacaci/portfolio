@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xuébàn (学伴) · Hugo Lacaci Torres</title>
+<meta name="description" content="A local-first web app for learning Chinese, Japanese and Korean, built around the notes I take in my own Chinese classes. Design and AI direction case study.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Xuébàn (学伴) · Hugo Lacaci Torres">
+<meta property="og:description" content="A local-first web app for learning Chinese, Japanese and Korean, built around the notes I take in my own Chinese classes. Design and AI direction case study.">
+<meta property="og:url" content="https://hugolacaci.github.io/work/xueban.html">
+<meta property="og:image" content="https://hugolacaci.github.io/files/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugo Lacaci, Game Designer. Eight projects.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0710">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0710'/><circle cx='13' cy='16' r='9' fill='%23FF3D57'/><circle cx='20' cy='16' r='9' fill='%237C4DFF' fill-opacity='.8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../components.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-screen" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-mark" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Lacaci</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a href="../play.html">Play</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+  <span class="nav-progress" aria-hidden="true"></span>
+</nav>
+
+<nav class="rail" aria-label="Page sections"></nav>
+
+<main class="shell">
+
+  <header class="cs-hero" id="top" data-chapter="Overview">
+    <canvas class="page-head-scope" data-seed="xueban" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <a class="backlink" href="../index.html#work">← All work</a>
+      <div class="cs-hero-grid">
+        <div class="cs-hero-text">
+          <p class="label">Case study · Learning app · 2026</p>
+          <h1 class="display page-title cs-title"><span class="misprint" data-text="Xuébàn 学伴">Xuébàn 学伴</span></h1>
+          <p class="lead">A free, local-first web app for learning Mandarin from zero to HSK 3, with Japanese and Korean beside it. It has a course, exercises with explained corrections, flashcards, a dictionary, readings, videos, and a notebook for my own class notes.</p>
+        </div>
+        <div class="cs-hero-meta">
+          <dl class="cs-facts">
+            <div><dt>Role</dt><dd>Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</dd></div>
+            <div><dt>Dates</dt><dd><time datetime="2026-10-28">Oct 2026</time> – <time datetime="2026-11-16">Nov 2026</time></dd></div>
+            <div><dt>Status</dt><dd>Live, used by me in my Chinese classes</dd></div>
+            <div><dt>Languages</dt><dd>Chinese, Japanese, Korean (UI in Spanish)</dd></div>
+            <div><dt>Data</dt><dd>Stays in the browser, no accounts</dd></div>
+          </dl>
+          <ul class="cs-stack" aria-label="Stack">
+            <li class="disc">Next.js 16</li><li class="disc">React 19</li><li class="disc">TypeScript</li><li class="disc">Dexie (IndexedDB)</li><li class="disc">ts-fsrs</li><li class="disc">Tiptap</li><li class="disc">Vitest</li><li class="disc">Playwright</li><li class="disc">GitHub Pages</li>
+          </ul>
+          <div class="btn-row cs-hero-links"><a class="btn btn-solid" href="https://hugolacaci.github.io/xueban/" target="_blank" rel="noopener"><span>Live ↗</span></a><a class="btn" href="https://github.com/HugoLacaci/xueban" target="_blank" rel="noopener"><span>Code ↗</span></a></div>
+        </div>
+      </div>
+      <div class="cs-hero-media" data-reveal>
+        <div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/xueban/</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-vph" role="img" aria-label="Video coming soon: The Xuébàn language chooser: three tall cards for Chinese, Japanese and Korean, each with its own ink-and-paper illustration." style="aspect-ratio:16/10"><img class="cs-vph-still" src="../files/work/xueban/poster/hero.webp" alt="" loading="lazy" decoding="async"><span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span><span class="cs-vph-label">The Xuébàn language chooser: three tall cards for Chinese, Japanese and Korean, each with its own ink-and-paper illustration.</span></div></div></div>
+        <p class="figure-caption cs-caption">The front door: one card per language. Each language keeps its own progress, reviews and decks.</p>
+      </div>
+    </div>
+  </header>
+  <nav class="cs-secnav" aria-label="On this page" data-secnav>
+    <div class="wrap"><ol class="cs-secnav-list"><li><a href="#summary">In short</a></li><li><a href="#challenge">The challenge</a></li><li><a href="#process">Creative process</a></li><li><a href="#tour">Product tour</a></li><li><a href="#built">How it was built</a></li><li><a href="#ai">How I directed the AI</a></li><li><a href="#outcome">Outcome and lessons</a></li><li><a href="#links">Links and credits</a></li></ol></div>
+  </nav>
+  <section class="section cs-section" id="summary" data-chapter="In short">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">01</p>
+          <h2 class="cs-h2">In short</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">What it is, who it is for and what I did.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>What it is.</strong> Xuébàn is a web app for learning Mandarin (HSK 1 to 3), extended to Japanese (JLPT N5) and Korean (TOPIK I). It has a 232-lesson course, 20 exercise types with explained corrections, spaced-repetition flashcards that sync with Anki, an offline dictionary, graded readings and videos with interactive subtitles.</p>
+<p><strong>Who it is for.</strong> Spanish speakers who study in a language school and want one place for everything. I am that person: I study Chinese in classes and the app started as my own tool.</p>
+<p><strong>The problem.</strong> My class notes lived on paper, my vocabulary in Anki and my exercises in a course app. None of them knew about the others. I wanted a notebook that turns what I write in class into questions, flashcards and corrected exercises.</p>
+<p><strong>My role.</strong> Design, technical direction and AI direction. I wrote the specs and prompts, reviewed the screenshots and the diffs, and decided what stayed. Claude Code wrote the code.</p>
+<p><strong>Status.</strong> Live on GitHub Pages and in daily use. The videos for this page are pending, so every video slot shows a still.</p>
+</div>
+<div class="cs-stats" data-reveal>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="232" data-dec="0">232</span></p><p class="cs-stat-label">lessons in 44 units</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>docs/COBERTURA.md:3</code> (generated, 2026-11-04)</p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="3" data-dec="0">3</span></p><p class="cs-stat-label">languages, parity checked by a test</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>docs/PARITY.md</code>, generated by <code>tests/unit/parity.test.ts</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="45" data-dec="0">45</span></p><p class="cs-stat-label">exercise banks, 3,486 items (unreviewed)</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>README.md</code>, section Practicar; all marked <code>reviewed: false</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="8" data-dec="0">8</span></p><p class="cs-stat-label">prompts I wrote</p><p class="cs-stat-src"><span class="sr-only">Source: </span>files <code>PROMPT_CLAUDE_CODE_*.md</code> in my project folder</p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="12" data-dec="0">12</span></p><p class="cs-stat-label">documents in docs/ (2 generated)</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>docs/</code> listing in the repo</p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="28" data-dec="0">28</span></p><p class="cs-stat-label">commits over 8 active days</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>git rev-list --count HEAD</code> and <code>git log</code>, 2026-11-27</p></div>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="challenge" data-chapter="The challenge">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">02</p>
+          <h2 class="cs-h2">The challenge</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">A study app is easy to start and hard to keep using.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p>Most language apps teach their own course. A class gives me something else: a teacher explains a particle, corrects my sentence, sets homework. That material is the part I most need to review and the part no app holds.</p>
+<p>So the brief had two halves. First, a complete study app that I would open every day: course, practice, review, reading. Second, a notebook inside it that takes what happens in class and feeds the same review system.</p>
+<p>Three constraints shaped everything. It had to be free, because I would not pay for it. It had to keep my data in my browser, because class notes and recordings include other people. And it had to hold up as I added Japanese and Korean, so the architecture could not assume Chinese.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="process" data-chapter="Creative process">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">03</p>
+          <h2 class="cs-h2">From a prompt to a product</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">I did not write one spec. I wrote eight prompts over three weeks, each one aimed at something I had just seen in the app.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>1. The app.</strong> The first prompt describes the whole product in pedagogical terms: spaced repetition, retrieval practice, tones from day one, short lessons, explained feedback. Then it splits the build into seven phases, each checked in the browser before the next.</p>
+<p><strong>2. The look.</strong> A second prompt redesigns it as a contemporary calligraphy studio: rice paper, ink, one red seal. It asks for a design system and a live style guide first, then screens in a fixed order, with a self-score on every screenshot. Anything under 9 gets redone.</p>
+<p><strong>3. More languages.</strong> The third prompt turns it into a three-language platform under one rule: full parity. The rule is checked by a test, not by me reading the code.</p>
+<p><strong>4. A better front door.</strong> I looked at the language chooser and thought it was small and flat. The fourth prompt describes the problem with numbers (a 768 px strip on a 1440 px screen) and asks for a bigger, illustrated page.</p>
+<p><strong>5. Notes, syllabus, classes.</strong> The last four prompts are about my own use. Notes and a tutor first, then a new syllabus whose notes grow with the course, then a way to turn recorded classes into notes. What I decided matters too: the recordings are processed on my machine and are never published.</p>
+</div>
+<ol class="cs-timeline" data-reveal>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-10-28">2026-10-28</time></p><div class="cs-tl-body"><p class="cs-tl-title">Scaffold, full app, redesign and first deploy</p><p class="cs-tl-text">The first day goes from an empty Next.js project to the app, the redesign and GitHub Pages.</p><p class="cs-tl-src"><code>7828335</code>, <code>a56953e</code>, <code>760eebd</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-10-29">2026-10-29</time></p><div class="cs-tl-body"><p class="cs-tl-title">Three languages and the new front door</p><p class="cs-tl-text">Chinese, Japanese and Korean share one core, with a parity test.</p><p class="cs-tl-src"><code>3e12985</code>, <code>43befc0</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-04">2026-11-04</time></p><div class="cs-tl-body"><p class="cs-tl-title">Notes, exercise notebook and tutor</p><p class="cs-tl-text">Living notes, the exercise notebook, a Chinese tutor and a character-origin viewer. The tutor runs in the browser or with a local model.</p><p class="cs-tl-src"><code>7a33762</code>, <code>a211b6e</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-05">2026-11-05</time></p><div class="cs-tl-body"><p class="cs-tl-title">Syllabus v2 and Study Hall</p><p class="cs-tl-text">Course rebuilt from zero to HSK 3. Videos with interactive subtitles.</p><p class="cs-tl-src"><code>c96c58c</code>, <code>ca24b87</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-09">2026-11-09</time></p><div class="cs-tl-body"><p class="cs-tl-title">Recorded classes become class packages</p><p class="cs-tl-text">Local transcription and an import page. A privacy test goes in with it.</p><p class="cs-tl-src"><code>6bfd2d2</code>, <code>41c4cd5</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-15">2026-11-15</time></p><div class="cs-tl-body"><p class="cs-tl-title">Catch-up page for recent classes</p><p class="cs-tl-text">A page that rebuilds the last imported classes as exercises.</p><p class="cs-tl-src"><code>572f0dd</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-16">2026-11-16</time></p><div class="cs-tl-body"><p class="cs-tl-title">Latest commit: photo of a notebook page, printable sheets</p><p class="cs-tl-src"><code>c0d7c45</code></p></div></li>
+</ol>
+<figure class="cs-ba-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/aprender</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-ba" data-before-after style="--pos:50%"><img class="cs-ba-after" src="../files/work/xueban/img/after-course.webp" alt="Course map after the redesign: paper background, a mountain scroll behind the path, units as seals." width="1440" height="820" loading="lazy" decoding="async"><div class="cs-ba-before"><img src="../files/work/xueban/img/before-course.webp" alt="Course map before the redesign: a plain list of units in white cards." width="1440" height="820" loading="lazy" decoding="async"></div><span class="cs-tag cs-ba-tag is-before" aria-hidden="true">Before</span><span class="cs-tag cs-ba-tag is-after" aria-hidden="true">After</span><span class="cs-ba-line" aria-hidden="true"></span><span class="cs-ba-knob" aria-hidden="true"></span><input class="cs-ba-range" id="ba" type="range" min="0" max="100" step="1" value="50" aria-label="Before and after: slide to compare"></div></div></div><figcaption class="figure-caption cs-caption">The course map before and after the redesign of 28 Oct 2026. Both captures come from the project&#x27;s own before/after set (design/screenshots) and are cropped to the top. The current course map is in the product tour.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="tour" data-chapter="Product tour">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">04</p>
+          <h2 class="cs-h2">Product tour</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">Everything here is the live site with demo data. My real notes are not shown.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>A note on what you see.</strong> I keep my own class notes in this app. They stay on my computer: the recordings folder is ignored by git, and imported classes live in my browser&#x27;s IndexedDB. The screenshots use demo notes I made up for them. The student name on the home screen is &quot;Demo&quot;.</p>
+</div>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/xueban/zh/apuntes</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/xueban/img/notes-hub.webp" alt="The Apuntes (notes) hub with a quick-capture button, seven tiles and a list of demo notes." width="1600" height="1000" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-pin-1" aria-expanded="false" aria-controls="annot-note-1" style="--x:31%;--y:24.6%" aria-label="Hotspot 1: Quick capture"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-pin-2" aria-expanded="false" aria-controls="annot-note-2" style="--x:39%;--y:43%" aria-label="Hotspot 2: Inbox (Bandeja)"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-pin-3" aria-expanded="false" aria-controls="annot-note-3" style="--x:58.5%;--y:46%" aria-label="Hotspot 3: Mistake notebook"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-pin-4" aria-expanded="false" aria-controls="annot-note-4" style="--x:79.5%;--y:46%" aria-label="Hotspot 4: My classes"><span aria-hidden="true">4</span></button><button class="cs-pin" type="button" id="annot-pin-5" aria-expanded="false" aria-controls="annot-note-5" style="--x:50%;--y:69.6%" aria-label="Hotspot 5: Notes with examples"><span aria-hidden="true">5</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-note-1" data-pin="annot-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Quick capture</p><p>Used during class: type, snap or dictate a line, no template. It goes to the inbox.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-2" data-pin="annot-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Inbox (Bandeja)</p><p>After class I process the captures in about ten minutes. Each one becomes a note with the right template.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-3" data-pin="annot-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">Mistake notebook</p><p>Every error with what I wrote, the correct sentence, why, the rule and my own reflection. It is filled from exercises and the notebook.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-4" data-pin="annot-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">My classes</p><p>Imported class packages, a print view, and the catch-up page for the latest classes.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-5" data-pin="annot-pin-5"><span class="cs-note-num" aria-hidden="true">5</span><div class="cs-note-body"><p class="cs-note-title">Notes with examples</p><p>One idea per note, always with examples, turned into questions for review. These are demo notes.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">The notes hub. Labels are in Spanish: the interface is built for Spanish speakers.</figcaption></figure>
+<div class="cs-frames"><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/apuntes/bandeja</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/notes-inbox.webp" alt="The inbox with two quick captures waiting to be processed." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Inbox: raw captures from class, waiting.</figcaption></figure></div><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/apuntes/bandeja</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/notes-process.webp" alt="The process step: a capture shown on top, a suggested template and an empty form below." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Processing a capture: the app suggests a template (here, a particle) and gives me the fields to fill.</figcaption></figure></div><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/apuntes/errores</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/notes-errors.webp" alt="The mistake notebook with one entry: the sentence with pinyin, the missing word and a reflection field." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Mistake notebook: one demo error with pinyin, the missing word and space for my reflection.</figcaption></figure></div><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/apuntes/repasar</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/notes-review.webp" alt="The review page for notes, with Cornell mode and a weekly review." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Review: Cornell mode shows the question and hides the answer; spaced repetition decides when it returns.</figcaption></figure></div></div>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/practicar</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/xueban/img/exercise-wrong.webp" alt="A dictation exercise after a wrong answer: the correct sentence with pinyin and an explanation." width="1600" height="1000" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-2-pin-1" aria-expanded="false" aria-controls="annot-2-note-1" style="--x:58.6%;--y:21.6%" aria-label="Hotspot 1: Listen and write"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-2-pin-2" aria-expanded="false" aria-controls="annot-2-note-2" style="--x:58.5%;--y:52.8%" aria-label="Hotspot 2: The right sentence, with pinyin"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-2-pin-3" aria-expanded="false" aria-controls="annot-2-note-3" style="--x:50%;--y:66.4%" aria-label="Hotspot 3: A correction that explains"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-2-pin-4" aria-expanded="false" aria-controls="annot-2-note-4" style="--x:40.8%;--y:77.8%" aria-label="Hotspot 4: + apunte"><span aria-hidden="true">4</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-2-note-1" data-pin="annot-2-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Listen and write</p><p>A dictation item. The audio can be played slowly.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-2" data-pin="annot-2-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">The right sentence, with pinyin</p><p>Tones are coloured, and the pinyin sits under the hanzi.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-3" data-pin="annot-2-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">A correction that explains</p><p>It says what is missing or changed, then shows the answer. No bare red cross.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-4" data-pin="annot-2-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">+ apunte</p><p>A mistake can become a note in one click. This is the bridge from practice to the notebook.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">A wrong answer on purpose. The correction explains; the button next to Continue sends it to my notes.</figcaption></figure>
+<div class="cs-frames"><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/hoy</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/home.webp" alt="The Today screen: ink-mountain header, daily tasks and a streak shown as lanterns." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Today: six short tasks, and a streak shown as lanterns.</figcaption></figure></div><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/aprender</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/course-map.webp" alt="The course map with the path from stage 0 to HSK 3." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">The course: 232 lessons in 44 units, from sounds to HSK 3.</figcaption></figure></div><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/tarjetas</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/flashcard.webp" alt="A flashcard back with a sentence and four rating buttons showing the next interval." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Flashcards: the four FSRS buttons show when the card comes back.</figcaption></figure></div><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/diccionario</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/dictionary.webp" alt="The dictionary open on the character 本 with HSK level, definitions and a personal example." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Dictionary: CC-CEDICT with HSK levels, and my own example sentences.</figcaption></figure></div></div>
+<div class="cs-frames"><div class="cs-frames-cell is-none"><figure class="cs-frame-fig" data-reveal><div class="frame frame-none"><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/mobile-notes.webp" alt="The notes hub on a phone: tiles stacked in two columns and a bottom navigation bar." width="585" height="1266" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">The same hub on a phone, with a bottom bar and a floating tutor button.</figcaption></figure></div><div class="cs-frames-cell is-browser"><figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">xueban/apuntes/ge-ben</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/xueban/img/note-edit.webp" alt="A note editor for a contrast between two classifiers, with a comparison table and Cornell questions." width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">A contrast note: a comparison table, examples with corrections, Cornell questions, and buttons to create cards and exercises from it.</figcaption></figure></div></div>
+<div class="prose cs-prose" data-reveal>
+<p><strong>Screens I do not have yet.</strong> The import, print and catch-up pages for recorded classes need class packages, and mine are private. They exist in the app (<code>apuntes/clases/importar</code>, <code>imprimir</code>, <code>ponte-al-dia</code>); I have no demo class to show them with.</p>
+</div>
+<figure class="cs-demo" data-demo data-src="https://hugolacaci.github.io/xueban/" data-title="Xuébàn, live" data-timeout="12000" data-reveal><div class="frame frame-browser"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/xueban/</span><a class="frame-open" href="https://hugolacaci.github.io/xueban/" target="_blank" rel="noopener">Open in new tab ↗</a></div><div class="frame-body cs-demo-stage" style="aspect-ratio:16 / 10"><img class="cs-demo-poster" src="../files/work/xueban/img/chooser.webp" alt="" loading="lazy" decoding="async"><div class="cs-demo-cover"><button class="btn btn-solid" type="button" data-demo-load><span>Load live demo</span></button><p class="cs-demo-note">Loads the live site in this frame. Pick a language, finish the short onboarding and explore. Your progress stays in your browser.</p><p class="cs-demo-status" data-demo-status role="status"></p></div><div class="cs-demo-fail" data-demo-fail hidden><p class="cs-mono-label">Embed unavailable</p><p>The site did not load inside this frame. It may block embedding, or the connection timed out.</p><a class="btn btn-solid" href="https://hugolacaci.github.io/xueban/" target="_blank" rel="noopener"><span>Open in new tab ↗</span></a></div></div></div></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="built" data-chapter="How it was built">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">05</p>
+          <h2 class="cs-h2">How it was built</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">A static site with no server. The interesting part is what has to stay private.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>The hard part, in plain words.</strong> The app is public, but the material I most want to put in it is not: recordings of my classes, with other people&#x27;s voices. A static site has no login, so I could not put them behind one. The answer was to make the private path physically separate. The recordings are turned into text on my own machine. The result is imported into the browser&#x27;s local storage on that machine. Nothing from that path is built into the public site.</p>
+<p>I did not trust myself to remember that, so the rule is also a test. It scans <code>public/</code> and the git index for class audio and packages, and fails if it finds any. Its one follow-up commit (<code>41c4cd5</code>) only gave it more time to walk the folder.</p>
+<p><strong>The rest of the stack.</strong> Next.js 16 exports a static site to GitHub Pages. Progress, decks and notes live in IndexedDB through Dexie. Review scheduling uses <code>ts-fsrs</code>. The notes editor is Tiptap. A tutor can run in the browser (WebGPU) or with a local model. Dictionary and character data come from open datasets, downloaded and compiled in CI by <code>npm run data:build</code>; licences are listed in <code>docs/SOURCES.md</code>.</p>
+</div>
+<figure class="cs-diagram" id="xueban-flow" data-diagram data-reveal><div class="cs-diagram-scroll" tabindex="0" role="group" aria-label="Two paths: the public site and the private class notes (scrolls sideways on small screens)"><svg class="dg dg-wide" viewBox="0 0 1240 400" role="img" aria-labelledby="xueban-flow-t xueban-flow-d" style="--dg-min:820px"><title id="xueban-flow-t">Two paths: the public site and the private class notes</title><desc id="xueban-flow-d">Two separate lanes. Public: open datasets are compiled by a build script, exported as a static Next.js site, deployed to GitHub Pages and loaded in the browser. Private: class recordings stay on my machine, a local script transcribes them into class packages, an import page loads them into the browser&#x27;s IndexedDB. The browser app reads and writes IndexedDB. Nothing from the private lane goes to GitHub Pages.</desc><defs><marker id="xueban-flow-arr-default" class="dg-arrow is-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="xueban-flow-arr-ok" class="dg-arrow is-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="xueban-flow-arr-review" class="dg-arrow is-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="xueban-flow-arr-issue" class="dg-arrow is-issue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><g class="dg-group"><rect x="10" y="24" width="1220" height="150" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="22" y="38">PUBLIC SITE</tspan></text></g><g class="dg-group"><rect x="10" y="226" width="1220" height="150" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="22" y="240">PRIVATE, ON MY MACHINE ONLY</tspan></text></g><path class="dg-edge is-default" d="M220 116 L270 116" marker-end="url(#xueban-flow-arr-default)"/><path class="dg-flow is-default" d="M220 116 L270 116"/><path class="dg-edge is-default" d="M460 116 L510 116" marker-end="url(#xueban-flow-arr-default)"/><path class="dg-flow is-default" d="M460 116 L510 116"/><path class="dg-edge is-ok" d="M700 116 L750 116" marker-end="url(#xueban-flow-arr-ok)"/><path class="dg-flow is-ok" d="M700 116 L750 116"/><path class="dg-edge is-ok" d="M940 116 L990 116" marker-end="url(#xueban-flow-arr-ok)"/><path class="dg-flow is-ok" d="M940 116 L990 116"/><path class="dg-edge is-review" d="M220 318 L270 318" marker-end="url(#xueban-flow-arr-review)"/><path class="dg-flow is-review" d="M220 318 L270 318"/><path class="dg-edge is-review" d="M460 318 L510 318" marker-end="url(#xueban-flow-arr-review)"/><path class="dg-flow is-review" d="M460 318 L510 318"/><path class="dg-edge is-review" d="M700 318 L750 318" marker-end="url(#xueban-flow-arr-review)"/><path class="dg-flow is-review" d="M700 318 L750 318"/><path class="dg-edge is-review" d="M940 318 L990 318" marker-end="url(#xueban-flow-arr-review)"/><path class="dg-flow is-review" d="M940 318 L990 318"/><path class="dg-edge is-default" d="M1095 148 L1095 286" marker-end="url(#xueban-flow-arr-default)"/><path class="dg-flow is-default" d="M1095 148 L1095 286"/><g class="dg-node is-source"><rect x="30" y="84" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="107">Open datasets</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="128">CC-CEDICT, Tatoeba...</tspan></text></g><g class="dg-node is-default"><rect x="270" y="84" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="365" y="107">data:build</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="365" y="128">run in CI</tspan></text></g><g class="dg-node is-default"><rect x="510" y="84" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="605" y="107">Static export</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="605" y="128">Next.js, output: export</tspan></text></g><g class="dg-node is-ok"><rect x="750" y="84" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="845" y="116">GitHub Pages</tspan></text></g><g class="dg-node is-ok"><rect x="990" y="84" width="210" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1095" y="107">App in the browser</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1095" y="128">Dexie, ts-fsrs</tspan></text></g><g class="dg-node is-review"><rect x="30" y="286" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="309">Class recordings</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="330">git-ignored folder</tspan></text></g><g class="dg-node is-review"><rect x="270" y="286" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="365" y="309">scripts/clases</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="365" y="330">local transcription</tspan></text></g><g class="dg-node is-review"><rect x="510" y="286" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="605" y="309">Class package</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="605" y="330">one per class</tspan></text></g><g class="dg-node is-review"><rect x="750" y="286" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="845" y="309">Import page</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="845" y="330">apuntes/clases/importar</tspan></text></g><g class="dg-node is-review"><rect x="990" y="286" width="210" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1095" y="309">IndexedDB</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1095" y="330">this browser only</tspan></text></g><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="1100" y="214">reads and writes</tspan></text></svg></div><ul class="dg-legend"><li><span class="dg-key is-ok" aria-hidden="true"></span>public, ships to GitHub Pages</li><li><span class="dg-key is-review" aria-hidden="true"></span>private, never leaves my machine</li></ul><details class="cs-diagram-alt"><summary>Read the diagram as a list</summary><ol><li>Open datasets → data:build</li><li>data:build → Static export</li><li>Static export → GitHub Pages</li><li>GitHub Pages → App in the browser</li><li>Class recordings → scripts/clases</li><li>scripts/clases → Class package</li><li>Class package → Import page</li><li>Import page → IndexedDB</li><li>App in the browser → IndexedDB (reads and writes)</li></ol></details><figcaption class="figure-caption cs-caption">Built from <code>.github/workflows/pages.yml</code>, <code>package.json</code> scripts and <code>tests/unit/clases-privacidad.test.ts</code>.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="ai" data-chapter="How I directed the AI">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">06</p>
+          <h2 class="cs-h2">How I directed the AI</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">I wrote the prompts, Claude Code wrote the code, and I checked the result in the browser.</p>
+      <div class="cs-blocks">
+<div class="cs-paper cs-ai" data-reveal>
+<header class="cs-paper-head">
+<p class="cs-paper-kicker">Process · How I directed the AI</p>
+<h3 class="cs-paper-title">Prompts, specs, screenshots</h3>
+<p class="cs-paper-intro">There is no CLAUDE.md in this repo. The repo&#x27;s AGENTS.md only holds the generated Next.js notice. My standing rules live in each prompt, in 12 documents in docs/, and in tests.</p>
+</header>
+<ol class="cs-ai-steps">
+<li><span class="cs-ai-n">01</span><p class="cs-ai-name">Prompt per area</p><p class="cs-ai-text">Eight prompts, each with a role, context from the real code, a goal and a method. The first one builds the app, the next ones change what I saw in it.</p></li>
+<li><span class="cs-ai-n">02</span><p class="cs-ai-name">Rules the code must keep</p><p class="cs-ai-text">Parity across languages, privacy of class files and &quot;never invent pinyin&quot; are written as rules, and the first two became tests.</p></li>
+<li><span class="cs-ai-n">03</span><p class="cs-ai-name">Phases with a check</p><p class="cs-ai-text">Work is split into phases. Each ends with something I can look at: a screen, a screenshot set, a Lighthouse run.</p></li>
+<li><span class="cs-ai-n">04</span><p class="cs-ai-name">Review</p><p class="cs-ai-text">I read screenshots in light and dark, desktop and phone. The model scored its own screens from 1 to 10 and redid anything under 9, and I still looked at every one.</p></li>
+</ol>
+<h4 class="cs-paper-sub">Excerpts</h4>
+<div class="cs-excerpts">
+<figure class="cs-excerpt"><blockquote><p>Carga cognitiva controlada: lecciones cortas (5–15 min), un objetivo por lección, feedback inmediato y explicativo (no solo ✔/✘; explica el porqué del error).</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_web_chino.md:36</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The first prompt starts with pedagogy, not features. This one rule is why the exercise screen explains every mistake instead of showing a red cross.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>## 8. Plan de trabajo por fases (verifica al final de cada una)</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_web_chino.md:217</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The whole app was ordered as seven phases, each closed by a check in the browser. The model could not move on until the previous phase worked.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>El rojo es un sello, no un color de interfaz.</p></blockquote><figcaption><span class="cs-src">design/DIRECTION.md:18</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The first of three design decisions the model wrote down before touching any screen. I used it as a test when reviewing screenshots: red that does not mean something is a bug.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>No rediseñes pantallas hasta que `/design` esté terminada y revisada.</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_diseno_chino.md:34</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>Design system first, screens second. It stopped the model from restyling screen by screen with slightly different buttons.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Regla de oro: paridad total. Cada función de la web existe en los tres idiomas con calidad equivalente:</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_multiidioma.md:25</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>A rule that can be tested. It became a unit test that writes docs/PARITY.md and fails if a mandatory capability is missing in one language.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Mi opinión como usuario: &quot;es muy cutre, se ven chiquititos y es súper plana&quot;.</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_selector_idioma.md:18</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>My review of the language chooser, written the way I said it. The rest of that prompt turns this one sentence into measurable steps.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Prioridad n.º 1: los apuntes.</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_apuntes_tutor_chino.md:8</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>This is where the app stops being a generic course and becomes my class tool. Notes first, tutor and exercises after.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Los apuntes no &quot;crecen&quot; a medida que avanzo.</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_temario_chino.md:34</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>One of four problems I listed when I asked for a new syllabus. It led to the living notes: a note grows as the course reaches that topic.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Son solo para mi uso personal y no se publican nunca.</p></blockquote><figcaption><span class="cs-src">PROMPT_CLAUDE_CODE_clases_teams.md:64</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The privacy rule, written before any code. The recordings include other people&#x27;s voices, so it was a hard line from the first prompt.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>el audio de las clases (voz del profesor y de los compañeros) y los paquetes de clase nunca pueden acabar en public/ (se publicaría en GitHub Pages) ni en el repositorio.</p></blockquote><figcaption><span class="cs-src">tests/unit/clases-privacidad.test.ts:2-3</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The same rule, now as a test. The comment spans two lines in the file; I joined them. If a class file ever lands in public/ or in git, the test fails.</p></figure>
+</div>
+<h4 class="cs-paper-sub">The language chooser: from &quot;flat&quot; to a front door</h4>
+<ol class="cs-iter">
+<li class="cs-iter-step is-prompt"><p class="cs-iter-tag">Prompt</p><p>I looked at the screen and said what was wrong, in a sentence and in numbers. It sat in a 768 px column on a 1440 px screen, the cards were small, and the inactive languages looked broken. I asked for the most beautiful screen in the app.</p></li>
+<li class="cs-iter-step is-result"><p class="cs-iter-tag">Result</p><p>The first chooser was functional: three small flat cards in a narrow column. The route had never been captured by the screenshot script, so nobody had looked at it.</p></li>
+<li class="cs-iter-step is-correction"><p class="cs-iter-tag">My correction</p><p>The prompt asked for a first step before any design: add the route to the screenshot script and seed three states (one language with progress, three languages, a fresh start). Then a concept in a short note, an illustrated card per language, a self-score on every capture, and a Lighthouse and accessibility check.</p></li>
+<li class="cs-iter-step is-final"><p class="cs-iter-tag">Final</p><p>Tall cards with a landscape and a large character for each language. The repo keeps its before and after sets under design/screenshots.</p><img class="cs-iter-img" src="../files/work/xueban/img/chooser.webp" alt="The final language chooser with three illustrated cards." loading="lazy" decoding="async"></li>
+</ol>
+<h4 class="cs-paper-sub">What the AI got wrong, and how I caught it</h4>
+<ol class="cs-mistakes">
+<li><p class="cs-m-what">The corrector treated a teacher&#x27;s solution written in pinyin as if it were hanzi, so almost everything came out as &quot;extra&quot;. It also did not handle neutral tones or traditional characters in solutions.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>The commit message records the symptom (&quot;antes todo salía «sobra»&quot;). The repo does not say how I first found it.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Compare pinyin syllable by syllable, show tone marks while typing, treat a neutral-tone variant as a note and not an error, and compare traditional as simplified.</p><p class="cs-m-src"><code>aafadfa</code></p></li>
+<li><p class="cs-m-what">A new privacy test, which walks public/ looking for audio, failed on a slow run.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>The test failed intermittently.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>More time for the walk. The rule stayed as strict as before.</p><p class="cs-m-src"><code>41c4cd5</code></p></li>
+<li><p class="cs-m-what">The language chooser was never reviewed: the screenshot script did not cover the route.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>I noticed it was small and flat when I opened it, and the prompt records that it had never been checked visually.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>The route was added to the screenshot script with three seeded states.</p><p class="cs-m-src">PROMPT_CLAUDE_CODE_selector_idioma.md:16</p></li>
+<li><p class="cs-m-what">All the generated content is unverified: lessons, dialogues and the 3,486 exercise items are marked <code>reviewed: false</code>, and the grammar list comes from a third-party transcription of the official outline, not checked against the PDF.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>Not a surprise: I asked for the <code>reviewed: false</code> flag in the multi-language and notes prompts, and for a list in the README of what to check with my teacher.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Still open. I use the content knowing that. The flag stays until someone who teaches Chinese reviews it.</p><p class="cs-m-src"><code>README.md</code> section 7, <code>docs/COBERTURA.md:7</code></p></li>
+</ol>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="outcome" data-chapter="Outcome and lessons">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">07</p>
+          <h2 class="cs-h2">Outcome and lessons</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">What worked, what is still open.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>What I got.</strong> A study app I open every day, with my own class notes in it. It is live, free, works in the browser and covers three languages with a test that keeps them equal.</p>
+<p><strong>What worked.</strong> Writing a rule as a test, not as a wish. Parity and privacy are both enforced that way. Asking for a design system before screens, and for a self-score on every screenshot, gave the redesign a floor.</p>
+<p><strong>What I would do differently.</strong> Keep a CLAUDE.md with the standing rules from the first day, instead of repeating them in each prompt. And write the content-review step into the plan: the unreviewed flag is honest, but it is still debt.</p>
+<p><strong>What is open.</strong> All generated content needs a teacher&#x27;s review. The README still says 71 lessons while the course now has 232. Performance scored 76 to 88 on the main routes in the redesign report&#x27;s Lighthouse run; the report lists what to try next. The videos for this page are pending.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="links" data-chapter="Links and credits">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">08</p>
+          <h2 class="cs-h2">Links and credits</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><a href="https://hugolacaci.github.io/xueban/" target="_blank" rel="noopener">Live site</a> · <a href="https://github.com/HugoLacaci/xueban" target="_blank" rel="noopener">Source code</a></p>
+<p><strong>Data.</strong> Dictionary and character data come from open datasets, including CC-CEDICT, Tatoeba, Make Me a Hanzi, JMdict and KanjiVG. Licences and sources are in the app&#x27;s credits page and in <code>docs/SOURCES.md</code> in the repo.</p>
+<p><strong>Credits.</strong> Design, technical direction and AI direction: me. Code: Claude Code under my specs and review.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-next-wrap" aria-label="Next project">
+    <div class="wrap">
+      <a class="panel cs-next" href="lexa.html" data-reveal>
+        <span class="cs-next-plate"><img src="../files/covers/lexa.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cs-next-body">
+          <span class="label">Next project</span>
+          <span class="cs-next-title">Lexa</span>
+          <span class="cs-next-lead">A floating English to Spanish translator for Windows. Select text in any app, press Ctrl+Alt+T, read it in a serif that feels like Windows 11. It never hides itself.</span>
+          <span class="disc-row"><span class="disc">Tauri 2</span><span class="disc">Svelte 5</span><span class="disc">SvelteKit</span></span>
+          <span class="work-go">Read it →</span>
+        </span>
+      </a>
+      
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="display" data-reveal style="--d:80ms"><span class="misprint" data-text="Contact me">Contact me</span></h2>
+          <p class="footer-meta" data-reveal style="--d:140ms">
+            <span>hugo.lacaci@gmail.com</span><span>·</span><span>Madrid, Spain</span>
+          </p>
+        </div>
+        <div class="btn-row" data-reveal style="--d:200ms">
+          <a class="btn btn-solid" href="mailto:hugo.lacaci@gmail.com"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span>Email me</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/hugo-lacaci-torres" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span>LinkedIn ↗</span></a>
+          <a class="btn" href="../index.html#work"><span>All work</span></a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>Hugo Lacaci Torres · Game Designer</span>
+        <span>Madrid · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="../site.js"></script>
+<script src="../components.js"></script>
+</body>
+</html>

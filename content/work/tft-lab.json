@@ -1,0 +1,1015 @@
+{
+ "slug": "tft-lab",
+ "title": "TFT Lab",
+ "description": "A static site that keeps itself current for Teamfight Tactics players: a learning-path trainer, a team planner with a fight simulator, and a pipeline that syncs official data every six hours.",
+ "hero": {
+  "eyebrow": "Case study · Teamfight Tactics study site",
+  "one_liner": "A static site that keeps itself current: it syncs official game data and patch notes every six hours, validates them, and deploys, while teaching players to climb.",
+  "role": "Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
+  "dates": {
+   "start": "Sep 2026",
+   "start_iso": "2026-09-20",
+   "end": "Nov 2026",
+   "end_iso": "2026-11-27"
+  },
+  "facts": [
+   [
+    "Status",
+    "Live, self-updating"
+   ]
+  ],
+  "stack": [
+   "Next.js",
+   "React",
+   "TypeScript",
+   "Tailwind",
+   "Zod",
+   "Vitest",
+   "Playwright",
+   "GitHub Actions"
+  ],
+  "links": [
+   {
+    "kind": "live",
+    "href": "https://hugolacaci.github.io/tft-lab/"
+   },
+   {
+    "kind": "code",
+    "href": "https://github.com/HugoLacaci/tft-lab"
+   }
+  ],
+  "media": {
+   "frame": "browser",
+   "url": "hugolacaci.github.io/tft-lab/lab/board",
+   "video": "files/work/tft-lab/video/hero-loop.mp4",
+   "poster": "files/work/tft-lab/poster/hero-loop.webp",
+   "alt": "Looping clip: champions dragged onto the Team Planner board.",
+   "caption": "The Team Planner: champions dragged from the picker onto the hex board."
+  }
+ },
+ "sections": [
+  {
+   "id": "summary",
+   "nav": "In short",
+   "label": "01",
+   "title": "In short",
+   "blocks": [
+    {
+     "type": "prose",
+     "paragraphs": [
+      "**What it is.** TFT Lab is a study site for Teamfight Tactics. It has guides, a Trainer with a learning path, hex-board drills and puzzles, and a Lab with a team planner and a Monte-Carlo fight simulator.",
+      "**Who it is for.** Players who want to climb from Emerald or Diamond to Master and beyond, and beginners who have never played. The learning path starts at \"Welcome to TFT\".",
+      "**The problem.** Players who want to improve rarely get structured practice, and the game changes every patch, so any study material goes stale fast. I wanted a site that stays on the live patch without me touching it.",
+      "**My role.** Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
+      "**Status.** Live. The site updates itself: a scheduled GitHub Action syncs data every six hours. It is not a meta or stats site: it uses the official Riot API and links out to MetaTFT and tactics.tools instead of copying them."
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "value": "187",
+       "label": "commits",
+       "source": "`git rev-list --count HEAD`, 2026-11-27"
+      },
+      {
+       "value": "165",
+       "label": "of them by the sync bot",
+       "source": "`git shortlog -sn`, 2026-11-27"
+      },
+      {
+       "value": "162",
+       "label": "drill and puzzle scenarios",
+       "source": "JSON files in `content/scenarios/`"
+      },
+      {
+       "value": "6",
+       "suffix": "h",
+       "label": "between scheduled syncs",
+       "source": "cron in `.github/workflows/sync-set.yml`"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge",
+   "nav": "Challenge",
+   "label": "02",
+   "title": "The challenge",
+   "blocks": [
+    {
+     "type": "prose",
+     "paragraphs": [
+      "A TFT patch changes champions, items and augments every couple of weeks. A guide written for one patch is wrong on the next. Most study sites solve this with people: someone has to update them.",
+      "I set myself two constraints. First, **no server and no database**: a static site that costs nothing to host. Second, **nothing hand-copied from Riot that a script can read**: official data, official patch notes, validated before anything ships.",
+      "The hard part was not the sync. It was knowing when to trust it. Some of the site is machine data that can always be refreshed. Some of it, like the tier list and the comps, is hand-curated and breaks when Riot renames something. The pipeline had to tell those two apart."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "nav": "Process",
+   "label": "03",
+   "title": "Creative process",
+   "blocks": [
+    {
+     "type": "prose",
+     "title": "From idea to spec",
+     "paragraphs": [
+      "The idea was a trainer, not a database: decisions on a real hex board, with a hint, an explanation and a drawn solution, then spaced repetition so missed drills come back. The set data (champions, items, traits) is there to feed the drills and the planner.",
+      "I wrote the plan in `docs/PLAN.md` and the boundaries in `docs/POLICY.md` for the larger features, and kept the reasoning in those files so decisions could be revisited."
+     ]
+    },
+    {
+     "type": "prose",
+     "title": "Decisions, and why",
+     "paragraphs": [
+      "**Static export, no backend.** The site is a Next.js static export deployed to GitHub Pages. Nothing to run, nothing to pay for. State lives in the browser.",
+      "**A learning path with gates.** Five modules, from Welcome to Mastery. A lesson passes at 70% of its drills solved and completes at 100%. Players can place themselves by rank to skip ahead, and a locked lesson offers \"unlock anyway\". I wanted guidance without locking people out.",
+      "**Comps first on the home page.** After the first automated updates I moved the comps list to the front, because that is what players come back for each patch.",
+      "**The simulator is an estimate, and says so.** Riot does not ship ability numbers, so abilities are modelled by cost, star level and the stat their text scales with. The page explains how the fight is estimated instead of pretending to be the game client.",
+      "**AI drills run in the browser, with the player's own key.** There is no backend to hold a key, so the player pastes one. Every generated drill must pass the same schema as the hand-written ones before it is saved."
+     ]
+    },
+    {
+     "type": "prose",
+     "title": "What I left out",
+     "paragraphs": [
+      "**No live assistance.** `docs/POLICY.md` limits the project to post-game analysis: nothing reads the game while you play. **No third-party video downloads.** Study Hall embeds YouTube games only after a click.",
+      "**No augment drills from the AI**, because the prompt has no augment catalogue. **No augment analysis of match history**, because Riot stopped shipping augments in match data in 2024.",
+      "**Oracle, the analysis agent, is in progress.** `docs/PLAN.md` defines ten milestones (M1 to M10). Only M1 is built: the game-state ontology and annotated timelines. There is no model analysing games yet."
+     ]
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "date": "2026-09-20",
+       "title": "First commit, then the set sync and the trainer engine",
+       "text": "Sync from CommunityDragon with schema validation, the set hub, and the scenario engine with spaced repetition. The first 50 scenarios and ten guides land the same day.",
+       "source": "`9b5ef2e`, `b649107`, `510a505`, `14d481a`"
+      },
+      {
+       "date": "2026-09-21",
+       "title": "Team planner, fight simulator and deployment",
+       "text": "Then the daily sync applies itself and redeploys; a PR is kept only for a new set.",
+       "source": "`d1fcbd3`, `7b0c01e`"
+      },
+      {
+       "date": "2026-09-24",
+       "title": "Every six hours, a learning path, and Oracle M1",
+       "text": "The validator is loosened after a patch broke it, the learning path and AI drills arrive, and Study Hall gets its first annotated games.",
+       "source": "`f032eef`, `6ba01b8`, `7c87a4e`"
+      },
+      {
+       "date": "2026-11-27",
+       "title": "Curated content fixed for patch 18.7",
+       "text": "The scheduled sync caught Riot's renames and a removed Wisp; I fixed the curated data and the sync passed again.",
+       "source": "`c601fbc`"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tour",
+   "nav": "Tour",
+   "label": "04",
+   "title": "Product tour",
+   "intro": "Clips are real captures of the live site. Click a chapter to jump to it.",
+   "blocks": [
+    {
+     "type": "prose",
+     "title": "Trainer: learn, drill, repeat",
+     "paragraphs": [
+      "The Trainer is the heart of the site. A learning path leads from the basics to Master-level calls, each lesson is a short set of drills on a real board, and tactics puzzles give a ladder by rank."
+     ]
+    },
+    {
+     "type": "annotated",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/trainer/path",
+     "media": {
+      "image": "files/work/tft-lab/img/trainer-path.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": "TFT Lab learning path page with a rank picker and the Welcome to TFT module with its lessons."
+     },
+     "hotspots": [
+      {
+       "x": 25,
+       "y": 20,
+       "title": "One path",
+       "text": "33 lessons in 5 modules, 162 drills. Each lesson teaches one idea, then drills it."
+      },
+      {
+       "x": 29,
+       "y": 40,
+       "title": "Where do you start?",
+       "text": "Pick a rank to open the path up to that level. Everything below your rank stays available."
+      },
+      {
+       "x": 26,
+       "y": 52,
+       "title": "Modules",
+       "text": "The first module is for people who have never played. Progress shows as lessons passed."
+      },
+      {
+       "x": 31,
+       "y": 66,
+       "title": "Lessons",
+       "text": "Lessons open in order. A lesson passes at 70% of its drills solved, and a new lesson carries a NEW marker."
+      }
+     ],
+     "caption": "The learning path, from \"Welcome to TFT\" to Mastery."
+    },
+    {
+     "type": "chaptered",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/trainer",
+     "video": "files/work/tft-lab/video/demo-drill.mp4",
+     "poster": "files/work/tft-lab/poster/demo-drill.webp",
+     "alt": "A positioning drill: a hint, a wrong placement and the drawn solution.",
+     "captions": {
+      "src": "files/work/tft-lab/video/demo-drill.en.vtt",
+      "lang": "en",
+      "label": "English"
+     },
+     "chapters": [
+      {
+       "t": 0,
+       "title": "Open a drill",
+       "text": "A positioning drill: a 2-cost carry sits on the bench."
+      },
+      {
+       "t": 3.81,
+       "title": "Ask for a hint",
+       "text": "The hint nudges without giving the answer."
+      },
+      {
+       "t": 9.1,
+       "title": "Place the unit",
+       "text": "A wrong spot on purpose, to see the feedback."
+      },
+      {
+       "t": 15.75,
+       "title": "Submit",
+       "text": "Submit the answer."
+      },
+      {
+       "t": 21.14,
+       "title": "Solution drawn",
+       "text": "The correct placement is drawn on the board, with the principle and a link to the guide."
+      }
+     ],
+     "caption": "A board drill with a hint and a drawn solution."
+    },
+    {
+     "type": "before-after",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/trainer",
+     "w": 1440,
+     "h": 900,
+     "before": {
+      "image": "files/work/tft-lab/img/drill-before.webp",
+      "alt": "Drill before the move: the carry waits on the bench.",
+      "label": "Before"
+     },
+     "after": {
+      "image": "files/work/tft-lab/img/drill-after.webp",
+      "alt": "Drill after the move: the carry has been placed on the board.",
+      "label": "After"
+     },
+     "start": 50,
+     "label": "Drill before and after placing the unit",
+     "caption": "Two frames from the drill recording, before and after placing the unit."
+    },
+    {
+     "type": "chaptered",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/trainer/puzzles",
+     "video": "files/work/tft-lab/video/demo-puzzle.mp4",
+     "poster": "files/work/tft-lab/poster/demo-puzzle.webp",
+     "alt": "A tactics puzzle: read the position, choose an answer, submit and review.",
+     "chapters": [
+      {
+       "t": 0,
+       "title": "Open puzzles",
+       "text": "Tactics puzzles in a ladder by rank, starting at Iron to Silver."
+      },
+      {
+       "t": 4.28,
+       "title": "Read the position",
+       "text": "Read the scenario and the answer options."
+      },
+      {
+       "t": 6.78,
+       "title": "Choose an answer",
+       "text": "Pick an option."
+      },
+      {
+       "t": 11.49,
+       "title": "Submit and review",
+       "text": "Correctness, explanation and the principle behind the answer."
+      }
+     ],
+     "caption": "Puzzles are one board and one best move, like chess puzzles."
+    },
+    {
+     "type": "annotated",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/trainer/ai",
+     "media": {
+      "image": "files/work/tft-lab/img/trainer-ai.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": "The AI drills page: focus areas, rank tiers, a count and an empty API key field."
+     },
+     "hotspots": [
+      {
+       "x": 25,
+       "y": 32,
+       "title": "Your focus",
+       "text": "The generator reads your weakest categories and recent misses. Until it has data, it writes a spread of fundamentals."
+      },
+      {
+       "x": 25,
+       "y": 42,
+       "title": "Rank and count",
+       "text": "Choose the tier to write at and how many drills to generate."
+      },
+      {
+       "x": 75,
+       "y": 40,
+       "title": "Your own key",
+       "text": "There is no backend, so the key stays in this browser and requests go straight from it."
+      },
+      {
+       "x": 25,
+       "y": 72,
+       "title": "Generated drills",
+       "text": "Each one is checked against the scenario schema before it is saved and played like any other drill."
+      }
+     ],
+     "caption": "AI-written drills for the player's own weak spots. The key field is empty."
+    },
+    {
+     "type": "prose",
+     "title": "Lab: plan a team, simulate the fight",
+     "paragraphs": [
+      "The Lab holds the tools. The Team Planner puts every champion, item and augment of the live set on the real board, with an enemy board opposite and an in-game style trait tracker. Simulate fight runs the fight many times and reports win rate, survivors and damage per unit. The roll-odds calculator gives the chance of hitting a unit, with an exact closed form and a seeded Monte-Carlo check."
+     ]
+    },
+    {
+     "type": "chaptered",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/lab/board",
+     "video": "files/work/tft-lab/video/demo-planner.mp4",
+     "poster": "files/work/tft-lab/poster/demo-planner.webp",
+     "alt": "Building an enemy board and a player board in the Team Planner, then running 200 simulated fights.",
+     "chapters": [
+      {
+       "t": 0,
+       "title": "Open the planner",
+       "text": "Versus mode, with an empty board on each side."
+      },
+      {
+       "t": 2.95,
+       "title": "Build the enemy board",
+       "text": "Drag champions from the picker onto the enemy hexes."
+      },
+      {
+       "t": 19.25,
+       "title": "Build your board",
+       "text": "Switch sides and place your champions; the trait tracker updates live."
+      },
+      {
+       "t": 43.85,
+       "title": "Run the simulator",
+       "text": "Run 200 fights and read the win rate and per-unit results."
+      }
+     ],
+     "caption": "The Team Planner and the fight simulator. The recording is edited: I cut a failed take of the item step."
+    },
+    {
+     "type": "annotated",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/lab/board",
+     "media": {
+      "image": "files/work/tft-lab/img/lab-board-built-sim.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": "Team Planner result panel after 200 simulated fights, with a per-unit damage table."
+     },
+     "hotspots": [
+      {
+       "x": 34,
+       "y": 22,
+       "title": "Unit editor",
+       "text": "Click a unit to set its star level and items."
+      },
+      {
+       "x": 76,
+       "y": 20,
+       "title": "Champion picker",
+       "text": "Every champion of the live set, with hover cards."
+      },
+      {
+       "x": 19,
+       "y": 38,
+       "title": "Trait tracker",
+       "text": "Coloured by the tier reached on each side."
+      },
+      {
+       "x": 44,
+       "y": 47,
+       "title": "Win rate",
+       "text": "The share of the 200 simulated fights each side won."
+      },
+      {
+       "x": 44,
+       "y": 66,
+       "title": "Per-unit results",
+       "text": "Damage dealt and taken, healing and casts per unit."
+      }
+     ],
+     "caption": "Reading a result. The page explains how the fight is estimated: it is not the game client."
+    },
+    {
+     "type": "frame",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/lab/odds",
+     "media": {
+      "image": "files/work/tft-lab/img/lab-odds.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": "The roll-odds calculator with sliders for level, gold and copies held, and a bar chart of copies found."
+     },
+     "caption": "Roll odds: sliders in, probabilities and a distribution out."
+    },
+    {
+     "type": "prose",
+     "title": "The site around it",
+     "paragraphs": [
+      "Global search opens with Ctrl+K and covers champions, items, guides and drills. The home page leads with the comps of the live patch. Study Hall breaks down real games by stage, with a study guide for each and an editor for annotating timelines."
+     ]
+    },
+    {
+     "type": "chaptered",
+     "frame": "browser",
+     "url": "hugolacaci.github.io/tft-lab/",
+     "video": "files/work/tft-lab/video/demo-search.mp4",
+     "poster": "files/work/tft-lab/poster/demo-search.webp",
+     "alt": "Opening the search palette with Ctrl+K, typing a query and jumping to a result.",
+     "chapters": [
+      {
+       "t": 0,
+       "title": "Open the site",
+       "text": "The comps-first home page."
+      },
+      {
+       "t": 3.75,
+       "title": "Open search",
+       "text": "Ctrl+K opens the global search."
+      },
+      {
+       "t": 5.03,
+       "title": "Type a query",
+       "text": "Results filter as you type."
+      },
+      {
+       "t": 8.61,
+       "title": "Keyboard navigation",
+       "text": "Arrow keys move through the results."
+      },
+      {
+       "t": 10.73,
+       "title": "Jump to a result",
+       "text": "Enter goes straight to the page."
+      }
+     ],
+     "caption": "Search, keyboard only."
+    },
+    {
+     "type": "demo",
+     "src": "https://hugolacaci.github.io/tft-lab/",
+     "title": "TFT Lab, live",
+     "poster": "files/work/tft-lab/img/home-desktop-fold.webp",
+     "note": "Loads the live site inside this frame.",
+     "aspect": "16 / 10"
+    }
+   ]
+  },
+  {
+   "id": "built",
+   "nav": "How it was built",
+   "label": "05",
+   "title": "How it was built",
+   "blocks": [
+    {
+     "type": "prose",
+     "title": "The interesting part, in plain words",
+     "paragraphs": [
+      "Think of the site as a newspaper that reprints itself. Every six hours a robot checks two official sources: the game's data and Riot's patch notes. It copies what changed, then runs a long list of checks. If the checks pass, the new pages go live within minutes. If something that I wrote by hand no longer matches the game, the robot still publishes the fresh data and opens a ticket telling me what to fix. If something is badly wrong, it publishes nothing and asks me to review.",
+      "165 of the 187 commits in the repo were made by that robot. I did not write them, and nobody had to remember to run anything."
+     ]
+    },
+    {
+     "type": "diagram",
+     "id": "tft-pipeline",
+     "title": "TFT Lab update pipeline",
+     "desc": "CommunityDragon and Riot patch notes feed a GitHub Action that runs every six hours. It runs the sync scripts, then validation and tests. With no hard error on the same set, it commits and deploys to GitHub Pages; if curated content is stale the data still ships and an issue lists what to fix. A hard validation error or a new set opens a pull request for human review.",
+     "width": 1340,
+     "height": 430,
+     "min_width": 820,
+     "groups": [
+      {
+       "x": 10,
+       "y": 30,
+       "w": 230,
+       "h": 370,
+       "label": "SOURCES"
+      },
+      {
+       "x": 1112,
+       "y": 10,
+       "w": 218,
+       "h": 410,
+       "label": "OUTCOMES"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "cd",
+       "x": 30,
+       "y": 90,
+       "w": 190,
+       "h": 64,
+       "label": "CommunityDragon",
+       "sub": "set data",
+       "kind": "source"
+      },
+      {
+       "id": "rn",
+       "x": 30,
+       "y": 270,
+       "w": 190,
+       "h": 64,
+       "label": "Riot patch notes",
+       "sub": "patch text",
+       "kind": "source"
+      },
+      {
+       "id": "gha",
+       "x": 290,
+       "y": 180,
+       "w": 210,
+       "h": 64,
+       "label": "GitHub Action",
+       "sub": "scheduled · every 6 h"
+      },
+      {
+       "id": "sync",
+       "x": 545,
+       "y": 180,
+       "w": 190,
+       "h": 64,
+       "label": "sync scripts",
+       "sub": "scripts/sync-*.ts"
+      },
+      {
+       "id": "val",
+       "x": 780,
+       "y": 180,
+       "w": 180,
+       "h": 64,
+       "label": "validate + tests"
+      },
+      {
+       "id": "ok",
+       "x": 1130,
+       "y": 50,
+       "w": 190,
+       "h": 64,
+       "label": "commit + deploy",
+       "sub": "GitHub Pages",
+       "kind": "ok"
+      },
+      {
+       "id": "pr",
+       "x": 1130,
+       "y": 180,
+       "w": 190,
+       "h": 64,
+       "label": "open PR",
+       "sub": "human review",
+       "kind": "review"
+      },
+      {
+       "id": "issue",
+       "x": 1130,
+       "y": 310,
+       "w": 190,
+       "h": 64,
+       "label": "open issue",
+       "sub": "for a human",
+       "kind": "issue"
+      }
+     ],
+     "edges": [
+      {
+       "from": "cd",
+       "to": "gha",
+       "elbow_x": 255
+      },
+      {
+       "from": "rn",
+       "to": "gha",
+       "elbow_x": 255
+      },
+      {
+       "from": "gha",
+       "to": "sync"
+      },
+      {
+       "from": "sync",
+       "to": "val"
+      },
+      {
+       "from": "val",
+       "to": "ok",
+       "kind": "ok",
+       "elbow_x": 990,
+       "label": "same set,\nno hard error",
+       "label_at": [
+        1060,
+        60
+       ]
+      },
+      {
+       "from": "val",
+       "to": "pr",
+       "kind": "review",
+       "label": "validation error\nor new set",
+       "label_at": [
+        1060,
+        186
+       ]
+      },
+      {
+       "from": "val",
+       "to": "issue",
+       "kind": "issue",
+       "elbow_x": 990,
+       "label": "curated content\nstale: data ships",
+       "label_at": [
+        1060,
+        318
+       ]
+      }
+     ],
+     "legend": [
+      [
+       "ok",
+       "ships on its own"
+      ],
+      [
+       "review",
+       "waits for me"
+      ],
+      [
+       "issue",
+       "flags for me"
+      ]
+     ],
+     "caption": "Source: `.github/workflows/sync-set.yml` and `deploy.yml`, and the README section \"How the set layer works\". A failed run also opens an issue.",
+     "narrow": {
+      "width": 360,
+      "height": 760,
+      "groups": [
+       {
+        "x": 0,
+        "y": 8,
+        "w": 360,
+        "h": 104,
+        "label": "SOURCES"
+       },
+       {
+        "x": 140,
+        "y": 448,
+        "w": 220,
+        "h": 306,
+        "label": "OUTCOMES"
+       }
+      ],
+      "nodes": {
+       "cd": [
+        10,
+        40,
+        165,
+        60
+       ],
+       "rn": [
+        185,
+        40,
+        165,
+        60
+       ],
+       "gha": [
+        70,
+        150,
+        220,
+        60
+       ],
+       "sync": [
+        70,
+        250,
+        220,
+        60
+       ],
+       "val": [
+        70,
+        350,
+        220,
+        56
+       ],
+       "ok": [
+        150,
+        480,
+        200,
+        60
+       ],
+       "pr": [
+        150,
+        580,
+        200,
+        60
+       ],
+       "issue": [
+        150,
+        680,
+        200,
+        60
+       ]
+      },
+      "edges": [
+       {
+        "from": "cd",
+        "to": "gha",
+        "from_side": "bottom",
+        "to_side": "top",
+        "elbow_y": 128
+       },
+       {
+        "from": "rn",
+        "to": "gha",
+        "from_side": "bottom",
+        "to_side": "top",
+        "elbow_y": 128
+       },
+       {
+        "from": "gha",
+        "to": "sync",
+        "from_side": "bottom",
+        "to_side": "top"
+       },
+       {
+        "from": "sync",
+        "to": "val",
+        "from_side": "bottom",
+        "to_side": "top"
+       },
+       {
+        "from": "val",
+        "to": "ok",
+        "from_side": "bottom",
+        "to_side": "left",
+        "via": [
+         [
+          180,
+          428
+         ],
+         [
+          22,
+          428
+         ],
+         [
+          22,
+          510
+         ]
+        ],
+        "label_at": [
+         84,
+         486
+        ]
+       },
+       {
+        "from": "val",
+        "to": "pr",
+        "from_side": "bottom",
+        "to_side": "left",
+        "via": [
+         [
+          180,
+          428
+         ],
+         [
+          22,
+          428
+         ],
+         [
+          22,
+          610
+         ]
+        ],
+        "label_at": [
+         84,
+         586
+        ]
+       },
+       {
+        "from": "val",
+        "to": "issue",
+        "from_side": "bottom",
+        "to_side": "left",
+        "via": [
+         [
+          180,
+          428
+         ],
+         [
+          22,
+          428
+         ],
+         [
+          22,
+          710
+         ]
+        ],
+        "label_at": [
+         84,
+         686
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "prose",
+     "title": "The pieces",
+     "paragraphs": [
+      "**Stack.** Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind v4, MDX for the guides, Zustand for browser state, `@dnd-kit` for dragging on the board, Zod for validation, Vitest and Playwright for tests. No backend and no database.",
+      "**One data layer.** `scripts/sync-set.ts` reads CommunityDragon, validates the raw shape with Zod, picks the live set and writes normalised data. The UI reads only that. Nothing outside a few folders may hardcode a set number, and the validator enforces it.",
+      "**Two kinds of content.** Generated data can always be refreshed. Curated content (comps, tier lists, Wisp costs) is checked against it. A mismatch is a warning, not a stop, so a renamed augment cannot freeze the site. `validate:strict` makes warnings fatal when I author content.",
+      "**Ontology package.** `packages/ontology` holds a JSON Schema for game state and generates TypeScript types from it. A test fails if the schema and the types drift. A Pydantic generator is wired as a script but has not been run, because there is no Python service yet.",
+      "**Simulator.** `lib/sim` runs seeded fights from synced stats and models abilities by cost, star and scaling stat. It is an estimate and the page says so."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "nav": "AI direction",
+   "label": "06",
+   "title": "How I directed the AI",
+   "intro": "This repo has no CLAUDE.md and no prompt archive, so I show what does exist: the plan, the policy, the workflow comments, the validation gates and the commits. The commits carry Co-Authored-By trailers for Claude models.",
+   "blocks": [
+    {
+     "type": "ai",
+     "title": "Rules written down, gates that can fail",
+     "steps": [
+      {
+       "name": "Plan",
+       "text": "`docs/PLAN.md` sets milestones M1 to M10, each with a \"done when\" that can be checked, plus open questions and the risks most likely to sink the project."
+      },
+      {
+       "name": "Standing rules",
+       "text": "`docs/POLICY.md` says what is built and what is not: official sources, no third-party video, post-game only, the Riot notice on every page."
+      },
+      {
+       "name": "Gates the AI must pass",
+       "text": "`npm run build` runs `validate` first. CI runs unit tests and Playwright. A test fails if the ontology schema and its types drift. AI-written drills must pass `ScenarioSchema` before they are saved."
+      },
+      {
+       "name": "Review",
+       "text": "The scheduled sync reports back to me: a clean run commits, stale content opens an issue, a hard error opens a PR. I read those and decide."
+      }
+     ],
+     "excerpts": [
+      {
+       "quote": "Oracle never asserts game state it did not read from a tool result.",
+       "source": "docs/PLAN.md:5",
+       "note": "The rule for the planned analysis agent. Every claim has to point at evidence, so the model cannot talk its way past the data. Oracle itself is only planned; this is the rule it has to meet."
+      },
+      {
+       "quote": "No downloading or storing third-party video.",
+       "source": "docs/POLICY.md:7",
+       "note": "A boundary stated as a hard rule, not a preference. It rules out whole implementation paths before any code is written."
+      },
+      {
+       "quote": "Post-game analysis only. Nothing reads the game live, tells the player what to do while playing, or injects input.",
+       "source": "docs/POLICY.md:21",
+       "note": "The line I would not cross for a Riot game: nothing live."
+      },
+      {
+       "quote": "the DATA must still ship when Riot renames an augment mid-set.",
+       "source": "scripts/validate.ts:9-10",
+       "note": "The comment that explains why curated mismatches are warnings. It was written after the strict version stopped the site (see the iteration below)."
+      },
+      {
+       "quote": "A failed run also opens an issue, so a silent break cannot last for days.",
+       "source": ".github/workflows/sync-set.yml:14",
+       "note": "A scheduled job nobody watches must report its own failure."
+      },
+      {
+       "quote": "The schema is what prevents drift; the Python models are generated from it when the API exists.",
+       "source": "docs/PLAN.md:34",
+       "note": "This is also why I do not claim Python models: the plan says they are not generated yet."
+      }
+     ],
+     "iterations": [
+      {
+       "title": "The validation gate: too strict, then right, then proven",
+       "prompt": {
+        "text": "There is no prompt log in the repo, so this follows the commits. The first validator treated any curated reference to something Riot had removed as a fatal error."
+       },
+       "result": {
+        "text": "Patch 18.3 renamed an item and removed a Wisp. The daily run failed and, in the commit's words, \"the site stayed on 18.2\" (`f032eef`)."
+       },
+       "correction": {
+        "text": "Curated mismatches became warnings, strict only on request. The workflow now runs every six hours, commits the data on warnings and opens an issue, opens a PR on hard errors, and reports a failed run as an issue. The comps page shows a \"curated on 18.2b, patch 18.3 is live\" note until I re-verify."
+       },
+       "final": {
+        "text": "On 2026-11-27 the gate caught Riot renaming three augment ids and removing a Wisp in 18.4. The sync left the 18.7 data on a review branch. I fixed the curated content and the sync passed again (`c601fbc`)."
+       }
+      }
+     ],
+     "mistakes": [
+      {
+       "what": "A step condition used `secrets.RIOT_API_KEY`, which GitHub does not allow there.",
+       "caught": "The fix landed the same day as the planner commit that came before it (`d1fcbd3`, then `8c7b260`). A workflow expression is not something the local checks run.",
+       "fix": "Read the secret through `env` and test that instead (`8c7b260`, 2026-09-21).",
+       "source": "8c7b260"
+      },
+      {
+       "what": "The font download script paired each subset comment with the wrong @font-face, so the first download picked the latin-ext files.",
+       "caught": "Headings fell back to sans-serif.",
+       "fix": "Pair the comment with the face that follows it and re-download (`eba8731`).",
+       "source": "eba8731"
+      },
+      {
+       "what": "The first validator was too strict for a site meant to update itself: one renamed augment stopped every update.",
+       "caught": "The scheduled run failed and the live site stayed a patch behind.",
+       "fix": "Two severities, plus an issue on failure (`f032eef`).",
+       "source": "f032eef"
+      },
+      {
+       "what": "The XP table was modelled per level you reach. It is per level you stand at, and it changed between patches 18.1 and 18.2.",
+       "caught": "While annotating two real games for Study Hall, as `docs/PLAN.md` records.",
+       "fix": "Constants corrected, consumers updated, and the needed XP stored per round (`6a72db7`).",
+       "source": "6a72db7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outcome",
+   "nav": "Outcome",
+   "label": "07",
+   "title": "Outcome and lessons",
+   "blocks": [
+    {
+     "type": "prose",
+     "paragraphs": [
+      "**Outcome.** TFT Lab is live and keeps itself on the current patch. It has a learning path of 33 lessons, 162 scenarios, a team planner with a fight simulator, and a pipeline that has made 165 commits on its own.",
+      "**Split the content by how it rots.** Machine data can be refreshed on a schedule. Hand-written content has to be checked against it. Giving them different failure modes was the decision that kept the site alive.",
+      "**A gate needs two severities.** My first gate was strict and the site froze. A gate that blocks everything gets switched off; one that says what is wrong and keeps shipping gets used.",
+      "**Make the robot report.** The job opens an issue or a PR instead of failing quietly.",
+      "**Be honest about limits.** The simulator is an estimate. The tier list is curated by hand and needs a check each patch. Oracle has one milestone of ten done. Wisp gold costs are the one exception to the official-sources rule: Riot does not publish them, so the README documents that they come from a public lolchess table.",
+      "**Next.** The plan's next milestone is the Riot API path (M2), which is blocked on getting a Riot API product key."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "nav": "Links",
+   "label": "08",
+   "title": "Links and credits",
+   "blocks": [
+    {
+     "type": "prose",
+     "paragraphs": [
+      "**Live:** [hugolacaci.github.io/tft-lab](https://hugolacaci.github.io/tft-lab/). **Code:** [github.com/HugoLacaci/tft-lab](https://github.com/HugoLacaci/tft-lab).",
+      "**Data and credits.** Set data from CommunityDragon and Riot's public patch notes. Statistics from the official Riot API. Icons are mirrored from CommunityDragon. Study Hall links to real games by streamers and pros, embedded from YouTube only after a click. Code written by Claude Code (Claude models) under my specs and review.",
+      "TFT Lab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
+     ]
+    }
+   ]
+  }
+ ],
+ "next": "soul-esmeralda"
+}

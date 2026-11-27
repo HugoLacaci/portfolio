@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TFT Lab · Hugo Lacaci Torres</title>
+<meta name="description" content="A static site that keeps itself current for Teamfight Tactics players: a learning-path trainer, a team planner with a fight simulator, and a pipeline that syncs official data every">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TFT Lab · Hugo Lacaci Torres">
+<meta property="og:description" content="A static site that keeps itself current for Teamfight Tactics players: a learning-path trainer, a team planner with a fight simulator, and a pipeline that syncs official data every">
+<meta property="og:url" content="https://hugolacaci.github.io/work/tft-lab.html">
+<meta property="og:image" content="https://hugolacaci.github.io/files/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugo Lacaci, Game Designer. Eight projects.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0710">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0710'/><circle cx='13' cy='16' r='9' fill='%23FF3D57'/><circle cx='20' cy='16' r='9' fill='%237C4DFF' fill-opacity='.8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../components.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-screen" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-mark" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Lacaci</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a href="../play.html">Play</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+  <span class="nav-progress" aria-hidden="true"></span>
+</nav>
+
+<nav class="rail" aria-label="Page sections"></nav>
+
+<main class="shell">
+
+  <header class="cs-hero" id="top" data-chapter="Top">
+    <canvas class="page-head-scope" data-seed="tft-lab" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <a class="backlink" href="../index.html#work">← All work</a>
+      <div class="cs-hero-grid">
+        <div class="cs-hero-text">
+          <p class="label">Case study · Teamfight Tactics study site</p>
+          <h1 class="display page-title cs-title"><span class="misprint" data-text="TFT Lab">TFT Lab</span></h1>
+          <p class="lead">A static site that keeps itself current: it syncs official game data and patch notes every six hours, validates them, and deploys, while teaching players to climb.</p>
+        </div>
+        <div class="cs-hero-meta">
+          <dl class="cs-facts">
+            <div><dt>Role</dt><dd>Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</dd></div>
+            <div><dt>Dates</dt><dd><time datetime="2026-09-20">Sep 2026</time> – <time datetime="2026-11-27">Nov 2026</time></dd></div>
+            <div><dt>Status</dt><dd>Live, self-updating</dd></div>
+          </dl>
+          <ul class="cs-stack" aria-label="Stack">
+            <li class="disc">Next.js</li><li class="disc">React</li><li class="disc">TypeScript</li><li class="disc">Tailwind</li><li class="disc">Zod</li><li class="disc">Vitest</li><li class="disc">Playwright</li><li class="disc">GitHub Actions</li>
+          </ul>
+          <div class="btn-row cs-hero-links"><a class="btn btn-solid" href="https://hugolacaci.github.io/tft-lab/" target="_blank" rel="noopener"><span>Live ↗</span></a><a class="btn" href="https://github.com/HugoLacaci/tft-lab" target="_blank" rel="noopener"><span>Code ↗</span></a></div>
+        </div>
+      </div>
+      <div class="cs-hero-media" data-reveal>
+        <div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/lab/board</span><span class="frame-pad"></span></div><div class="frame-body"><video class="cs-media cs-loop" data-hero-video muted loop playsinline preload="none" poster="../files/work/tft-lab/poster/hero-loop.webp" aria-label="Looping clip: champions dragged onto the Team Planner board."><source data-src="../files/work/tft-lab/video/hero-loop.mp4" type="video/mp4"></video><button class="cs-loop-toggle" type="button" data-video-toggle hidden aria-pressed="false"><span class="cs-loop-ico" aria-hidden="true"></span><span class="cs-loop-txt">Pause</span></button></div></div>
+        <p class="figure-caption cs-caption">The Team Planner: champions dragged from the picker onto the hex board.</p>
+      </div>
+    </div>
+  </header>
+  <nav class="cs-secnav" aria-label="On this page" data-secnav>
+    <div class="wrap"><ol class="cs-secnav-list"><li><a href="#summary">In short</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#process">Process</a></li><li><a href="#tour">Tour</a></li><li><a href="#built">How it was built</a></li><li><a href="#ai">AI direction</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#links">Links</a></li></ol></div>
+  </nav>
+  <section class="section cs-section" id="summary" data-chapter="In short">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">01</p>
+          <h2 class="cs-h2">In short</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>What it is.</strong> TFT Lab is a study site for Teamfight Tactics. It has guides, a Trainer with a learning path, hex-board drills and puzzles, and a Lab with a team planner and a Monte-Carlo fight simulator.</p>
+<p><strong>Who it is for.</strong> Players who want to climb from Emerald or Diamond to Master and beyond, and beginners who have never played. The learning path starts at &quot;Welcome to TFT&quot;.</p>
+<p><strong>The problem.</strong> Players who want to improve rarely get structured practice, and the game changes every patch, so any study material goes stale fast. I wanted a site that stays on the live patch without me touching it.</p>
+<p><strong>My role.</strong> Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</p>
+<p><strong>Status.</strong> Live. The site updates itself: a scheduled GitHub Action syncs data every six hours. It is not a meta or stats site: it uses the official Riot API and links out to MetaTFT and tactics.tools instead of copying them.</p>
+</div>
+<div class="cs-stats" data-reveal>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="187" data-dec="0">187</span></p><p class="cs-stat-label">commits</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>git rev-list --count HEAD</code>, 2026-11-27</p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="165" data-dec="0">165</span></p><p class="cs-stat-label">of them by the sync bot</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>git shortlog -sn</code>, 2026-11-27</p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="162" data-dec="0">162</span></p><p class="cs-stat-label">drill and puzzle scenarios</p><p class="cs-stat-src"><span class="sr-only">Source: </span>JSON files in <code>content/scenarios/</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="6" data-dec="0">6</span><span class="suffix">h</span></p><p class="cs-stat-label">between scheduled syncs</p><p class="cs-stat-src"><span class="sr-only">Source: </span>cron in <code>.github/workflows/sync-set.yml</code></p></div>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="challenge" data-chapter="Challenge">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">02</p>
+          <h2 class="cs-h2">The challenge</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p>A TFT patch changes champions, items and augments every couple of weeks. A guide written for one patch is wrong on the next. Most study sites solve this with people: someone has to update them.</p>
+<p>I set myself two constraints. First, <strong>no server and no database</strong>: a static site that costs nothing to host. Second, <strong>nothing hand-copied from Riot that a script can read</strong>: official data, official patch notes, validated before anything ships.</p>
+<p>The hard part was not the sync. It was knowing when to trust it. Some of the site is machine data that can always be refreshed. Some of it, like the tier list and the comps, is hand-curated and breaks when Riot renames something. The pipeline had to tell those two apart.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="process" data-chapter="Process">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">03</p>
+          <h2 class="cs-h2">Creative process</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">From idea to spec</h3>
+<p>The idea was a trainer, not a database: decisions on a real hex board, with a hint, an explanation and a drawn solution, then spaced repetition so missed drills come back. The set data (champions, items, traits) is there to feed the drills and the planner.</p>
+<p>I wrote the plan in <code>docs/PLAN.md</code> and the boundaries in <code>docs/POLICY.md</code> for the larger features, and kept the reasoning in those files so decisions could be revisited.</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Decisions, and why</h3>
+<p><strong>Static export, no backend.</strong> The site is a Next.js static export deployed to GitHub Pages. Nothing to run, nothing to pay for. State lives in the browser.</p>
+<p><strong>A learning path with gates.</strong> Five modules, from Welcome to Mastery. A lesson passes at 70% of its drills solved and completes at 100%. Players can place themselves by rank to skip ahead, and a locked lesson offers &quot;unlock anyway&quot;. I wanted guidance without locking people out.</p>
+<p><strong>Comps first on the home page.</strong> After the first automated updates I moved the comps list to the front, because that is what players come back for each patch.</p>
+<p><strong>The simulator is an estimate, and says so.</strong> Riot does not ship ability numbers, so abilities are modelled by cost, star level and the stat their text scales with. The page explains how the fight is estimated instead of pretending to be the game client.</p>
+<p><strong>AI drills run in the browser, with the player&#x27;s own key.</strong> There is no backend to hold a key, so the player pastes one. Every generated drill must pass the same schema as the hand-written ones before it is saved.</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">What I left out</h3>
+<p><strong>No live assistance.</strong> <code>docs/POLICY.md</code> limits the project to post-game analysis: nothing reads the game while you play. <strong>No third-party video downloads.</strong> Study Hall embeds YouTube games only after a click.</p>
+<p><strong>No augment drills from the AI</strong>, because the prompt has no augment catalogue. <strong>No augment analysis of match history</strong>, because Riot stopped shipping augments in match data in 2024.</p>
+<p><strong>Oracle, the analysis agent, is in progress.</strong> <code>docs/PLAN.md</code> defines ten milestones (M1 to M10). Only M1 is built: the game-state ontology and annotated timelines. There is no model analysing games yet.</p>
+</div>
+<ol class="cs-timeline" data-reveal>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-09-20">2026-09-20</time></p><div class="cs-tl-body"><p class="cs-tl-title">First commit, then the set sync and the trainer engine</p><p class="cs-tl-text">Sync from CommunityDragon with schema validation, the set hub, and the scenario engine with spaced repetition. The first 50 scenarios and ten guides land the same day.</p><p class="cs-tl-src"><code>9b5ef2e</code>, <code>b649107</code>, <code>510a505</code>, <code>14d481a</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-09-21">2026-09-21</time></p><div class="cs-tl-body"><p class="cs-tl-title">Team planner, fight simulator and deployment</p><p class="cs-tl-text">Then the daily sync applies itself and redeploys; a PR is kept only for a new set.</p><p class="cs-tl-src"><code>d1fcbd3</code>, <code>7b0c01e</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-09-24">2026-09-24</time></p><div class="cs-tl-body"><p class="cs-tl-title">Every six hours, a learning path, and Oracle M1</p><p class="cs-tl-text">The validator is loosened after a patch broke it, the learning path and AI drills arrive, and Study Hall gets its first annotated games.</p><p class="cs-tl-src"><code>f032eef</code>, <code>6ba01b8</code>, <code>7c87a4e</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-27">2026-11-27</time></p><div class="cs-tl-body"><p class="cs-tl-title">Curated content fixed for patch 18.7</p><p class="cs-tl-text">The scheduled sync caught Riot&#x27;s renames and a removed Wisp; I fixed the curated data and the sync passed again.</p><p class="cs-tl-src"><code>c601fbc</code></p></div></li>
+</ol>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="tour" data-chapter="Tour">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">04</p>
+          <h2 class="cs-h2">Product tour</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">Clips are real captures of the live site. Click a chapter to jump to it.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Trainer: learn, drill, repeat</h3>
+<p>The Trainer is the heart of the site. A learning path leads from the basics to Master-level calls, each lesson is a short set of drills on a real board, and tactics puzzles give a ladder by rank.</p>
+</div>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/trainer/path</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/tft-lab/img/trainer-path.webp" alt="TFT Lab learning path page with a rank picker and the Welcome to TFT module with its lessons." width="1440" height="900" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-pin-1" aria-expanded="false" aria-controls="annot-note-1" style="--x:25%;--y:20%" aria-label="Hotspot 1: One path"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-pin-2" aria-expanded="false" aria-controls="annot-note-2" style="--x:29%;--y:40%" aria-label="Hotspot 2: Where do you start?"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-pin-3" aria-expanded="false" aria-controls="annot-note-3" style="--x:26%;--y:52%" aria-label="Hotspot 3: Modules"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-pin-4" aria-expanded="false" aria-controls="annot-note-4" style="--x:31%;--y:66%" aria-label="Hotspot 4: Lessons"><span aria-hidden="true">4</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-note-1" data-pin="annot-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">One path</p><p>33 lessons in 5 modules, 162 drills. Each lesson teaches one idea, then drills it.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-2" data-pin="annot-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Where do you start?</p><p>Pick a rank to open the path up to that level. Everything below your rank stays available.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-3" data-pin="annot-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">Modules</p><p>The first module is for people who have never played. Progress shows as lessons passed.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-4" data-pin="annot-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">Lessons</p><p>Lessons open in order. A lesson passes at 70% of its drills solved, and a new lesson carries a NEW marker.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">The learning path, from &quot;Welcome to TFT&quot; to Mastery.</figcaption></figure>
+<figure class="cs-chaptered" data-chaptered data-reveal><div class="cs-chaptered-grid"><div class="cs-chaptered-player"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/trainer</span><span class="frame-pad"></span></div><div class="frame-body"><video class="cs-media" id="chapters-video" controls playsinline preload="none" poster="../files/work/tft-lab/poster/demo-drill.webp" aria-label="A positioning drill: a hint, a wrong placement and the drawn solution."><source src="../files/work/tft-lab/video/demo-drill.mp4" type="video/mp4"><track kind="captions" src="../files/work/tft-lab/video/demo-drill.en.vtt" srclang="en" label="English"></video></div></div></div><nav class="cs-chapters" aria-label="Chapters"><p class="cs-mono-label">Chapters</p><ol class="cs-ch-list"><li><button class="cs-ch" type="button" data-t="0" aria-controls="chapters-video"><span class="cs-ch-time num">0:00</span><span class="cs-ch-main"><span class="cs-ch-title">Open a drill</span><span class="cs-ch-desc">A positioning drill: a 2-cost carry sits on the bench.</span></span></button></li><li><button class="cs-ch" type="button" data-t="3.81" aria-controls="chapters-video"><span class="cs-ch-time num">0:03</span><span class="cs-ch-main"><span class="cs-ch-title">Ask for a hint</span><span class="cs-ch-desc">The hint nudges without giving the answer.</span></span></button></li><li><button class="cs-ch" type="button" data-t="9.1" aria-controls="chapters-video"><span class="cs-ch-time num">0:09</span><span class="cs-ch-main"><span class="cs-ch-title">Place the unit</span><span class="cs-ch-desc">A wrong spot on purpose, to see the feedback.</span></span></button></li><li><button class="cs-ch" type="button" data-t="15.75" aria-controls="chapters-video"><span class="cs-ch-time num">0:15</span><span class="cs-ch-main"><span class="cs-ch-title">Submit</span><span class="cs-ch-desc">Submit the answer.</span></span></button></li><li><button class="cs-ch" type="button" data-t="21.14" aria-controls="chapters-video"><span class="cs-ch-time num">0:21</span><span class="cs-ch-main"><span class="cs-ch-title">Solution drawn</span><span class="cs-ch-desc">The correct placement is drawn on the board, with the principle and a link to the guide.</span></span></button></li></ol></nav></div><figcaption class="figure-caption cs-caption">A board drill with a hint and a drawn solution.</figcaption></figure>
+<figure class="cs-ba-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/trainer</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-ba" data-before-after style="--pos:50%"><img class="cs-ba-after" src="../files/work/tft-lab/img/drill-after.webp" alt="Drill after the move: the carry has been placed on the board." width="1440" height="900" loading="lazy" decoding="async"><div class="cs-ba-before"><img src="../files/work/tft-lab/img/drill-before.webp" alt="Drill before the move: the carry waits on the bench." width="1440" height="900" loading="lazy" decoding="async"></div><span class="cs-tag cs-ba-tag is-before" aria-hidden="true">Before</span><span class="cs-tag cs-ba-tag is-after" aria-hidden="true">After</span><span class="cs-ba-line" aria-hidden="true"></span><span class="cs-ba-knob" aria-hidden="true"></span><input class="cs-ba-range" id="ba" type="range" min="0" max="100" step="1" value="50" aria-label="Drill before and after placing the unit"></div></div></div><figcaption class="figure-caption cs-caption">Two frames from the drill recording, before and after placing the unit.</figcaption></figure>
+<figure class="cs-chaptered" data-chaptered data-reveal><div class="cs-chaptered-grid"><div class="cs-chaptered-player"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/trainer/puzzles</span><span class="frame-pad"></span></div><div class="frame-body"><video class="cs-media" id="chapters-2-video" controls playsinline preload="none" poster="../files/work/tft-lab/poster/demo-puzzle.webp" aria-label="A tactics puzzle: read the position, choose an answer, submit and review."><source src="../files/work/tft-lab/video/demo-puzzle.mp4" type="video/mp4"></video></div></div></div><nav class="cs-chapters" aria-label="Chapters"><p class="cs-mono-label">Chapters</p><ol class="cs-ch-list"><li><button class="cs-ch" type="button" data-t="0" aria-controls="chapters-2-video"><span class="cs-ch-time num">0:00</span><span class="cs-ch-main"><span class="cs-ch-title">Open puzzles</span><span class="cs-ch-desc">Tactics puzzles in a ladder by rank, starting at Iron to Silver.</span></span></button></li><li><button class="cs-ch" type="button" data-t="4.28" aria-controls="chapters-2-video"><span class="cs-ch-time num">0:04</span><span class="cs-ch-main"><span class="cs-ch-title">Read the position</span><span class="cs-ch-desc">Read the scenario and the answer options.</span></span></button></li><li><button class="cs-ch" type="button" data-t="6.78" aria-controls="chapters-2-video"><span class="cs-ch-time num">0:06</span><span class="cs-ch-main"><span class="cs-ch-title">Choose an answer</span><span class="cs-ch-desc">Pick an option.</span></span></button></li><li><button class="cs-ch" type="button" data-t="11.49" aria-controls="chapters-2-video"><span class="cs-ch-time num">0:11</span><span class="cs-ch-main"><span class="cs-ch-title">Submit and review</span><span class="cs-ch-desc">Correctness, explanation and the principle behind the answer.</span></span></button></li></ol></nav></div><figcaption class="figure-caption cs-caption">Puzzles are one board and one best move, like chess puzzles.</figcaption></figure>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/trainer/ai</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/tft-lab/img/trainer-ai.webp" alt="The AI drills page: focus areas, rank tiers, a count and an empty API key field." width="1440" height="900" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-2-pin-1" aria-expanded="false" aria-controls="annot-2-note-1" style="--x:25%;--y:32%" aria-label="Hotspot 1: Your focus"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-2-pin-2" aria-expanded="false" aria-controls="annot-2-note-2" style="--x:25%;--y:42%" aria-label="Hotspot 2: Rank and count"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-2-pin-3" aria-expanded="false" aria-controls="annot-2-note-3" style="--x:75%;--y:40%" aria-label="Hotspot 3: Your own key"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-2-pin-4" aria-expanded="false" aria-controls="annot-2-note-4" style="--x:25%;--y:72%" aria-label="Hotspot 4: Generated drills"><span aria-hidden="true">4</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-2-note-1" data-pin="annot-2-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Your focus</p><p>The generator reads your weakest categories and recent misses. Until it has data, it writes a spread of fundamentals.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-2" data-pin="annot-2-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Rank and count</p><p>Choose the tier to write at and how many drills to generate.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-3" data-pin="annot-2-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">Your own key</p><p>There is no backend, so the key stays in this browser and requests go straight from it.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-2-note-4" data-pin="annot-2-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">Generated drills</p><p>Each one is checked against the scenario schema before it is saved and played like any other drill.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">AI-written drills for the player&#x27;s own weak spots. The key field is empty.</figcaption></figure>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Lab: plan a team, simulate the fight</h3>
+<p>The Lab holds the tools. The Team Planner puts every champion, item and augment of the live set on the real board, with an enemy board opposite and an in-game style trait tracker. Simulate fight runs the fight many times and reports win rate, survivors and damage per unit. The roll-odds calculator gives the chance of hitting a unit, with an exact closed form and a seeded Monte-Carlo check.</p>
+</div>
+<figure class="cs-chaptered" data-chaptered data-reveal><div class="cs-chaptered-grid"><div class="cs-chaptered-player"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/lab/board</span><span class="frame-pad"></span></div><div class="frame-body"><video class="cs-media" id="chapters-3-video" controls playsinline preload="none" poster="../files/work/tft-lab/poster/demo-planner.webp" aria-label="Building an enemy board and a player board in the Team Planner, then running 200 simulated fights."><source src="../files/work/tft-lab/video/demo-planner.mp4" type="video/mp4"></video></div></div></div><nav class="cs-chapters" aria-label="Chapters"><p class="cs-mono-label">Chapters</p><ol class="cs-ch-list"><li><button class="cs-ch" type="button" data-t="0" aria-controls="chapters-3-video"><span class="cs-ch-time num">0:00</span><span class="cs-ch-main"><span class="cs-ch-title">Open the planner</span><span class="cs-ch-desc">Versus mode, with an empty board on each side.</span></span></button></li><li><button class="cs-ch" type="button" data-t="2.95" aria-controls="chapters-3-video"><span class="cs-ch-time num">0:02</span><span class="cs-ch-main"><span class="cs-ch-title">Build the enemy board</span><span class="cs-ch-desc">Drag champions from the picker onto the enemy hexes.</span></span></button></li><li><button class="cs-ch" type="button" data-t="19.25" aria-controls="chapters-3-video"><span class="cs-ch-time num">0:19</span><span class="cs-ch-main"><span class="cs-ch-title">Build your board</span><span class="cs-ch-desc">Switch sides and place your champions; the trait tracker updates live.</span></span></button></li><li><button class="cs-ch" type="button" data-t="43.85" aria-controls="chapters-3-video"><span class="cs-ch-time num">0:43</span><span class="cs-ch-main"><span class="cs-ch-title">Run the simulator</span><span class="cs-ch-desc">Run 200 fights and read the win rate and per-unit results.</span></span></button></li></ol></nav></div><figcaption class="figure-caption cs-caption">The Team Planner and the fight simulator. The recording is edited: I cut a failed take of the item step.</figcaption></figure>
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/lab/board</span><span class="frame-pad"></span></div><div class="frame-body"><div class="cs-annot-media"><img class="cs-media" src="../files/work/tft-lab/img/lab-board-built-sim.webp" alt="Team Planner result panel after 200 simulated fights, with a per-unit damage table." width="1440" height="900" loading="lazy" decoding="async"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-3-pin-1" aria-expanded="false" aria-controls="annot-3-note-1" style="--x:34%;--y:22%" aria-label="Hotspot 1: Unit editor"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-3-pin-2" aria-expanded="false" aria-controls="annot-3-note-2" style="--x:76%;--y:20%" aria-label="Hotspot 2: Champion picker"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-3-pin-3" aria-expanded="false" aria-controls="annot-3-note-3" style="--x:19%;--y:38%" aria-label="Hotspot 3: Trait tracker"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-3-pin-4" aria-expanded="false" aria-controls="annot-3-note-4" style="--x:44%;--y:47%" aria-label="Hotspot 4: Win rate"><span aria-hidden="true">4</span></button><button class="cs-pin" type="button" id="annot-3-pin-5" aria-expanded="false" aria-controls="annot-3-note-5" style="--x:44%;--y:66%" aria-label="Hotspot 5: Per-unit results"><span aria-hidden="true">5</span></button></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-3-note-1" data-pin="annot-3-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Unit editor</p><p>Click a unit to set its star level and items.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-3-note-2" data-pin="annot-3-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Champion picker</p><p>Every champion of the live set, with hover cards.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-3-note-3" data-pin="annot-3-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">Trait tracker</p><p>Coloured by the tier reached on each side.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-3-note-4" data-pin="annot-3-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">Win rate</p><p>The share of the 200 simulated fights each side won.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-3-note-5" data-pin="annot-3-pin-5"><span class="cs-note-num" aria-hidden="true">5</span><div class="cs-note-body"><p class="cs-note-title">Per-unit results</p><p>Damage dealt and taken, healing and casts per unit.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">Reading a result. The page explains how the fight is estimated: it is not the game client.</figcaption></figure>
+<figure class="cs-frame-fig" data-reveal><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/lab/odds</span><span class="frame-pad"></span></div><div class="frame-body"><img class="cs-media" src="../files/work/tft-lab/img/lab-odds.webp" alt="The roll-odds calculator with sliders for level, gold and copies held, and a bar chart of copies found." width="1440" height="900" loading="lazy" decoding="async"></div></div><figcaption class="figure-caption cs-caption">Roll odds: sliders in, probabilities and a distribution out.</figcaption></figure>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">The site around it</h3>
+<p>Global search opens with Ctrl+K and covers champions, items, guides and drills. The home page leads with the comps of the live patch. Study Hall breaks down real games by stage, with a study guide for each and an editor for annotating timelines.</p>
+</div>
+<figure class="cs-chaptered" data-chaptered data-reveal><div class="cs-chaptered-grid"><div class="cs-chaptered-player"><div class="frame frame-browser"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/</span><span class="frame-pad"></span></div><div class="frame-body"><video class="cs-media" id="chapters-4-video" controls playsinline preload="none" poster="../files/work/tft-lab/poster/demo-search.webp" aria-label="Opening the search palette with Ctrl+K, typing a query and jumping to a result."><source src="../files/work/tft-lab/video/demo-search.mp4" type="video/mp4"></video></div></div></div><nav class="cs-chapters" aria-label="Chapters"><p class="cs-mono-label">Chapters</p><ol class="cs-ch-list"><li><button class="cs-ch" type="button" data-t="0" aria-controls="chapters-4-video"><span class="cs-ch-time num">0:00</span><span class="cs-ch-main"><span class="cs-ch-title">Open the site</span><span class="cs-ch-desc">The comps-first home page.</span></span></button></li><li><button class="cs-ch" type="button" data-t="3.75" aria-controls="chapters-4-video"><span class="cs-ch-time num">0:03</span><span class="cs-ch-main"><span class="cs-ch-title">Open search</span><span class="cs-ch-desc">Ctrl+K opens the global search.</span></span></button></li><li><button class="cs-ch" type="button" data-t="5.03" aria-controls="chapters-4-video"><span class="cs-ch-time num">0:05</span><span class="cs-ch-main"><span class="cs-ch-title">Type a query</span><span class="cs-ch-desc">Results filter as you type.</span></span></button></li><li><button class="cs-ch" type="button" data-t="8.61" aria-controls="chapters-4-video"><span class="cs-ch-time num">0:08</span><span class="cs-ch-main"><span class="cs-ch-title">Keyboard navigation</span><span class="cs-ch-desc">Arrow keys move through the results.</span></span></button></li><li><button class="cs-ch" type="button" data-t="10.73" aria-controls="chapters-4-video"><span class="cs-ch-time num">0:10</span><span class="cs-ch-main"><span class="cs-ch-title">Jump to a result</span><span class="cs-ch-desc">Enter goes straight to the page.</span></span></button></li></ol></nav></div><figcaption class="figure-caption cs-caption">Search, keyboard only.</figcaption></figure>
+<figure class="cs-demo" data-demo data-src="https://hugolacaci.github.io/tft-lab/" data-title="TFT Lab, live" data-timeout="12000" data-reveal><div class="frame frame-browser"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-url">hugolacaci.github.io/tft-lab/</span><a class="frame-open" href="https://hugolacaci.github.io/tft-lab/" target="_blank" rel="noopener">Open in new tab ↗</a></div><div class="frame-body cs-demo-stage" style="aspect-ratio:16 / 10"><img class="cs-demo-poster" src="../files/work/tft-lab/img/home-desktop-fold.webp" alt="" loading="lazy" decoding="async"><div class="cs-demo-cover"><button class="btn btn-solid" type="button" data-demo-load><span>Load live demo</span></button><p class="cs-demo-note">Loads the live site inside this frame.</p><p class="cs-demo-status" data-demo-status role="status"></p></div><div class="cs-demo-fail" data-demo-fail hidden><p class="cs-mono-label">Embed unavailable</p><p>The site did not load inside this frame. It may block embedding, or the connection timed out.</p><a class="btn btn-solid" href="https://hugolacaci.github.io/tft-lab/" target="_blank" rel="noopener"><span>Open in new tab ↗</span></a></div></div></div></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="built" data-chapter="How it was built">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">05</p>
+          <h2 class="cs-h2">How it was built</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">The interesting part, in plain words</h3>
+<p>Think of the site as a newspaper that reprints itself. Every six hours a robot checks two official sources: the game&#x27;s data and Riot&#x27;s patch notes. It copies what changed, then runs a long list of checks. If the checks pass, the new pages go live within minutes. If something that I wrote by hand no longer matches the game, the robot still publishes the fresh data and opens a ticket telling me what to fix. If something is badly wrong, it publishes nothing and asks me to review.</p>
+<p>165 of the 187 commits in the repo were made by that robot. I did not write them, and nobody had to remember to run anything.</p>
+</div>
+<figure class="cs-diagram has-narrow" id="tft-pipeline" data-diagram data-reveal><div class="cs-diagram-scroll"><svg class="dg dg-wide" viewBox="0 0 1340 430" role="img" aria-labelledby="tft-pipeline-t tft-pipeline-d" style="--dg-min:820px"><title id="tft-pipeline-t">TFT Lab update pipeline</title><desc id="tft-pipeline-d">CommunityDragon and Riot patch notes feed a GitHub Action that runs every six hours. It runs the sync scripts, then validation and tests. With no hard error on the same set, it commits and deploys to GitHub Pages; if curated content is stale the data still ships and an issue lists what to fix. A hard validation error or a new set opens a pull request for human review.</desc><defs><marker id="tft-pipeline-arr-default" class="dg-arrow is-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="tft-pipeline-arr-ok" class="dg-arrow is-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="tft-pipeline-arr-review" class="dg-arrow is-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="tft-pipeline-arr-issue" class="dg-arrow is-issue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><g class="dg-group"><rect x="10" y="30" width="230" height="370" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="22" y="44">SOURCES</tspan></text></g><g class="dg-group"><rect x="1112" y="10" width="218" height="410" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="1124" y="24">OUTCOMES</tspan></text></g><path class="dg-edge is-default" d="M220 122 L255 122 L255 212 L290 212" marker-end="url(#tft-pipeline-arr-default)"/><path class="dg-flow is-default" d="M220 122 L255 122 L255 212 L290 212"/><path class="dg-edge is-default" d="M220 302 L255 302 L255 212 L290 212" marker-end="url(#tft-pipeline-arr-default)"/><path class="dg-flow is-default" d="M220 302 L255 302 L255 212 L290 212"/><path class="dg-edge is-default" d="M500 212 L545 212" marker-end="url(#tft-pipeline-arr-default)"/><path class="dg-flow is-default" d="M500 212 L545 212"/><path class="dg-edge is-default" d="M735 212 L780 212" marker-end="url(#tft-pipeline-arr-default)"/><path class="dg-flow is-default" d="M735 212 L780 212"/><path class="dg-edge is-ok" d="M960 212 L990 212 L990 82 L1130 82" marker-end="url(#tft-pipeline-arr-ok)"/><path class="dg-flow is-ok" d="M960 212 L990 212 L990 82 L1130 82"/><path class="dg-edge is-review" d="M960 212 L1130 212" marker-end="url(#tft-pipeline-arr-review)"/><path class="dg-flow is-review" d="M960 212 L1130 212"/><path class="dg-edge is-issue" d="M960 212 L990 212 L990 342 L1130 342" marker-end="url(#tft-pipeline-arr-issue)"/><path class="dg-flow is-issue" d="M960 212 L990 212 L990 342 L1130 342"/><g class="dg-node is-source"><rect x="30" y="90" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="113">CommunityDragon</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="134">set data</tspan></text></g><g class="dg-node is-source"><rect x="30" y="270" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="293">Riot patch notes</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="125" y="314">patch text</tspan></text></g><g class="dg-node is-default"><rect x="290" y="180" width="210" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="395" y="203">GitHub Action</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="395" y="224">scheduled · every 6 h</tspan></text></g><g class="dg-node is-default"><rect x="545" y="180" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="640" y="203">sync scripts</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="640" y="224">scripts/sync-*.ts</tspan></text></g><g class="dg-node is-default"><rect x="780" y="180" width="180" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="870" y="212">validate + tests</tspan></text></g><g class="dg-node is-ok"><rect x="1130" y="50" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1225" y="73">commit + deploy</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1225" y="94">GitHub Pages</tspan></text></g><g class="dg-node is-review"><rect x="1130" y="180" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1225" y="203">open PR</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1225" y="224">human review</tspan></text></g><g class="dg-node is-issue"><rect x="1130" y="310" width="190" height="64" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1225" y="333">open issue</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1225" y="354">for a human</tspan></text></g><text class="dg-edge-label is-ok" text-anchor="middle" dominant-baseline="middle"><tspan x="1060" y="53">same set,</tspan><tspan x="1060" y="67">no hard error</tspan></text><text class="dg-edge-label is-review" text-anchor="middle" dominant-baseline="middle"><tspan x="1060" y="179">validation error</tspan><tspan x="1060" y="193">or new set</tspan></text><text class="dg-edge-label is-issue" text-anchor="middle" dominant-baseline="middle"><tspan x="1060" y="311">curated content</tspan><tspan x="1060" y="325">stale: data ships</tspan></text></svg><svg class="dg dg-narrow" viewBox="0 0 360 760" role="img" aria-labelledby="tft-pipeline-n-t tft-pipeline-n-d" style="--dg-min:0px"><title id="tft-pipeline-n-t">TFT Lab update pipeline</title><desc id="tft-pipeline-n-d">CommunityDragon and Riot patch notes feed a GitHub Action that runs every six hours. It runs the sync scripts, then validation and tests. With no hard error on the same set, it commits and deploys to GitHub Pages; if curated content is stale the data still ships and an issue lists what to fix. A hard validation error or a new set opens a pull request for human review.</desc><defs><marker id="tft-pipeline-n-arr-default" class="dg-arrow is-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="tft-pipeline-n-arr-ok" class="dg-arrow is-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="tft-pipeline-n-arr-review" class="dg-arrow is-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="tft-pipeline-n-arr-issue" class="dg-arrow is-issue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><g class="dg-group"><rect x="0" y="8" width="360" height="104" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="12" y="22">SOURCES</tspan></text></g><g class="dg-group"><rect x="140" y="448" width="220" height="306" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="152" y="462">OUTCOMES</tspan></text></g><path class="dg-edge is-default" d="M92.5 100 L92.5 128 L180 128 L180 150" marker-end="url(#tft-pipeline-n-arr-default)"/><path class="dg-flow is-default" d="M92.5 100 L92.5 128 L180 128 L180 150"/><path class="dg-edge is-default" d="M267.5 100 L267.5 128 L180 128 L180 150" marker-end="url(#tft-pipeline-n-arr-default)"/><path class="dg-flow is-default" d="M267.5 100 L267.5 128 L180 128 L180 150"/><path class="dg-edge is-default" d="M180 210 L180 250" marker-end="url(#tft-pipeline-n-arr-default)"/><path class="dg-flow is-default" d="M180 210 L180 250"/><path class="dg-edge is-default" d="M180 310 L180 350" marker-end="url(#tft-pipeline-n-arr-default)"/><path class="dg-flow is-default" d="M180 310 L180 350"/><path class="dg-edge is-ok" d="M180 406 L180 428 L22 428 L22 510 L150 510" marker-end="url(#tft-pipeline-n-arr-ok)"/><path class="dg-flow is-ok" d="M180 406 L180 428 L22 428 L22 510 L150 510"/><path class="dg-edge is-review" d="M180 406 L180 428 L22 428 L22 610 L150 610" marker-end="url(#tft-pipeline-n-arr-review)"/><path class="dg-flow is-review" d="M180 406 L180 428 L22 428 L22 610 L150 610"/><path class="dg-edge is-issue" d="M180 406 L180 428 L22 428 L22 710 L150 710" marker-end="url(#tft-pipeline-n-arr-issue)"/><path class="dg-flow is-issue" d="M180 406 L180 428 L22 428 L22 710 L150 710"/><g class="dg-node is-source"><rect x="10" y="40" width="165" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="92.5" y="61">CommunityDragon</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="92.5" y="82">set data</tspan></text></g><g class="dg-node is-source"><rect x="185" y="40" width="165" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="267.5" y="61">Riot patch notes</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="267.5" y="82">patch text</tspan></text></g><g class="dg-node is-default"><rect x="70" y="150" width="220" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="171">GitHub Action</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="192">scheduled · every 6 h</tspan></text></g><g class="dg-node is-default"><rect x="70" y="250" width="220" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="271">sync scripts</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="292">scripts/sync-*.ts</tspan></text></g><g class="dg-node is-default"><rect x="70" y="350" width="220" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="180" y="378">validate + tests</tspan></text></g><g class="dg-node is-ok"><rect x="150" y="480" width="200" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="501">commit + deploy</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="522">GitHub Pages</tspan></text></g><g class="dg-node is-review"><rect x="150" y="580" width="200" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="601">open PR</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="622">human review</tspan></text></g><g class="dg-node is-issue"><rect x="150" y="680" width="200" height="60" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="701">open issue</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="722">for a human</tspan></text></g><text class="dg-edge-label is-ok" text-anchor="middle" dominant-baseline="middle"><tspan x="84" y="479">same set,</tspan><tspan x="84" y="493">no hard error</tspan></text><text class="dg-edge-label is-review" text-anchor="middle" dominant-baseline="middle"><tspan x="84" y="579">validation error</tspan><tspan x="84" y="593">or new set</tspan></text><text class="dg-edge-label is-issue" text-anchor="middle" dominant-baseline="middle"><tspan x="84" y="679">curated content</tspan><tspan x="84" y="693">stale: data ships</tspan></text></svg></div><ul class="dg-legend"><li><span class="dg-key is-ok" aria-hidden="true"></span>ships on its own</li><li><span class="dg-key is-review" aria-hidden="true"></span>waits for me</li><li><span class="dg-key is-issue" aria-hidden="true"></span>flags for me</li></ul><details class="cs-diagram-alt"><summary>Read the diagram as a list</summary><ol><li>CommunityDragon → GitHub Action</li><li>Riot patch notes → GitHub Action</li><li>GitHub Action → sync scripts</li><li>sync scripts → validate + tests</li><li>validate + tests → commit + deploy (same set, no hard error)</li><li>validate + tests → open PR (validation error or new set)</li><li>validate + tests → open issue (curated content stale: data ships)</li></ol></details><figcaption class="figure-caption cs-caption">Source: <code>.github/workflows/sync-set.yml</code> and <code>deploy.yml</code>, and the README section &quot;How the set layer works&quot;. A failed run also opens an issue.</figcaption></figure>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">The pieces</h3>
+<p><strong>Stack.</strong> Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind v4, MDX for the guides, Zustand for browser state, <code>@dnd-kit</code> for dragging on the board, Zod for validation, Vitest and Playwright for tests. No backend and no database.</p>
+<p><strong>One data layer.</strong> <code>scripts/sync-set.ts</code> reads CommunityDragon, validates the raw shape with Zod, picks the live set and writes normalised data. The UI reads only that. Nothing outside a few folders may hardcode a set number, and the validator enforces it.</p>
+<p><strong>Two kinds of content.</strong> Generated data can always be refreshed. Curated content (comps, tier lists, Wisp costs) is checked against it. A mismatch is a warning, not a stop, so a renamed augment cannot freeze the site. <code>validate:strict</code> makes warnings fatal when I author content.</p>
+<p><strong>Ontology package.</strong> <code>packages/ontology</code> holds a JSON Schema for game state and generates TypeScript types from it. A test fails if the schema and the types drift. A Pydantic generator is wired as a script but has not been run, because there is no Python service yet.</p>
+<p><strong>Simulator.</strong> <code>lib/sim</code> runs seeded fights from synced stats and models abilities by cost, star and scaling stat. It is an estimate and the page says so.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="ai" data-chapter="AI direction">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">06</p>
+          <h2 class="cs-h2">How I directed the AI</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">This repo has no CLAUDE.md and no prompt archive, so I show what does exist: the plan, the policy, the workflow comments, the validation gates and the commits. The commits carry Co-Authored-By trailers for Claude models.</p>
+      <div class="cs-blocks">
+<div class="cs-paper cs-ai" data-reveal>
+<header class="cs-paper-head">
+<p class="cs-paper-kicker">Process · How I directed the AI</p>
+<h3 class="cs-paper-title">Rules written down, gates that can fail</h3>
+</header>
+<ol class="cs-ai-steps">
+<li><span class="cs-ai-n">01</span><p class="cs-ai-name">Plan</p><p class="cs-ai-text"><code>docs/PLAN.md</code> sets milestones M1 to M10, each with a &quot;done when&quot; that can be checked, plus open questions and the risks most likely to sink the project.</p></li>
+<li><span class="cs-ai-n">02</span><p class="cs-ai-name">Standing rules</p><p class="cs-ai-text"><code>docs/POLICY.md</code> says what is built and what is not: official sources, no third-party video, post-game only, the Riot notice on every page.</p></li>
+<li><span class="cs-ai-n">03</span><p class="cs-ai-name">Gates the AI must pass</p><p class="cs-ai-text"><code>npm run build</code> runs <code>validate</code> first. CI runs unit tests and Playwright. A test fails if the ontology schema and its types drift. AI-written drills must pass <code>ScenarioSchema</code> before they are saved.</p></li>
+<li><span class="cs-ai-n">04</span><p class="cs-ai-name">Review</p><p class="cs-ai-text">The scheduled sync reports back to me: a clean run commits, stale content opens an issue, a hard error opens a PR. I read those and decide.</p></li>
+</ol>
+<h4 class="cs-paper-sub">Excerpts</h4>
+<div class="cs-excerpts">
+<figure class="cs-excerpt"><blockquote><p>Oracle never asserts game state it did not read from a tool result.</p></blockquote><figcaption><span class="cs-src">docs/PLAN.md:5</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The rule for the planned analysis agent. Every claim has to point at evidence, so the model cannot talk its way past the data. Oracle itself is only planned; this is the rule it has to meet.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>No downloading or storing third-party video.</p></blockquote><figcaption><span class="cs-src">docs/POLICY.md:7</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>A boundary stated as a hard rule, not a preference. It rules out whole implementation paths before any code is written.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Post-game analysis only. Nothing reads the game live, tells the player what to do while playing, or injects input.</p></blockquote><figcaption><span class="cs-src">docs/POLICY.md:21</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The line I would not cross for a Riot game: nothing live.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>the DATA must still ship when Riot renames an augment mid-set.</p></blockquote><figcaption><span class="cs-src">scripts/validate.ts:9-10</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The comment that explains why curated mismatches are warnings. It was written after the strict version stopped the site (see the iteration below).</p></figure>
+<figure class="cs-excerpt"><blockquote><p>A failed run also opens an issue, so a silent break cannot last for days.</p></blockquote><figcaption><span class="cs-src">.github/workflows/sync-set.yml:14</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>A scheduled job nobody watches must report its own failure.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>The schema is what prevents drift; the Python models are generated from it when the API exists.</p></blockquote><figcaption><span class="cs-src">docs/PLAN.md:34</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>This is also why I do not claim Python models: the plan says they are not generated yet.</p></figure>
+</div>
+<h4 class="cs-paper-sub">The validation gate: too strict, then right, then proven</h4>
+<ol class="cs-iter">
+<li class="cs-iter-step is-prompt"><p class="cs-iter-tag">Prompt</p><p>There is no prompt log in the repo, so this follows the commits. The first validator treated any curated reference to something Riot had removed as a fatal error.</p></li>
+<li class="cs-iter-step is-result"><p class="cs-iter-tag">Result</p><p>Patch 18.3 renamed an item and removed a Wisp. The daily run failed and, in the commit&#x27;s words, &quot;the site stayed on 18.2&quot; (<code>f032eef</code>).</p></li>
+<li class="cs-iter-step is-correction"><p class="cs-iter-tag">My correction</p><p>Curated mismatches became warnings, strict only on request. The workflow now runs every six hours, commits the data on warnings and opens an issue, opens a PR on hard errors, and reports a failed run as an issue. The comps page shows a &quot;curated on 18.2b, patch 18.3 is live&quot; note until I re-verify.</p></li>
+<li class="cs-iter-step is-final"><p class="cs-iter-tag">Final</p><p>On 2026-11-27 the gate caught Riot renaming three augment ids and removing a Wisp in 18.4. The sync left the 18.7 data on a review branch. I fixed the curated content and the sync passed again (<code>c601fbc</code>).</p></li>
+</ol>
+<h4 class="cs-paper-sub">What the AI got wrong, and how I caught it</h4>
+<ol class="cs-mistakes">
+<li><p class="cs-m-what">A step condition used <code>secrets.RIOT_API_KEY</code>, which GitHub does not allow there.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>The fix landed the same day as the planner commit that came before it (<code>d1fcbd3</code>, then <code>8c7b260</code>). A workflow expression is not something the local checks run.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Read the secret through <code>env</code> and test that instead (<code>8c7b260</code>, 2026-09-21).</p><p class="cs-m-src">8c7b260</p></li>
+<li><p class="cs-m-what">The font download script paired each subset comment with the wrong @font-face, so the first download picked the latin-ext files.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>Headings fell back to sans-serif.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Pair the comment with the face that follows it and re-download (<code>eba8731</code>).</p><p class="cs-m-src">eba8731</p></li>
+<li><p class="cs-m-what">The first validator was too strict for a site meant to update itself: one renamed augment stopped every update.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>The scheduled run failed and the live site stayed a patch behind.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Two severities, plus an issue on failure (<code>f032eef</code>).</p><p class="cs-m-src">f032eef</p></li>
+<li><p class="cs-m-what">The XP table was modelled per level you reach. It is per level you stand at, and it changed between patches 18.1 and 18.2.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>While annotating two real games for Study Hall, as <code>docs/PLAN.md</code> records.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>Constants corrected, consumers updated, and the needed XP stored per round (<code>6a72db7</code>).</p><p class="cs-m-src">6a72db7</p></li>
+</ol>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="outcome" data-chapter="Outcome">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">07</p>
+          <h2 class="cs-h2">Outcome and lessons</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>Outcome.</strong> TFT Lab is live and keeps itself on the current patch. It has a learning path of 33 lessons, 162 scenarios, a team planner with a fight simulator, and a pipeline that has made 165 commits on its own.</p>
+<p><strong>Split the content by how it rots.</strong> Machine data can be refreshed on a schedule. Hand-written content has to be checked against it. Giving them different failure modes was the decision that kept the site alive.</p>
+<p><strong>A gate needs two severities.</strong> My first gate was strict and the site froze. A gate that blocks everything gets switched off; one that says what is wrong and keeps shipping gets used.</p>
+<p><strong>Make the robot report.</strong> The job opens an issue or a PR instead of failing quietly.</p>
+<p><strong>Be honest about limits.</strong> The simulator is an estimate. The tier list is curated by hand and needs a check each patch. Oracle has one milestone of ten done. Wisp gold costs are the one exception to the official-sources rule: Riot does not publish them, so the README documents that they come from a public lolchess table.</p>
+<p><strong>Next.</strong> The plan&#x27;s next milestone is the Riot API path (M2), which is blocked on getting a Riot API product key.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="links" data-chapter="Links">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">08</p>
+          <h2 class="cs-h2">Links and credits</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>Live:</strong> <a href="https://hugolacaci.github.io/tft-lab/" target="_blank" rel="noopener">hugolacaci.github.io/tft-lab</a>. <strong>Code:</strong> <a href="https://github.com/HugoLacaci/tft-lab" target="_blank" rel="noopener">github.com/HugoLacaci/tft-lab</a>.</p>
+<p><strong>Data and credits.</strong> Set data from CommunityDragon and Riot&#x27;s public patch notes. Statistics from the official Riot API. Icons are mirrored from CommunityDragon. Study Hall links to real games by streamers and pros, embedded from YouTube only after a click. Code written by Claude Code (Claude models) under my specs and review.</p>
+<p>TFT Lab isn&#x27;t endorsed by Riot Games and doesn&#x27;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-next-wrap" aria-label="Next project">
+    <div class="wrap">
+      <a class="panel cs-next" href="soul-esmeralda.html" data-reveal>
+        <span class="cs-next-plate"><img src="../files/covers/soul-esmeralda.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cs-next-body">
+          <span class="label">Next project</span>
+          <span class="cs-next-title">Pokémon Soul Esmeralda</span>
+          <span class="cs-next-lead">A ROM hack of Pokémon Emerald where two players share one randomized world at the same time, see each other walk on the map, and have every catch tied to their partner&#x27;s.</span>
+          <span class="disc-row"><span class="disc">C (pokeemerald-expansion)</span><span class="disc">Python generators</span><span class="disc">Lua 5.4 (mGBA)</span></span>
+          <span class="work-go">Read it →</span>
+        </span>
+      </a>
+      
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="display" data-reveal style="--d:80ms"><span class="misprint" data-text="Contact me">Contact me</span></h2>
+          <p class="footer-meta" data-reveal style="--d:140ms">
+            <span>hugo.lacaci@gmail.com</span><span>·</span><span>Madrid, Spain</span>
+          </p>
+        </div>
+        <div class="btn-row" data-reveal style="--d:200ms">
+          <a class="btn btn-solid" href="mailto:hugo.lacaci@gmail.com"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span>Email me</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/hugo-lacaci-torres" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span>LinkedIn ↗</span></a>
+          <a class="btn" href="../index.html#work"><span>All work</span></a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>Hugo Lacaci Torres · Game Designer</span>
+        <span>Madrid · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="../site.js"></script>
+<script src="../components.js"></script>
+</body>
+</html>

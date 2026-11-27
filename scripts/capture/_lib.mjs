@@ -30,7 +30,8 @@ export async function htype(page, locator, text, delay = 55) {
 
 export async function shot(page, dir, name, { full = true, above = true, vp = null } = {}) {
   fs.mkdirSync(dir, { recursive: true });
-  await sleep(500);
+  await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
+  await sleep(600);
   if (above) await page.screenshot({ path: path.join(dir, name + '.png') });
   if (full) {
     const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
@@ -83,3 +84,13 @@ export function convert(outDir, name, posterAt = 2) {
   execFileSync(FFMPEG, ['-y', '-ss', String(posterAt), '-i', mp4, '-frames:v', '1', path.join(outDir, name + '-poster.png')], { stdio: 'ignore' });
 }
 export function rmrf(p){ fs.rmSync(p,{recursive:true,force:true}); }
+// Trim the lead-in (page load) of a recorded webm and shift the sidecar chapters accordingly.
+export function trimLead(outDir, name, start) {
+  const webm = path.join(outDir, name + '.webm'), tmp = path.join(outDir, name + '.trim.webm');
+  execFileSync(FFMPEG, ['-y', '-ss', String(start), '-i', webm, '-c:v', 'libvpx-vp9', '-crf', '32', '-b:v', '0', '-an', tmp], { stdio: 'ignore' });
+  fs.renameSync(tmp, webm);
+  const jp = path.join(outDir, name + '.json'); const j = JSON.parse(fs.readFileSync(jp, 'utf8'));
+  j.chapters = j.chapters.map(c => ({ ...c, t: Math.max(0, +(c.t - start).toFixed(2)) }));
+  j.duration_s = +(j.duration_s - start).toFixed(2); j.trimmed_lead_s = start;
+  fs.writeFileSync(jp, JSON.stringify(j, null, 2));
+}

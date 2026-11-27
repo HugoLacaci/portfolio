@@ -1,12 +1,23 @@
 // Re-runnable capture for Umbral (public URL). Usage: node umbral.mjs [stills|videos|all]
 import fs from 'node:fs';
 import path from 'node:path';
-import { launch, DESK, MOBILE, sleep, pause, hclick, shot, smoothScroll, recordVideo, convert, rmrf } from './_lib.mjs';
+import { launch, DESK, MOBILE, sleep, pause, hclick, shot, smoothScroll, recordVideo, convert, rmrf, trimLead } from './_lib.mjs';
 
 const BASE = 'https://hugolacaci.github.io/umbral/';
 const OUT = 'C:/Projects/portfolio-raw/umbral';
 const IMG = path.join(OUT, 'img'), VID = path.join(OUT, 'video'), WORK = path.join(OUT, '_work');
 const STATE = path.join(WORK, 'state.json');
+// Answer key built from the (read-only) public content files so the demo mock shows a realistic score.
+const CONTENT = 'C:/CHINA/PRACTICA INGLES/web/src/content/toefl/reading';
+const correctTexts = new Set(); const ctw = new Map();
+try {
+  for (const f of fs.readdirSync(CONTENT).filter(f => f.endsWith('.json'))) {
+    for (const set of JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf8'))) {
+      for (const q of set.questions || []) if (q.kind === 'mcq' && Array.isArray(q.options)) correctTexts.add(q.options[q.answer]);
+      if (set.task === 'complete-words') ctw.set(set.title, [...set.text.matchAll(/\[\[([^|\]]+)\|([^\]]+)\]\]/g)].map(m => m[1].slice(m[2].length)));
+    }
+  }
+} catch (e) { console.log('answer key unavailable', e.message); }
 const mode = process.argv[2] || 'all';
 fs.mkdirSync(WORK, { recursive: true }); fs.mkdirSync(IMG, { recursive: true }); fs.mkdirSync(VID, { recursive: true });
 
@@ -34,10 +45,16 @@ async function onboard(p, { shots } = {}) {
   await sleep(1200);
 }
 // answer whatever radiogroups are on the page; pick = function(idx)->option index
-async function answerGroups(p, pick, human = false) {
+async function answerGroups(p, pick, human = false, useKey = false, wrongEvery = 5) {
   const n = await p.locator('[role=radiogroup]:has(label)').count();
   for (let i = 0; i < n; i++) {
-    const lab = p.locator('[role=radiogroup]:has(label)').nth(i).locator('label').nth(pick(i));
+    let idx = pick(i);
+    if (useKey && correctTexts.size && (i + 1) % wrongEvery !== 0) {
+      const texts = await p.locator('[role=radiogroup]:has(label)').nth(i).locator('label').allInnerTexts();
+      const k = texts.findIndex(t => correctTexts.has(t.replace(/^\s*[A-D]\s*/, '').trim()));
+      if (k >= 0) idx = k;
+    }
+    const lab = p.locator('[role=radiogroup]:has(label)').nth(i).locator('label').nth(idx);
     if (human) await hclick(p, lab); else { await lab.click(); await sleep(150); }
   }
   return n;
@@ -68,12 +85,19 @@ async function runMock(p, { human = false, onPage, onReport } = {}) {
     if (p.url().includes('/exam/report/')) break;
     const key = (await p.locator('body').innerText()).slice(0, 120) + i;
     if (onPage) await onPage(i, p);
-    if (await p.locator('[role=radiogroup]:has(label)').count()) await answerGroups(p, (g) => (g + i) % 4 === 3 ? 1 : (g % 2 === 0 ? 1 : 2), human);
+    if (await p.locator('[role=radiogroup]:has(label)').count()) await answerGroups(p, () => 1, human, true);
     else {
       // fill-in (Complete the Words): type a letter into empty inputs if any
-      const ins = p.locator('input[type=text], input:not([type])').filter({ visible: true });
+      const title = (await p.locator('h2').first().innerText().catch(() => '')).trim();
+      const rem = ctw.get(title);
+      const ins = p.locator('input[aria-label^="Blank"]');
       const cnt = await ins.count();
-      for (let j = 0; j < Math.min(cnt, 6); j++) { if (human) await hclick(p, ins.nth(j)); await ins.nth(j).fill('e').catch(() => {}); await sleep(human ? 250 : 50); }
+      for (let j = 0; j < cnt; j++) {
+        if (human && j < 5) await hclick(p, ins.nth(j));
+        const val = rem ? (rem[j] ?? '') : 'e';
+        if (human && j < 5) await ins.nth(j).pressSequentially(val, { delay: 70 }); else await ins.nth(j).fill(val).catch(() => {});
+        if (human && j < 5) await sleep(250);
+      }
     }
     const nx = p.getByRole('button', { name: /^(Next|Continue|Submit|Finish)/i }).last();
     if (!(await nx.count())) break;
@@ -149,10 +173,15 @@ async function stills(browser) {
   // IELTS dashboard (fresh state, separate context)
   const c2 = await browser.newContext({ viewport: DESK, deviceScaleFactor: 2, storageState: STATE });
   const p2 = await c2.newPage(); await go(p2, '');
-  await p2.getByRole('button', { name: 'IELTS', exact: true }).first().click(); await sleep(1500);
+  await p2.getByRole('radio', { name: 'IELTS' }).first().click(); await sleep(1500);
   await shot(p2, IMG, 'desktop-dashboard-ielts', { full: false });
   await c2.close();
 
+  await ctx.close().catch(() => {});
+}
+
+async function mobileStills(browser) {
+  let reportUrl = null; try { reportUrl = fs.readFileSync(path.join(WORK, 'report-url.txt'), 'utf8'); } catch {}
   /* ---------- mobile ---------- */
   const mopts = { viewport: MOBILE, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
   const mc = await browser.newContext(mopts); const m = await mc.newPage();
@@ -179,13 +208,14 @@ async function stills(browser) {
   await go(q, 'history'); await M2('history');
   if (reportUrl) { await q.goto(reportUrl, { waitUntil: 'networkidle' }); await sleep(1200); await M2('score-report'); }
   await go(q, ''); const plan2 = q.locator('summary', { hasText: /Weekly plan/ });
-  if (await plan2.count()) { await plan2.tap(); await sleep(500); await M2('study-plan', false); }
+  if (await plan2.count()) { await plan2.evaluate(e => e.click()); await sleep(500); await M2('study-plan', false); }
   await go(q, 'settings'); await M2('settings');
   await mc2.close();
 }
 
 /* ------------------------------ VIDEOS ------------------------------ */
 async function videos(browser) {
+  const only = process.env.ONLY;
   const withState = { storageState: STATE };
 
   // 1) HERO LOOP (~10 s): dashboard, hover cards, scroll, dark mode flip and back
@@ -193,17 +223,19 @@ async function videos(browser) {
   await recordVideo({ browser, name: hero, outDir: VID, ctxOpts: withState, fn: async (p, mark) => {
     await go(p, ''); await p.mouse.move(700, 300);
     mark('Dashboard', 'Daily plan, streak, estimated score and weak points at a glance');
-    await sleep(900);
-    for (const x of [450, 760, 1050, 1290]) { await p.mouse.move(x, 190, { steps: 25 }); await sleep(250); }
-    await smoothScroll(p, 560, 1500); await sleep(500);
-    await p.mouse.move(900, 500, { steps: 30 });
-    await smoothScroll(p, 0, 1300); await sleep(300);
+    await sleep(500);
+    for (const x of [450, 760, 1050, 1290]) { await p.mouse.move(x, 190, { steps: 18 }); await sleep(120); }
+    await smoothScroll(p, 560, 1100); await sleep(300);
+    await p.mouse.move(900, 500, { steps: 20 });
+    await smoothScroll(p, 0, 1000); await sleep(200);
     mark('Light / dark', 'Theme switch');
     const dm = p.getByRole('button', { name: 'Dark mode' }).first();
-    await hclick(p, dm); await sleep(900);
-    await hclick(p, p.getByRole('button', { name: /light mode|Light mode|Dark mode/i }).first()); await sleep(700);
+    await hclick(p, dm); await sleep(500);
+    await hclick(p, p.getByRole('button', { name: /light mode|Light mode|Dark mode/i }).first()); await sleep(300);
   } });
-  convert(VID, hero, 3);
+  { const j = JSON.parse(fs.readFileSync(path.join(VID, hero + '.json'), 'utf8')); trimLead(VID, hero, Math.max(0, j.chapters[0].t - 0.15)); }
+  convert(VID, hero, 2);
+  if (only === 'hero') return;
 
   // 2) DEMO 1: onboarding -> practice with feedback
   const d1 = 'umbral-demo-onboarding-practice';
@@ -215,7 +247,7 @@ async function videos(browser) {
     await hclick(p, btn(p, /Continue/));
     mark('Profile and target', 'Name, target score per skill and daily minutes');
     await hclick(p, p.getByPlaceholder(/Your name/)); await p.keyboard.type('Demo', { delay: 110 }); await pause(900, 1300);
-    await hclick(p, p.getByRole('button', { name: 'KAIST' }));
+    await hclick(p, p.getByRole('button', { name: 'KAIST', exact: true }));
     await hclick(p, btn(p, /Continue/));
     await sleep(900); await hclick(p, btn(p, /Start/)); await sleep(1500);
     mark('Dashboard', 'Daily plan generated from weeks left and weak points');
@@ -278,6 +310,7 @@ async function videos(browser) {
 const browser = await launch();
 try {
   if (mode === 'stills' || mode === 'all') await stills(browser);
+  if (mode === 'mobile' || mode === 'stills' || mode === 'all') await mobileStills(browser);
   if (mode === 'videos' || mode === 'all') await videos(browser);
 } finally { await browser.close(); }
 console.log('done');

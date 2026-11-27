@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon Soul Esmeralda · Hugo Lacaci Torres</title>
+<meta name="description" content="A fan ROM hack of Pokémon Emerald for two players who share one randomized world online, with soul-linked catches, a seeded randomizer, a gacha and Nuzlocke rules.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pokémon Soul Esmeralda · Hugo Lacaci Torres">
+<meta property="og:description" content="A fan ROM hack of Pokémon Emerald for two players who share one randomized world online, with soul-linked catches, a seeded randomizer, a gacha and Nuzlocke rules.">
+<meta property="og:url" content="https://hugolacaci.github.io/work/soul-esmeralda.html">
+<meta property="og:image" content="https://hugolacaci.github.io/files/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugo Lacaci, Game Designer. Eight projects.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0710">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0710'/><circle cx='13' cy='16' r='9' fill='%23FF3D57'/><circle cx='20' cy='16' r='9' fill='%237C4DFF' fill-opacity='.8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../components.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-screen" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-mark" href="../index.html">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Lacaci</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a href="../play.html">Play</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+  <span class="nav-progress" aria-hidden="true"></span>
+</nav>
+
+<nav class="rail" aria-label="Page sections"></nav>
+
+<main class="shell">
+
+  <header class="cs-hero" id="top" data-chapter="Overview">
+    <canvas class="page-head-scope" data-seed="soul-esmeralda" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <a class="backlink" href="../index.html#work">← All work</a>
+      <div class="cs-hero-grid">
+        <div class="cs-hero-text">
+          <p class="label">Fan ROM hack · Randomlocke + Soul Link · 2 players</p>
+          <h1 class="display page-title cs-title"><span class="misprint" data-text="Pokémon Soul Esmeralda">Pokémon Soul Esmeralda</span></h1>
+          <p class="lead">A ROM hack of Pokémon Emerald where two players share one randomized world at the same time, see each other walk on the map, and have every catch tied to their partner&#x27;s.</p>
+        </div>
+        <div class="cs-hero-meta">
+          <dl class="cs-facts">
+            <div><dt>Role</dt><dd>Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</dd></div>
+            <div><dt>Dates</dt><dd><time datetime="2026-11-10">Nov 2026</time> – <time datetime="2026-11-16">Nov 2026</time></dd></div>
+            <div><dt>Platform</dt><dd>Game Boy Advance (played in mGBA)</dd></div>
+            <div><dt>Base</dt><dd>pokeemerald-expansion 1.17.2</dd></div>
+            <div><dt>Players</dt><dd>2, online through a relay</dd></div>
+          </dl>
+          <ul class="cs-stack" aria-label="Stack">
+            <li class="disc">C (pokeemerald-expansion)</li><li class="disc">Python generators</li><li class="disc">Lua 5.4 (mGBA)</li><li class="disc">Node.js</li><li class="disc">WSL2</li><li class="disc">mGBA</li>
+          </ul>
+          <div class="btn-row cs-hero-links"><span class="btn btn-idle"><span>Patch: coming soon · No patch is published yet. When it is, you will need your own legally obtained copy of Pokémon Emerald.</span></span></div>
+        </div>
+      </div>
+      <div class="cs-hero-media" data-reveal>
+        <div class="frame-gba-fit"><div class="frame frame-gba"><div class="frame-gba-screen"><div class="cs-vph" role="img" aria-label="Video coming soon: Recording to come: two emulators in the same town, each showing the other player walking." style="aspect-ratio:16/10"><img class="cs-vph-still" src="../files/work/soul-esmeralda/poster/hero.webp" alt="" loading="lazy" decoding="async"><span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span><span class="cs-vph-label">Recording to come: two emulators in the same town, each showing the other player walking.</span></div></div><span class="frame-gba-label" aria-hidden="true">GAME BOY ADVANCE</span></div></div>
+      </div>
+    </div>
+  </header>
+  <nav class="cs-secnav" aria-label="On this page" data-secnav>
+    <div class="wrap"><ol class="cs-secnav-list"><li><a href="#in-short">In short</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#process">Process</a></li><li><a href="#tour">Tour</a></li><li><a href="#built">How it was built</a></li><li><a href="#ai">AI direction</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#links">Credits</a></li></ol></div>
+  </nav>
+  <section class="section cs-section" id="in-short" data-chapter="In short">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">01</p>
+          <h2 class="cs-h2">In short</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p><strong>What it is.</strong> A hack of Pokémon Emerald that turns a Randomlocke (a randomized Nuzlocke) into something two people play together. Both of us are in the same world at the same time and see each other on the map. When we catch a Pokémon in the same zone, the two are soul-linked: if one faints, the other does too.</p>
+<p><strong>For whom.</strong> For me and my partner, first. It is a fan project, made for the two of us to play, and it is not for sale.</p>
+<p><strong>The problem.</strong> I wanted to play a randomized Nuzlocke as a pair, with linked catches, without external randomizer tools and without a shared screen. Nothing I knew did all of that inside the game itself.</p>
+<p><strong>My role.</strong> Design, technical direction and AI direction. Code written by Claude Code under my specs and review.</p>
+<p><strong>Status.</strong> We played a full run, the two of us. Phases 0 to 8 of the plan are done. The release patch (phase 9) is not built yet, so there is nothing to download today. Several late features are marked in my notes as not yet checked in an emulator; I say which ones below.</p>
+</div>
+<div class="cs-stats" data-reveal>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="17" data-dec="0">17</span></p><p class="cs-stat-label">commits of my own on top of the upstream snapshot</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>git rev-list --count 79dd4369..HEAD</code>, 2026-11-10 to 2026-11-16</p></div>
+<div class="cs-stat"><p class="cs-stat-value num">6,629</p><p class="cs-stat-label">lines of own game code and scripts (25 files)</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>wc -l</code> on tracked <code>src/soul_*.c</code>, <code>include/soul_*.h</code>, <code>include/config/soul.h</code>, <code>data/scripts/soul*.inc</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num">2,781</p><p class="cs-stat-label">lines of Lua bridge and Node relay, tests included</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>wc -l</code>: <code>soullink/lua/</code> 1,311 + <code>soullink/server/server.js</code> and its test 1,470</p></div>
+<div class="cs-stat"><p class="cs-stat-value num">2,763</p><p class="cs-stat-label">lines of own tests (6 files)</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>wc -l</code> on tracked <code>test/soul_*.c</code></p></div>
+<div class="cs-stat"><p class="cs-stat-value num"><span data-count="35" data-dec="0">35</span></p><p class="cs-stat-label">gacha machines, one per Pokémon Center</p><p class="cs-stat-src"><span class="sr-only">Source: </span><code>docs/DECISIONS.md</code>, entry F6</p></div>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="challenge" data-chapter="Challenge">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">02</p>
+          <h2 class="cs-h2">The challenge</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p>Pokémon Emerald is a single-player game from 2004. It has no idea that a second player exists, and it was never meant to talk to the internet.</p>
+<p>I wanted four things on top of it. The world is randomized from a seed, so the game is new again. Nuzlocke rules apply: one catch per zone, and a Pokémon that faints stays down. The two players are linked: catches pair up, and a death on one side is a death on the other. And both of us are in the world together, visible to each other.</p>
+<p>The hard part is not any single rule. It is making two separate games stay in agreement, over an ordinary home connection, without changing how the original game runs. If either side drops, a save is rolled back, or an emulator closes mid-session, the pair of runs must still make sense afterwards.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="process" data-chapter="Process">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">03</p>
+          <h2 class="cs-h2">Creative process</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">From a spec to a playable pair in a week of commits. Decisions are logged one line each in <code>docs/DECISIONS.md</code>; the dates below come from <code>git log</code>.</p>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">From idea to spec</h3>
+<p>The idea came first as rules, not code. I wrote <code>docs/SPEC.md</code> (187 lines, sections 0 to 10) as the source of truth: the rules, the Soul Link architecture, the phases and the quality bar. Some of the rules, such as the randomizer tiers, the gacha table and the level cap, I had already tested in an earlier Pokémon Essentials project of mine. The notes tell the model to port the logic and the tables, not the code.</p>
+<p>The spec left some choices open on purpose. For the server it said &quot;Node.js (o Python asyncio)&quot; and &quot;SQLite o JSON&quot;. I ended up with Node and a JSON file written atomically before each event is acknowledged (<code>soullink/protocol.md</code>, 1.7).</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Decisions, and why</h3>
+<p><strong>The randomizer stores a seed, not tables.</strong> Each Pokémon is picked at runtime from a hash of the seed and its context. The save keeps 8 bytes for the seed and options (<code>docs/DECISIONS.md</code>, F1), because the save block is small and I did not want to spend it on pregenerated lists.</p>
+<p><strong>The gacha is driven by the shared seed.</strong> In Soul Link, the rarity of pull number N comes from the room&#x27;s seed, so both players get a Pokémon on the same pull, or neither does. The two Pokémon are linked at once (decision &quot;Gacha vinculado&quot;).</p>
+<p><strong>The level cap reuses the expansion&#x27;s own system.</strong> I did not build a second one. The cap function was redirected to the real top level of the next leader&#x27;s team after randomization (F4).</p>
+<p><strong>Reliability lives in the game&#x27;s save.</strong> Events carry a number and stay in a queue stored in the save until the server confirms them (F7).</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">What I dropped or left open</h3>
+<p>I first buried fainted Pokémon automatically in a PC box called TUMBAS. After the first real session I switched it off: fainted Pokémon now stay in the party (<code>SOUL_NUZLOCKE_AUTO_BURY FALSE</code>).</p>
+<p>The expansion&#x27;s modern obedience rules punished gacha Pokémon and wild catches above level 10 before the first badge. I turned disobedience off outside Normal mode; the level cap does that job (v3).</p>
+<p>Still open in my notes: the option &quot;Derrota total = Game Over&quot; does nothing yet, and nothing stops a player from carrying an unlinked Pokémon in the party (<code>docs/PROGRESS.md</code>). A few things are not randomized yet: roaming Pokémon, Feebas, the first battle and DexNav.</p>
+</div>
+<ol class="cs-timeline" data-reveal>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-10-31">2026-10-31</time></p><div class="cs-tl-body"><p class="cs-tl-title">Upstream base: pokeemerald-expansion 1.17.2</p><p class="cs-tl-text">Not my work. The repo history starts from this squashed release.</p><p class="cs-tl-src"><code>79dd4369</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-10">2026-11-10</time></p><div class="cs-tl-body"><p class="cs-tl-title">Setup, base menu, randomizer, Nuzlocke, Soul Link</p><p class="cs-tl-text">Phases 0 to 8 are committed on this day, including items, level cap, gacha, the VÍNCULOS screen and the walking partner. That night we had the first real session between two PCs: connection, seed, starters and gacha links worked. Captures arriving without data failed.</p><p class="cs-tl-src"><code>38298ecc</code>, <code>c6255f76</code>, <code>4d3c4df5</code>, <code>4ed97b36</code>, <code>981ef124</code>, <code>bafbd74d</code>; <code>docs/PROGRESS.md:108</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-10">2026-11-10</time></p><div class="cs-tl-body"><p class="cs-tl-title">v3 and v4: first fixes from real play</p><p class="cs-tl-text">Captures with real data, repair of saves already affected, no disobedience, and recovery of a rolled-back game.</p><p class="cs-tl-src"><code>b3f20fd5</code>, <code>1a0715fa</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-11">2026-11-11</time></p><div class="cs-tl-body"><p class="cs-tl-title">v5, v5b, v6: trading, an item seller, an unlimited bag, wonder trade</p><p class="cs-tl-src"><code>0792550a</code>, <code>e97d6eba</code>, <code>53f7cafd</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-12">2026-11-12</time></p><div class="cs-tl-body"><p class="cs-tl-title">v7 and v8: one wonder trade per badge, mega stones in the seller</p><p class="cs-tl-src"><code>4dbb5cb0</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-15">2026-11-15</time></p><div class="cs-tl-body"><p class="cs-tl-title">v9: multi battles stop padding boss teams</p><p class="cs-tl-src"><code>0e9ac42f</code></p></div></li>
+<li class="cs-tl-item"><p class="cs-tl-date num"><time datetime="2026-11-16">2026-11-16</time></p><div class="cs-tl-body"><p class="cs-tl-title">v10: no duplicated Pokémon after a multi battle</p><p class="cs-tl-text">Latest commit.</p><p class="cs-tl-src"><code>7326b743</code></p></div></li>
+</ol>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="tour" data-chapter="Tour">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">04</p>
+          <h2 class="cs-h2">Product tour</h2>
+        </div>
+      </div>
+      <p class="prose cs-intro">Real frames from two emulators running the hack. The in-game text of the Soul Link screens is in Spanish. Video recordings are pending; the stills below are real captures.</p>
+      <div class="cs-blocks">
+<figure class="cs-annot" data-annotated data-reveal><div class="cs-annot-stage"><div class="frame-gba-fit"><div class="frame frame-gba"><div class="frame-gba-screen"><div class="cs-annot-media"><img class="cs-media" src="../files/work/soul-esmeralda/img/p1-menu.webp" alt="The pause menu on Player 1&#x27;s screen. A window on the left reads SOUL LINK, Conectado, En LITTLEROOT TOWN, Nivel máx. 16. The menu on the right lists VÍNCULOS, BAG, SAVE, OPTION and EXIT." width="720" height="480" loading="lazy" decoding="async" style="image-rendering:pixelated"><div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes"><button class="cs-pin" type="button" id="annot-pin-1" aria-expanded="false" aria-controls="annot-note-1" style="--x:48%;--y:21%" aria-label="Hotspot 1: Connection state"><span aria-hidden="true">1</span></button><button class="cs-pin" type="button" id="annot-pin-2" aria-expanded="false" aria-controls="annot-note-2" style="--x:48%;--y:31%" aria-label="Hotspot 2: Where my partner is"><span aria-hidden="true">2</span></button><button class="cs-pin" type="button" id="annot-pin-3" aria-expanded="false" aria-controls="annot-note-3" style="--x:48%;--y:41%" aria-label="Hotspot 3: Level cap"><span aria-hidden="true">3</span></button><button class="cs-pin" type="button" id="annot-pin-4" aria-expanded="false" aria-controls="annot-note-4" style="--x:88%;--y:5%" aria-label="Hotspot 4: VÍNCULOS"><span aria-hidden="true">4</span></button></div></div></div></div></div><ol class="cs-annot-notes"><li class="cs-note" id="annot-note-1" data-pin="annot-pin-1"><span class="cs-note-num" aria-hidden="true">1</span><div class="cs-note-body"><p class="cs-note-title">Connection state</p><p>The pause menu shows one of three states: Conectado, Sin compañero or Sin conexión. Here the link to my partner is up.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-2" data-pin="annot-pin-2"><span class="cs-note-num" aria-hidden="true">2</span><div class="cs-note-body"><p class="cs-note-title">Where my partner is</p><p>A line with the partner&#x27;s zone. When we are on different maps this is how I find them.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-3" data-pin="annot-pin-3"><span class="cs-note-num" aria-hidden="true">3</span><div class="cs-note-body"><p class="cs-note-title">Level cap</p><p>The highest level a Pokémon can reach right now: the real top level of the next leader&#x27;s team, after randomization.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li><li class="cs-note" id="annot-note-4" data-pin="annot-pin-4"><span class="cs-note-num" aria-hidden="true">4</span><div class="cs-note-body"><p class="cs-note-title">VÍNCULOS</p><p>A new entry that opens the links screen: every pair, its zone and whether it is alive or dead.</p></div><button class="cs-note-close" type="button" aria-label="Close note">×</button></li></ol></div><figcaption class="figure-caption cs-caption">Player 1&#x27;s pause menu in Littleroot Town.</figcaption></figure>
+<figure class="cs-sync" data-reveal><div class="cs-sync-grid"><div class="cs-sync-side"><p class="cs-tag">Player 1</p><div class="frame frame-none"><div class="frame-body"><div class="cs-vph" role="img" aria-label="Video coming soon: Player 1" style="aspect-ratio:3/2"><img class="cs-vph-still" src="../files/work/soul-esmeralda/poster/p1-walk.webp" alt="" loading="lazy" decoding="async"><span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span><span class="cs-vph-label">Player 1</span></div></div></div></div><div class="cs-sync-side"><p class="cs-tag">Player 2</p><div class="frame frame-none"><div class="frame-body"><div class="cs-vph" role="img" aria-label="Video coming soon: Player 2" style="aspect-ratio:3/2"><img class="cs-vph-still" src="../files/work/soul-esmeralda/poster/p2-walk.webp" alt="" loading="lazy" decoding="async"><span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span><span class="cs-vph-label">Player 2</span></div></div></div></div></div><figcaption class="figure-caption cs-caption">Two emulators, two screens, one world. If both players are on the same map, each sees the other as a figure that walks toward their last known position. Stills now; the synced recording is pending.</figcaption></figure>
+<figure class="cs-frame-fig" data-reveal><div class="frame-gba-fit"><div class="frame frame-gba"><div class="frame-gba-screen"><img class="cs-media" src="../files/work/soul-esmeralda/img/p1-links.webp" alt="The VÍNCULOS screen with no links yet. It reads: Todavía no hay ningún vínculo. Se crean al capturar los dos en la misma zona." width="720" height="480" loading="lazy" decoding="async" style="image-rendering:pixelated"></div><span class="frame-gba-label" aria-hidden="true">GAME BOY ADVANCE</span></div></div><figcaption class="figure-caption cs-caption">The links screen before the first catch: &quot;No links yet. They are created when we both capture in the same zone.&quot; Each row later shows my Pokémon, my partner&#x27;s, their state and the zone.</figcaption></figure>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">What else is in the game</h3>
+<p>No screen captures yet for these. Each one comes from the repo, not from memory.</p>
+<p><strong>New-game menu.</strong> Before Professor Birch appears: 14 options and an editable hex seed (<code>src/soul_new_game_menu.c</code>, commit <code>c6255f76</code>). In Soul Link the room&#x27;s seed is used if the bridge is already connected.</p>
+<p><strong>Randomizer.</strong> Wild Pokémon, starters, trainers, gifts, trades and eggs, picked by tier from a table of 1,101 species made by <code>tools/soul/gen_tiers.py</code>. Normal mode keeps the original behaviour.</p>
+<p><strong>Nuzlocke.</strong> One catch per zone, duplicate and shiny clauses, permanent death.</p>
+<p><strong>Gacha.</strong> A machine in every Pokémon Center. Odds in per-mille (450, 250, 150, 80, 50, 18, 2), a pity counter at 30 pulls, and pulls earned from badges and rival fights (F6).</p>
+<p><strong>Links.</strong> Starters are paired, and so is any zone where both of us catch. When one dies the other falls, and reviving one revives the other. If that would leave a player with nothing alive, that Pokémon survives with 1 HP and so does its partner (<code>docs/README_ES.md</code>).</p>
+<p><strong>Trading.</strong> Only the two halves of the same pair can be swapped, through a clerk in the Pokémon Center. A wonder trade, one per badge, swaps both at once.</p>
+<p><strong>Recovery.</strong> If a player&#x27;s emulator closes without saving, the game notices it is behind the room and asks the server to restore it (RESYNC and RESTORE, commit <code>1a0715fa</code>).</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="built" data-chapter="How it was built">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">05</p>
+          <h2 class="cs-h2">How it was built</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">The hard part: two games that never wait for each other</h3>
+<p>A Game Boy game runs frame after frame. If any step stops to wait for the internet, the whole game freezes. So I never touched the game&#x27;s timing. The game and the network never talk to each other directly.</p>
+<p>Instead, the game keeps a small shared notepad in its memory, a 952-byte &quot;mailbox&quot; with two trays: one for messages going out, one for messages coming in. The game writes a note in the outgoing tray and keeps playing. A small script that runs inside the emulator, once per frame, looks at the notepad, sends what it finds over the network, and drops incoming news into the other tray.</p>
+<p>The game picks up that news at a safe moment: out of battle, with no script running. Then it shows one message per event on screen. A rule like &quot;if my partner&#x27;s Pokémon faints, mine does too&quot; is applied there, never in the middle of a fight.</p>
+<p>Messages can get lost, so every event has a number. The game keeps unconfirmed events in its own save file until the server confirms them. After a reconnect it resends what is missing, and the server ignores any duplicate. Positions are different: they are never saved, only the latest one matters. They are sent at most ten times a second, and only when they change.</p>
+<p>Your partner on screen is a special character the game already knows how to draw. It cannot be bumped into or talked to. It walks toward the last position it received, and if it is more than four tiles away it jumps there instead (<code>src/soul_partner.c</code>).</p>
+</div>
+<figure class="cs-diagram has-narrow" id="soul-link-architecture" data-diagram data-reveal><div class="cs-diagram-scroll"><svg class="dg dg-wide" viewBox="0 0 1560 360" role="img" aria-labelledby="soul-link-architecture-t soul-link-architecture-d" style="--dg-min:900px"><title id="soul-link-architecture-t">Soul Link architecture</title><desc id="soul-link-architecture-d">Two copies of mGBA run the ROM, each with a Lua bridge script. The ROM and its bridge share a 952-byte mailbox in memory. Each bridge talks over TCP, as JSON lines, to a Node.js relay server. Events from one player pass through the relay to the other: catches, faints, revives, party and badge changes, and map positions. The relay numbers events, stores the room in a JSON file and resends what a player missed.</desc><defs><marker id="soul-link-architecture-arr-default" class="dg-arrow is-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="soul-link-architecture-arr-ok" class="dg-arrow is-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="soul-link-architecture-arr-review" class="dg-arrow is-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="soul-link-architecture-arr-issue" class="dg-arrow is-issue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><g class="dg-group"><rect x="10" y="40" width="540" height="270" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="22" y="54">PLAYER 1&#x27;S PC</tspan></text></g><g class="dg-group"><rect x="660" y="40" width="240" height="270" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="672" y="54">RELAY</tspan></text></g><g class="dg-group"><rect x="1010" y="40" width="540" height="270" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="1022" y="54">PLAYER 2&#x27;S PC</tspan></text></g><path class="dg-edge is-default" d="M210 170 L350 170" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M210 170 L350 170"/><path class="dg-edge is-default" d="M440 220 L440 255 L120 255 L120 220" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M440 220 L440 255 L120 255 L120 220"/><path class="dg-edge is-default" d="M530 170 L690 170" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M530 170 L690 170"/><path class="dg-edge is-default" d="M780 220 L780 255 L440 255 L440 220" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M780 220 L780 255 L440 255 L440 220"/><path class="dg-edge is-default" d="M870 170 L1030 170" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M870 170 L1030 170"/><path class="dg-edge is-default" d="M1120 220 L1120 255 L780 255 L780 220" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M1120 220 L1120 255 L780 255 L780 220"/><path class="dg-edge is-default" d="M1210 170 L1350 170" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M1210 170 L1350 170"/><path class="dg-edge is-default" d="M1440 220 L1440 255 L1120 255 L1120 220" marker-end="url(#soul-link-architecture-arr-default)"/><path class="dg-flow is-default" d="M1440 220 L1440 255 L1120 255 L1120 220"/><g class="dg-node is-source"><rect x="30" y="120" width="180" height="100" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="120" y="161">mGBA</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="120" y="182">ROM + mailbox</tspan></text></g><g class="dg-node is-default"><rect x="350" y="120" width="180" height="100" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="440" y="161">Lua bridge</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="440" y="182">soullink.lua</tspan></text></g><g class="dg-node is-ok"><rect x="690" y="120" width="180" height="100" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="780" y="161">Node.js relay</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="780" y="182">rooms · seq/ack</tspan></text></g><g class="dg-node is-default"><rect x="1030" y="120" width="180" height="100" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1120" y="161">Lua bridge</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1120" y="182">soullink.lua</tspan></text></g><g class="dg-node is-source"><rect x="1350" y="120" width="180" height="100" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="1440" y="161">mGBA</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="1440" y="182">ROM + mailbox</tspan></text></g><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="280" y="131">outbox</tspan><tspan x="280" y="145">(ring buffer)</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="280" y="275">inbox +</tspan><tspan x="280" y="289">partner position</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="610" y="117">TCP, JSON lines</tspan><tspan x="610" y="131">CATCH · DEATH</tspan><tspan x="610" y="145">REVIVE · PARTY</tspan><tspan x="610" y="159">BADGE · POS</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="610" y="270">LINK · DEATH</tspan><tspan x="610" y="284">REVIVE · PARTY</tspan><tspan x="610" y="298">BADGE · POS · SEED</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="950" y="124">LINK · DEATH</tspan><tspan x="950" y="138">REVIVE · PARTY</tspan><tspan x="950" y="152">BADGE · POS · SEED</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="950" y="270">CATCH · DEATH</tspan><tspan x="950" y="284">REVIVE · PARTY</tspan><tspan x="950" y="298">BADGE · POS</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="1280" y="131">inbox +</tspan><tspan x="1280" y="145">partner position</tspan></text><text class="dg-edge-label is-default" text-anchor="middle" dominant-baseline="middle"><tspan x="1280" y="275">outbox</tspan><tspan x="1280" y="289">(ring buffer)</tspan></text></svg><svg class="dg dg-narrow" viewBox="0 0 360 540" role="img" aria-labelledby="soul-link-architecture-n-t soul-link-architecture-n-d" style="--dg-min:0px"><title id="soul-link-architecture-n-t">Soul Link architecture</title><desc id="soul-link-architecture-n-d">Two copies of mGBA run the ROM, each with a Lua bridge script. The ROM and its bridge share a 952-byte mailbox in memory. Each bridge talks over TCP, as JSON lines, to a Node.js relay server. Events from one player pass through the relay to the other: catches, faints, revives, party and badge changes, and map positions. The relay numbers events, stores the room in a JSON file and resends what a player missed.</desc><defs><marker id="soul-link-architecture-n-arr-default" class="dg-arrow is-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="soul-link-architecture-n-arr-ok" class="dg-arrow is-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="soul-link-architecture-n-arr-review" class="dg-arrow is-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="soul-link-architecture-n-arr-issue" class="dg-arrow is-issue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><g class="dg-group"><rect x="4" y="20" width="352" height="170" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="16" y="34">PLAYER 1&#x27;S PC</tspan></text></g><g class="dg-group"><rect x="4" y="214" width="352" height="110" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="16" y="228">RELAY</tspan></text></g><g class="dg-group"><rect x="4" y="348" width="352" height="170" rx="14"/><text class="dg-group-label" text-anchor="start" dominant-baseline="middle"><tspan x="16" y="362">PLAYER 2&#x27;S PC</tspan></text></g><path class="dg-edge is-default" d="M240 96 L240 126" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M240 96 L240 126"/><path class="dg-edge is-default" d="M150 154 L150 154 L120 154 L120 68 L150 68 L150 68" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M150 154 L150 154 L120 154 L120 68 L150 68 L150 68"/><path class="dg-edge is-default" d="M240 182 L240 236" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M240 182 L240 236"/><path class="dg-edge is-default" d="M150 264 L150 264 L30 264 L30 154 L150 154 L150 154" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M150 264 L150 264 L30 264 L30 154 L150 154 L150 154"/><path class="dg-edge is-default" d="M240 292 L240 372" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M240 292 L240 372"/><path class="dg-edge is-default" d="M150 400 L150 400 L30 400 L30 264 L150 264 L150 264" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M150 400 L150 400 L30 400 L30 264 L150 264 L150 264"/><path class="dg-edge is-default" d="M240 428 L240 458" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M240 428 L240 458"/><path class="dg-edge is-default" d="M150 486 L150 486 L120 486 L120 400 L150 400 L150 400" marker-end="url(#soul-link-architecture-n-arr-default)"/><path class="dg-flow is-default" d="M150 486 L150 486 L120 486 L120 400 L150 400 L150 400"/><g class="dg-node is-source"><rect x="150" y="40" width="180" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="59">mGBA</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="80">ROM + mailbox</tspan></text></g><g class="dg-node is-default"><rect x="150" y="126" width="180" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="145">Lua bridge</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="166">soullink.lua</tspan></text></g><g class="dg-node is-ok"><rect x="150" y="236" width="180" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="255">Node.js relay</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="276">rooms · seq/ack</tspan></text></g><g class="dg-node is-default"><rect x="150" y="372" width="180" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="391">Lua bridge</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="412">soullink.lua</tspan></text></g><g class="dg-node is-source"><rect x="150" y="458" width="180" height="56" rx="10"/><text class="dg-label" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="477">mGBA</tspan></text><text class="dg-sub" text-anchor="middle" dominant-baseline="middle"><tspan x="240" y="498">ROM + mailbox</tspan></text></g></svg></div><ul class="dg-legend"><li><span class="dg-key is-source" aria-hidden="true"></span>the game, running in an emulator</li><li><span class="dg-key is-default" aria-hidden="true"></span>bridge script, runs inside the emulator once per frame</li><li><span class="dg-key is-ok" aria-hidden="true"></span>relay: two seats per room, stores every event</li></ul><details class="cs-diagram-alt"><summary>Read the diagram as a list</summary><ol><li>mGBA → Lua bridge (outbox (ring buffer))</li><li>Lua bridge → mGBA (inbox + partner position)</li><li>Lua bridge → Node.js relay (TCP, JSON lines CATCH · DEATH REVIVE · PARTY BADGE · POS)</li><li>Node.js relay → Lua bridge (LINK · DEATH REVIVE · PARTY BADGE · POS · SEED)</li><li>Node.js relay → Lua bridge (LINK · DEATH REVIVE · PARTY BADGE · POS · SEED)</li><li>Lua bridge → Node.js relay (CATCH · DEATH REVIVE · PARTY BADGE · POS)</li><li>Lua bridge → mGBA (inbox + partner position)</li><li>mGBA → Lua bridge (outbox (ring buffer))</li></ol></details><figcaption class="figure-caption cs-caption">Source: <code>soullink/protocol.md</code> (message types, mailbox layout) and <code>docs/SPEC.md</code>, section 8. The relay can run on one player&#x27;s PC or on a server. Every link runs both ways; in the narrow layout the lane on the left carries the return trip.</figcaption></figure>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Stack, and what is mine</h3>
+<p>The game is C, built with <code>make</code> in WSL2 on top of the pokeemerald-expansion decompilation. Generators in Python (<code>tools/soul/</code>) create the tier tables and place NPCs on dozens of maps. The bridge is Lua 5.4 inside mGBA. The relay is Node.js with no dependencies, TCP only, and a JSON file for its state.</p>
+<p><strong>Not mine:</strong> the whole game base. The repo is a snapshot of <a href="https://github.com/rh-hideout/pokeemerald-expansion" target="_blank" rel="noopener">pokeemerald-expansion</a> 1.17.2, by rh-hideout and its contributors, itself built on the pret pokeemerald decompilation. Out of 30,275 tracked files, almost all are theirs.</p>
+<p><strong>Mine:</strong> everything named <code>soul</code>: the game code and scripts, the config header, the tests, the generators, and the whole <code>soullink/</code> folder (bridge, relay and protocol). Where I had to change an upstream file I marked it with a <code>// SOUL:</code> comment, so it is easy to find and to merge. One of those changes fixes a real bug in the expansion (v10, below).</p>
+<p>Overall my commits touch 148 files, +15,925 and -48 lines, docs included (<code>git diff --stat 79dd4369 HEAD</code>).</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="ai" data-chapter="AI direction">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">06</p>
+          <h2 class="cs-h2">How I directed the AI</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="cs-paper cs-ai" data-reveal>
+<header class="cs-paper-head">
+<p class="cs-paper-kicker">Process · How I directed the AI</p>
+<h3 class="cs-paper-title">A spec, standing rules, phases and real play</h3>
+<p class="cs-paper-intro">Claude Code wrote the code. I wrote the spec and the rules, decided what counted as done, and read what came back. The model had full autonomy on reversible choices, so the record of its decisions matters: they are one line each in <code>docs/DECISIONS.md</code>.</p>
+</header>
+<ol class="cs-ai-steps">
+<li><span class="cs-ai-n">01</span><p class="cs-ai-name">Spec</p><p class="cs-ai-text"><code>docs/SPEC.md</code> is the source of truth. The model reads it by section, never whole.</p></li>
+<li><span class="cs-ai-n">02</span><p class="cs-ai-name">Permanent rules</p><p class="cs-ai-text"><code>CLAUDE.md</code> is read every session: build and test commands, a rule to touch upstream files as little as possible, a ban on distributing the ROM.</p></li>
+<li><span class="cs-ai-n">03</span><p class="cs-ai-name">Phases with exit criteria</p><p class="cs-ai-text">Phases 0 to 8. A phase closes when the build is clean, the tests pass, <code>docs/PROGRESS.md</code> is updated and the work is committed.</p></li>
+<li><span class="cs-ai-n">04</span><p class="cs-ai-name">Review and real play</p><p class="cs-ai-text">Unit tests catch rule bugs. The bugs that mattered showed up when two people played. I read the progress notes, which keep &quot;tested in the emulator&quot; apart from &quot;only built and unit-tested&quot;.</p></li>
+</ol>
+<h4 class="cs-paper-sub">Excerpts</h4>
+<div class="cs-excerpts">
+<figure class="cs-excerpt"><blockquote><p>Autonomía total (2026-11-10): decidir y avanzar sin pedir permiso; preguntar solo lo irreversible.</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:11</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The one permission rule I gave the model. Everything reversible it decided and logged; only irreversible choices came back to me.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Preferir generadores (Python en `tools/soul/`) a editar a mano decenas de mapas o tablas.</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:46</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>A hack touches dozens of maps. A generator can be re-run and checked; a hand edit cannot.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Ruby/Essentials: portar la lógica y las tablas, no el código</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:13</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The rules were already tested in my earlier Pokémon Essentials project. The model could port the logic and the tables, not the code.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Modo Normal = comportamiento idéntico al juego original (sin regresiones).</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:60</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>A guard-rail for a hack: with the mod switched off, the game must behave like the original.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Subir o distribuir la ROM. `.gba` y `.sav` están en `.gitignore`. Se entrega solo `.bps` + README.</p></blockquote><figcaption><span class="cs-src">CLAUDE.md:66</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>The legal line is a permanent rule the model reads every session, not something I remember at release time.</p></figure>
+<figure class="cs-excerpt"><blockquote><p>Riesgos conocidos sin verificar en emulador: el menú de partida nueva (gráficos), el mensaje de zona en el combate, el script `Soul_EventScript_ShowMessage` lanzado desde `SoulLink_Update`, y `soullink.lua` (API de sockets de mGBA).</p></blockquote><figcaption><span class="cs-src">docs/PROGRESS.md:85-86</span></figcaption><p class="cs-why"><span class="cs-why-k">Why it reads like this</span>Progress notes separate &quot;built and tested&quot; from &quot;not yet seen in an emulator&quot;. Unproven work is listed, not hidden.</p></figure>
+</div>
+<h4 class="cs-paper-sub">What the AI got wrong, and how it came up</h4>
+<ol class="cs-mistakes">
+<li><p class="cs-m-what">Catches reached the server with species and personality set to 0. The code read the wild Pokémon after the battle had already cleared it, so a link could not form.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>The first real two-player session, on the night of 2026-11-10: catches arrived with no data.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span><code>Soul_OnMonCaught</code> is now called when the game hands over the caught Pokémon, plus a repair that fills in the empty entries of saves already affected. Commit <code>b3f20fd5</code>.</p><p class="cs-m-src"><code>docs/DECISIONS.md</code> (v3), <code>docs/PROGRESS.md:108</code></p></li>
+<li><p class="cs-m-what">The expansion&#x27;s Gen 8 obedience rules were left on. They punished gacha Pokémon and wild catches above level 10 before the first badge, which the level cap already covers.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>The same first session: gacha Pokémon would not obey.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>No disobedience outside Normal mode. Commit <code>b3f20fd5</code>.</p><p class="cs-m-src"><code>docs/DECISIONS.md</code> (v3)</p></li>
+<li><p class="cs-m-what">The first design assumed a save never goes backwards. It does: a player&#x27;s emulator closed without saving and her Pokémon were lost.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>Real play: her emulator closed when she switched windows. The cause was never confirmed.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>The game compares its save with the room on connect and sends RESYNC. The server answers with RESTORE for each capture. Commit <code>1a0715fa</code>. Level, moves and held items are not recovered, because the server does not keep them.</p><p class="cs-m-src"><code>docs/DECISIONS.md</code> (v4), <code>docs/PROGRESS.md</code></p></li>
+<li><p class="cs-m-what">The randomizer padded a boss team to four Pokémon. In a battle against two trainers each uses three, so the fourth stayed alive and the battle never ended.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>Playing: the multi battle at the Space Center would not finish.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>No padding in multi battles. Commit <code>0e9ac42f</code>. My notes mark it as not yet re-checked in an emulator when it was logged.</p><p class="cs-m-src"><code>docs/PROGRESS.md:173</code></p></li>
+<li><p class="cs-m-what">A Pokémon was duplicated over another after a multi battle. The cause was in the upstream code, which decided using the flags of the previous battle, and it surfaced because my feature depends on the party order.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>The relay&#x27;s event log: the party list went from [1,17,32,8,22,28] to [1,17,32,8,32,28].</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>A change in <code>src/battle_util.c</code>, marked <code>// SOUL:</code>. Commit <code>7326b743</code>.</p><p class="cs-m-src"><code>docs/PROGRESS.md:174</code></p></li>
+<li><p class="cs-m-what">During a delivery, a new ROM was copied over the one in use while the emulator was open.</p><p class="cs-m-row"><span class="cs-m-k">Caught by</span>Noticed within a minute; the earlier version was restored from a backup.</p><p class="cs-m-row"><span class="cs-m-k">Fix</span>A note to check for a running mGBA process before touching that folder.</p><p class="cs-m-src"><code>docs/PROGRESS.md</code> (v5)</p></li>
+</ol>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="outcome" data-chapter="Outcome">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">07</p>
+          <h2 class="cs-h2">Outcome &amp; lessons</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<p>We played a full run, the two of us, from start to finish. The shared world, the linked catches and the walking partner were the reasons to build it, and they are what we played with.</p>
+<p><strong>What I would keep.</strong> Keep the network out of the game&#x27;s timing: the mailbox made every later fix local to one side. Number every event and keep it in the save until it is confirmed; that is what let a closed emulator recover. Use generators for anything that touches many maps.</p>
+<p><strong>What I would change.</strong> I would play with two people much earlier. The first real session found problems the tests had not. I would also test more fixes in the emulator before shipping them; several of my notes say &quot;not yet verified&quot;.</p>
+<p><strong>What is missing.</strong> The release patch, an English setup guide, and two options the menu shows but the game does not use yet. The patch needs a clean Pokémon Emerald ROM to build against.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-section" id="links" data-chapter="Credits">
+    <div class="wrap">
+      <div class="section-head cs-section-head">
+        <div class="head-group">
+          <p class="label">08</p>
+          <h2 class="cs-h2">Links &amp; credits</h2>
+        </div>
+      </div>
+      <div class="cs-blocks">
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Credits</h3>
+<p>Built on <a href="https://github.com/rh-hideout/pokeemerald-expansion" target="_blank" rel="noopener">pokeemerald-expansion</a> by rh-hideout and its contributors, which builds on the pret pokeemerald decompilation. Their work is the base of every screen on this page. The project&#x27;s own credits file lists the contributors.</p>
+<p>Played in the mGBA emulator. For the first online session, a playit.gg tunnel carried the relay&#x27;s traffic.</p>
+</div>
+<div class="prose cs-prose" data-reveal>
+<h3 class="cs-h3">Legal</h3>
+<p>This is a fan project, made without profit. Pokémon is a trademark of Nintendo, Game Freak and The Pokémon Company. This project is not affiliated with or endorsed by them.</p>
+<p><strong>No ROM is distributed.</strong> The only thing that will be published is a patch. To use it you need your own legally obtained copy of the original game, Pokémon Emerald. The project rules forbid sharing the ROM or saves.</p>
+<p>There is no patch yet, so there is no download link. The code is not public either, so there is no code link.</p>
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="section cs-next-wrap" aria-label="Next project">
+    <div class="wrap">
+      <a class="panel cs-next" href="xueban.html" data-reveal>
+        <span class="cs-next-plate"><img src="../files/covers/xueban.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cs-next-body">
+          <span class="label">Next project</span>
+          <span class="cs-next-title">Xuébàn 学伴</span>
+          <span class="cs-next-lead">A free, local-first web app for learning Mandarin from zero to HSK 3, with Japanese and Korean beside it. It has a course, exercises with explained corrections,…</span>
+          <span class="disc-row"><span class="disc">Next.js 16</span><span class="disc">React 19</span><span class="disc">TypeScript</span></span>
+          <span class="work-go">Read it →</span>
+        </span>
+      </a>
+      
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="display" data-reveal style="--d:80ms"><span class="misprint" data-text="Contact me">Contact me</span></h2>
+          <p class="footer-meta" data-reveal style="--d:140ms">
+            <span>hugo.lacaci@gmail.com</span><span>·</span><span>Madrid, Spain</span>
+          </p>
+        </div>
+        <div class="btn-row" data-reveal style="--d:200ms">
+          <a class="btn btn-solid" href="mailto:hugo.lacaci@gmail.com"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span>Email me</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/hugo-lacaci-torres" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span>LinkedIn ↗</span></a>
+          <a class="btn" href="../index.html#work"><span>All work</span></a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>Hugo Lacaci Torres · Game Designer</span>
+        <span>Madrid · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="../site.js"></script>
+<script src="../components.js"></script>
+</body>
+</html>

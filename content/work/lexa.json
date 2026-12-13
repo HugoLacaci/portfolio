@@ -1,14 +1,14 @@
 {
   "slug": "lexa",
   "title": "Lexa",
-  "description": "Lexa is a floating English-Spanish translator for Windows. It translates the text you select in any app, and it never gets in the way. Case study: design, routing between engines and how I checked quality.",
+  "description": "Lexa is a floating English-Spanish translator for Windows. Select text in any app, press a shortcut, and the translation opens beside it. Case study: designing for a few seconds of use, the register and UK/US choices, privacy, and what testing with real work sentences taught me.",
   "hero": {
     "nav": "Top",
-    "eyebrow": "Case study · Desktop app",
+    "eyebrow": "Product & UX design · Desktop app for Windows",
     "title": "Lexa",
-    "one_liner": "A floating English to Spanish translator for Windows. Select text in any app, press Ctrl+Alt+T, read it in a serif that feels like Windows 11. It never hides itself.",
-    "role": "Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-    "dates": "27 Nov 2026 (based on file dates)",
+    "one_liner": "A floating English to Spanish translator for Windows. Select text in any app, press a shortcut, and **the translation opens right beside it**. Read it, click back, keep working.",
+    "role": "Product design, UX and AI direction. Code written by Claude Code under my specs and review.",
+    "dates": "2026",
     "facts": [
       [
         "Platform",
@@ -20,14 +20,10 @@
       ]
     ],
     "stack": [
-      "Tauri 2",
-      "Svelte 5",
-      "SvelteKit",
-      "TypeScript",
-      "Rust",
-      "SQLite",
-      "Windows Credential Manager",
-      "Ollama"
+      "Product design",
+      "UX",
+      "Interaction design",
+      "Desktop app"
     ],
     "links": [
       {
@@ -41,67 +37,14 @@
     "media": {
       "frame": "win11",
       "title": "Lexa",
-      "video": "pending",
-      "poster": "files/work/lexa/poster/word-card.webp",
-      "image": "files/work/lexa/poster/word-card.webp",
-      "w": 1056,
-      "h": 668,
-      "alt": "Lexa in Full mode: an English sentence on the left, its Spanish translation in the middle, and a word card for \"budget\" on the right.",
-      "caption": "Full mode with a word card open. The interface is in Spanish; the text being translated is English. The translation came from a local model (Ollama), not from DeepL.",
+      "video": "files/work/lexa/video/hero.mp4",
+      "poster": "files/work/lexa/poster/hero.webp",
+      "alt": "Selecting a sentence in a notes app and pressing Ctrl+Alt+T opens Lexa beside it with the Spanish translation. The user clicks back into the document and keeps writing while Lexa stays on screen.",
+      "caption": "Select, press Ctrl+Alt+T, read, click back and keep writing.",
       "bare": true
     }
   },
   "sections": [
-    {
-      "id": "summary",
-      "nav": "In short",
-      "label": "01",
-      "title": "In short",
-      "blocks": [
-        {
-          "type": "prose",
-          "paragraphs": [
-            "**What it is.** A desktop translator between English and Spanish for Windows. The window floats on top of your work, like PureRef does for reference images, and it has three sizes: Mini, Compact and Full.",
-            "**Who it is for.** Spanish speakers who work in English: projects, management, consulting. I built it for myself, and the owner's own machine, a local model and a Windows 11 desktop, shaped every decision.",
-            "**The problem.** Translating in a business setting usually means leaving the app you are in, pasting text into a website and pasting the result back. I wanted the translation to come to the text, not the other way round.",
-            "**My role.** Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-            "**Status.** Working, with an installer built on my machine. It is not published anywhere yet, so the download button below is disabled. The code is not public either."
-          ]
-        },
-        {
-          "type": "stats",
-          "items": [
-            {
-              "value": "3",
-              "label": "window sizes: Mini, Compact, Full",
-              "source": "`CLAUDE.md:31` (Layout) and `src/lib/components/TitleBar.svelte:24-26`"
-            },
-            {
-              "value": "3",
-              "label": "translation engines: DeepL, local LLM, MyMemory",
-              "source": "`src-tauri/src/providers/auto.rs:12-17`"
-            },
-            {
-              "value": "19",
-              "label": "test inputs in the eval bank: 15 sentences, 4 words",
-              "source": "`src-tauri/src/providers/eval_live.rs:17-33` and `:60-65`"
-            },
-            {
-              "value": "3.5",
-              "suffix": " MB",
-              "label": "installer size, built but unpublished",
-              "source": "`src-tauri/target/release/bundle/nsis/Lexa_0.1.0_x64-setup.exe`, 3,475,285 bytes",
-              "count": false
-            },
-            {
-              "value": "3182",
-              "label": "lines of Rust, plus 5065 of front-end code",
-              "source": "`wc -l` over `src-tauri/src/**/*.rs` and `src/**`, 2026-11-28"
-            }
-          ]
-        }
-      ]
-    },
     {
       "id": "challenge",
       "nav": "Challenge",
@@ -111,86 +54,201 @@
         {
           "type": "prose",
           "paragraphs": [
-            "A translator is a tool you use for a few seconds, many times a day, in the middle of something else. So the main design problem was not what to show. It was what to **never do**: never steal the window you are working in, never hide when you click away, never leave your clipboard changed.",
-            "The second problem was quality. A generic translation of \"let's circle back\" or \"we're over budget and the client wants a sync\" is wrong in a meeting. The text had to come out in a professional register, in Spanish from Spain, without stiff or archaic words.",
-            "The third one was cost and privacy. A good model can run locally and send nothing out. A cloud engine such as DeepL can be better on whole sentences but sends the text away and has a monthly quota. I needed the app to choose between them without asking."
+            "A translator at work is used for **a few seconds at a time**, many times a day, in the middle of something else. You hit one sentence you are not sure about and want the answer **without losing your place**."
+          ]
+        },
+        {
+          "type": "points",
+          "title": "Three problems to solve",
+          "items": [
+            {
+              "big": "1",
+              "title": "Leaving your work",
+              "text": "Open a tab, paste, read, copy, come back, find your place. The translation should **come to the text** instead."
+            },
+            {
+              "big": "2",
+              "title": "Sounding wrong",
+              "text": "A word-by-word \"let's circle back\" sounds odd in a meeting. It had to sound **like a colleague**, in Spanish from Spain."
+            },
+            {
+              "big": "3",
+              "title": "Private text",
+              "text": "Work text is often confidential. I had to decide **what may leave the computer**."
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "3",
+              "label": "window sizes: Mini, Compact and Full",
+              "source": "Layout notes"
+            },
+            {
+              "value": "4",
+              "label": "registers: automatic, formal, informal and business",
+              "source": "Settings panel"
+            },
+            {
+              "value": "4",
+              "label": "alternatives for each translation: neutral, formal, colloquial, business",
+              "source": "Alternatives panel"
+            },
+            {
+              "value": "15",
+              "label": "real work sentences I read results for, plus 4 tricky words",
+              "source": "Quality test notes"
+            }
           ]
         }
       ]
     },
     {
       "id": "process",
-      "nav": "Process",
+      "nav": "Design process",
       "label": "03",
-      "title": "Creative process",
-      "intro": "There is no git history for this project: I keep it as a local folder. What I can show is the spec rules, the phase list and the notes I left in `CLAUDE.md`.",
+      "title": "Design process",
+      "intro": "I started from **the moment of use** and worked out from there: where the window lives, how big it is, and what it must never do.",
       "blocks": [
         {
-          "type": "prose",
-          "title": "From idea to spec",
-          "paragraphs": [
-            "I gave Claude Code the full spec in the first session. `CLAUDE.md` keeps the working rules it came with: phases, checkpoints, minimal replies and targeted edits. The file also holds the interfaces between Rust and TypeScript, so both sides agree on names before any code exists.",
-            "I chose a floating window because a translator should sit next to the work, not replace it. The three sizes are chosen by the window's real size, not by a setting: under 120 px high it is a bar, under 560 px wide it is compact, and above that it is full. Ctrl+1, Ctrl+2 and Ctrl+3 jump between the presets."
+          "type": "points",
+          "title": "Designing for a few seconds",
+          "items": [
+            {
+              "title": "Comes to the text",
+              "text": "Press the shortcut and Lexa **comes forward with the translation ready**, beside what you were reading."
+            },
+            {
+              "title": "Never hides",
+              "text": "Click back into your document and **Lexa stays where it is**, so you never hunt for it."
+            },
+            {
+              "title": "Never moves",
+              "text": "It **does not move or resize on its own**. Put it in a corner and it stays there."
+            },
+            {
+              "title": "Leaves the clipboard alone",
+              "text": "It copies your selection for you, then **puts your clipboard back** as it was."
+            }
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "win11",
+              "title": "Lexa · Mini",
+              "media": {
+                "image": "files/work/lexa/img/mode-mini.webp",
+                "w": 536,
+                "h": 96,
+                "alt": "Lexa in Mini mode: a thin bar with the Spanish source sentence and its English translation."
+              },
+              "caption": "**Mini**: a thin bar, for a quick glance.",
+              "bare": true
+            },
+            {
+              "frame": "win11",
+              "title": "Lexa · Compact",
+              "media": {
+                "image": "files/work/lexa/img/mode-compact.webp",
+                "w": 456,
+                "h": 568,
+                "alt": "Lexa in Compact mode: source text on top, the English translation below, the UK and US panel and a register switch."
+              },
+              "caption": "**Compact**: a narrow column for the side of the screen.",
+              "bare": true
+            }
           ]
         },
         {
           "type": "prose",
-          "title": "Decisions and why",
+          "title": "Three sizes for three moments",
           "paragraphs": [
-            "**The window never hides on its own.** Not on blur, not on Esc. If a window disappears, you have to remember a shortcut to find it again. Esc only closes panels inside the app. A \"dim on blur\" option exists, but it only makes the window less opaque and it is off by default.",
-            "**One click only places the cursor.** A single click in the source text does not open the word card, because that would get in the way of editing. The card opens with a double click or Ctrl+click.",
-            "**Serif for the result, system font for the interface.** Translations and alternatives are set in Source Serif 4, so they read like text and not like controls. The interface uses Segoe UI Variable, the Windows 11 font. The window uses Mica, and Lexa asks Windows for the accent colour.",
-            "**Database in Rust, not a plugin.** I chose `rusqlite` over the Tauri SQL plugin to keep it lighter. The cache and history live on the Rust side. API keys go to the Windows Credential Manager, never to a settings file.",
-            "**Private by default.** The online fallback is off by default. If a word card or a translation would send text to MyMemory, it only does so with my permission or when I press a button."
+            "**Full** adds the alternatives, the word card and the history, for when you have time to study a phrase.",
+            "The size is **not a setting you have to find**. Lexa looks at how big the window is and picks the layout, so dragging the edge is enough."
+          ]
+        },
+        {
+          "type": "points",
+          "title": "Sounding like a colleague",
+          "items": [
+            {
+              "title": "Register",
+              "text": "**Business** uses project vocabulary and \"usted\"; **Informal** uses \"tú\". Switch under the result."
+            },
+            {
+              "title": "British or American",
+              "text": "When the English differs (\"autumn\" or \"fall\"), Lexa **shows both**, each with a button to hear it."
+            },
+            {
+              "title": "Alternatives",
+              "text": "**Four other ways** to say the same thing: neutral, formal, colloquial, business."
+            },
+            {
+              "title": "Word cards",
+              "text": "Double-click a word to see **which meaning fits this sentence**."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Privacy: local or cloud",
+          "paragraphs": [
+            "A **local model** runs on your computer and sends nothing out. **DeepL** in the cloud is often better on whole sentences, but the text leaves and there is a monthly limit.",
+            "Under every translation, **a small line says where it ran**. By default single words stay local, sentences go to DeepL only with your own key, and the **public backup is off** until you allow it."
           ]
         },
         {
           "type": "timeline",
           "items": [
             {
-              "date": "27 Nov 2026",
-              "title": "All source files modified on this day",
-              "text": "Based on file dates: 56 source files, between 17:30 and 19:30. These may come from copying the folder, so I do not read this as the real build time. There are no commits.",
-              "source": "File modification times under `src/` and `src-tauri/src/`"
+              "phase": "Phase 1",
+              "title": "A window that floats and stays",
+              "text": "The floating window, its icon in the system tray and the Windows 11 look. One shortcut shows it or tucks it away."
             },
             {
-              "date": "Phase 1",
-              "title": "Window, tray, theme and Mica",
-              "text": "Toggle rule: if the window is visible and focused it minimises, otherwise it shows.",
-              "source": "`CLAUDE.md:34`"
+              "phase": "Phase 2",
+              "title": "Translation and memory",
+              "text": "Lexa learned to ask the local model, DeepL or the public service, and to remember sentences it had already translated, so they come back instantly."
             },
             {
-              "date": "Phase 2",
-              "title": "Engines, cache, keyring",
-              "text": "11 tests passing. Real HTTP calls were still untested at that point.",
-              "source": "`CLAUDE.md:35`"
+              "phase": "Phase 3",
+              "title": "Three sizes, first test on my PC",
+              "text": "The adaptive layout. I tried moving, pinning, minimising and the shortcut myself before going on."
             },
             {
-              "date": "Phases 3 and 4",
-              "title": "Adaptive UI, then word card",
-              "text": "I tried the connected app myself: move, pin, minimise and the shortcut all worked.",
-              "source": "`CLAUDE.md:36-37, 39`"
+              "phase": "Phase 4",
+              "title": "Word card",
+              "text": "Double-click a word to see its meanings and the one that fits the sentence."
             },
             {
-              "date": "Phase 5",
-              "title": "History, settings, translate-selection shortcut",
-              "text": "Marked with a checkpoint: waiting for my test.",
-              "source": "`CLAUDE.md:39`"
+              "phase": "Phase 5",
+              "title": "Translate from any app, history, settings",
+              "text": "The select-and-press shortcut. This phase waited for my own test before it counted as done."
             },
             {
-              "date": "Phase 6",
-              "title": "Polish, glossary, prompts, installer",
-              "text": "Prompts rewritten and checked against the eval bank. NSIS installer built for the current user, no admin rights.",
-              "source": "`CLAUDE.md:40`"
+              "phase": "Phase 6",
+              "title": "Polish, glossary, better wording",
+              "text": "A company glossary, and new instructions for the model after reading its answers to real work sentences. Then the installer."
+            },
+            {
+              "phase": "Phase 7",
+              "title": "First-run assistant",
+              "text": "On first start, Lexa looks at the computer, suggests local or cloud, and can set up the local model for you."
             }
           ]
         },
         {
           "type": "prose",
-          "title": "What I left out or changed",
-          "paragraphs": [
-            "Two ideas are still open in `CLAUDE.md`: a floating panel for Bar mode as a second Tauri window, and using DeepL's own glossaries (`CLAUDE.md:42`).",
-            "The default shortcut Ctrl+Alt+Space was already taken by another app on my PC. Both global shortcuts are now settings, with Ctrl+Alt+Space and Ctrl+Alt+T as defaults (`src-tauri/src/window.rs:11-12`)."
+          "title": "What changed along the way",
+          "points": [
+            "**Public backup, now opt-in.** At first Lexa quietly asked a free public service when the main engine failed. Now it only does that **with your permission**.",
+            "**Alternatives on request.** Fetching four for every sentence wasted the DeepL limit, so they **load only when you open them**.",
+            "**Configurable shortcut.** My first choice was **already taken by another app** on my PC.",
+            "**Still open:** a floating panel for the Mini bar, and sending the company glossary to DeepL too."
           ]
         }
       ]
@@ -200,7 +258,7 @@
       "nav": "Product tour",
       "label": "04",
       "title": "Product tour",
-      "intro": "The captures show the interface in Spanish. The engine line under each translation reads \"LLM local · caché · Local · no sale de este equipo\": every translation here came from a local model through Ollama. No DeepL key was used in any capture. Videos are not recorded yet.",
+      "intro": "The interface is in Spanish. **Every translation on this page ran on the local model** on my own PC; none went to the cloud.",
       "blocks": [
         {
           "type": "annotated",
@@ -217,31 +275,31 @@
               "x": 85,
               "y": 3,
               "title": "Three sizes",
-              "text": "Mini, Compact and Full, also on Ctrl+1, Ctrl+2 and Ctrl+3. Next to them, pin and minimise. Close sends Lexa to the tray or quits, depending on a setting."
+              "text": "Mini, Compact and Full, one click or one shortcut each. Next to them, pin and minimise. Closing can send Lexa to the tray or quit, as you prefer."
             },
             {
               "x": 30,
               "y": 94,
               "title": "Quiet hints",
-              "text": "A single line of hints under the source: Enter translates now, Shift+Enter adds a line, double click on a word opens its card."
+              "text": "One line of hints under the source: Enter translates, Shift+Enter adds a line, double-click a word for its card."
             },
             {
               "x": 53,
               "y": 88,
               "title": "Where it ran",
-              "text": "\"LLM local · caché · Local · no sale de este equipo\": local model, answer came from the cache, nothing left the PC."
+              "text": "\"Local, does not leave this computer\". The same line names the cloud service when one is used."
             },
             {
               "x": 62,
               "y": 93.5,
               "title": "Register",
-              "text": "Auto, Formal, Informal or Business. Business tells the model to use corporate and project-management vocabulary."
+              "text": "Auto, Formal, Informal or Business. Business uses the vocabulary of projects and management."
             },
             {
               "x": 82,
               "y": 22,
               "title": "Four alternatives",
-              "text": "Neutral, formal, colloquial and business, all with the same meaning. They are fetched lazily, only when you ask for them, which saves DeepL quota."
+              "text": "Neutral, formal, colloquial and business, all with the same meaning. They load only when you open the panel."
             }
           ],
           "caption": "Full mode, Business register, English to Spanish.",
@@ -265,8 +323,18 @@
           },
           "start": 50,
           "label": "Compare the Informal and Business registers",
-          "caption": "The same English sentence, two registers. Informal gives \"Tenemos que ponernos de acuerdo con el presupuesto\"; Business gives \"Necesitamos alinear el presupuesto\". Drag the handle.",
+          "caption": "The same English sentence, two registers. Informal: \"Tenemos que ponernos de acuerdo con el presupuesto\". Business: \"Necesitamos alinear el presupuesto\". Drag the handle.",
           "bare": true
+        },
+        {
+          "type": "frame",
+          "frame": "none",
+          "media": {
+            "video": "files/work/lexa/video/register.mp4",
+            "poster": "files/work/lexa/poster/register.webp",
+            "alt": "Switching Lexa's register from Business to Informal turns '¿Podría enviarme…?' into '¿Podrías enviarme…?' and back."
+          },
+          "caption": "Business or informal: the same request, polite (usted) or casual (tú)."
         },
         {
           "type": "annotated",
@@ -283,28 +351,28 @@
               "x": 25,
               "y": 16,
               "title": "Pick a word",
-              "text": "Double click or Ctrl+click a word in the source. A single click only moves the cursor, so editing is not interrupted."
+              "text": "Double-click a word in the source. A single click only places the cursor, so editing is not interrupted."
             },
             {
               "x": 80,
               "y": 16,
-              "title": "Headword and IPA",
-              "text": "Dictionary form, pronunciation and parts of speech, written by the model as JSON and checked by the app."
+              "title": "Word and pronunciation",
+              "text": "The dictionary form, how to say it, and what kind of word it is."
             },
             {
               "x": 82,
               "y": 42,
               "title": "In this context",
-              "text": "The model also says which sense fits the sentence you selected from. Here, \"presupuesto\", tagged business."
+              "text": "Which meaning fits the sentence you selected it from. Here, \"presupuesto\", tagged as business."
             },
             {
               "x": 80,
               "y": 80,
-              "title": "Other senses",
-              "text": "Each sense has a short definition and an example in both languages."
+              "title": "Other meanings",
+              "text": "Each one with a short definition and an example in both languages."
             }
           ],
-          "caption": "Word card in context. Only the local model makes cards; the online dictionary is a fallback that is off by default.",
+          "caption": "The word card answers \"what does it mean here?\", not just \"what does it mean?\".",
           "bare": true
         },
         {
@@ -322,46 +390,48 @@
               "x": 50,
               "y": 79,
               "title": "British vs American",
-              "text": "When the English side would be worded or spelled differently in the UK and the US, the app shows both. Here: \"autumn\" and \"fall\". Each has a speaker button."
+              "text": "Shown only when the two would be worded or spelled differently. Here: \"autumn\" and \"fall\". Each has a button to hear it."
             },
             {
               "x": 80,
               "y": 36,
-              "title": "A blemish I kept in",
-              "text": "The Formal alternative says \"I shall be taking leave\". The prompt asks the model to avoid \"shall\", and this model did not obey. I read these outputs by hand, which is how I see it."
+              "title": "A flaw I kept in",
+              "text": "The Formal alternative says \"I shall be taking leave\". I asked the model to avoid stiff words like \"shall\", and here it did not listen. I left the capture as it is."
             }
           ],
           "caption": "Spanish to English, with the UK and US panel.",
           "bare": true
         },
         {
-          "type": "frames",
-          "items": [
+          "type": "chaptered",
+          "frame": "none",
+          "url": "Lexa",
+          "video": "files/work/lexa/video/modes.mp4",
+          "poster": "files/work/lexa/poster/modes.webp",
+          "alt": "Lexa switching sizes and opening a word card.",
+          "chapters": [
             {
-              "frame": "win11",
-              "title": "Lexa · Compact",
-              "media": {
-                "image": "files/work/lexa/img/mode-compact.webp",
-                "w": 456,
-                "h": 568,
-                "alt": "Lexa in Compact mode: source text on top, the English translation below, the UK and US panel and a register switch."
-              },
-              "caption": "Compact: a narrow column for the side of the screen.",
-              "bare": true
+              "t": 0,
+              "title": "Mini",
+              "text": "A single bar with the translation, for a quick glance."
             },
             {
-              "frame": "win11",
-              "title": "Lexa · Mini",
-              "media": {
-                "image": "files/work/lexa/img/mode-mini.webp",
-                "w": 536,
-                "h": 96,
-                "alt": "Lexa in Mini mode: a thin bar with the Spanish source sentence and its English translation."
-              },
-              "caption": "Mini: a bar with source and result and nothing else.",
-              "bare": true
+              "t": 3.1,
+              "title": "Compact",
+              "text": "Source and translation in a narrow column."
+            },
+            {
+              "t": 6.8,
+              "title": "Full, with alternatives",
+              "text": "Other ways to say it, for when the first one is not quite right."
+            },
+            {
+              "t": 11.8,
+              "title": "Word card",
+              "text": "Double-click a word to see the meaning that fits this sentence."
             }
-          ]
+          ],
+          "bare": true
         },
         {
           "type": "annotated",
@@ -377,8 +447,8 @@
             {
               "x": 76,
               "y": 24,
-              "title": "Four engine choices",
-              "text": "Automatic, DeepL, LLM or MyMemory. Automatic picks per text, as explained in the next section."
+              "title": "Where to translate",
+              "text": "Automatic, DeepL in the cloud, the local model, or a free public service. Automatic follows the rule in the next section."
             },
             {
               "x": 87,
@@ -390,41 +460,10 @@
               "x": 76,
               "y": 68,
               "title": "Company glossary",
-              "text": "One entry per line, \"term = preferred translation\". It is added to the prompt only when the term appears in the text, in either direction. Only the LLM engine uses it."
+              "text": "One line per term: \"term = preferred translation\". Useful for in-house names like \"kick-off\" or \"PMO\". It only applies when the term appears in the text."
             }
           ],
-          "caption": "Settings: engine, register and glossary. I keep API keys out of these captures.",
-          "bare": true
-        },
-        {
-          "type": "chaptered",
-          "frame": "win11",
-          "url": "Lexa",
-          "video": "pending",
-          "poster": "files/work/lexa/poster/word-card.webp",
-          "alt": "Demo planned: Ctrl+Alt+T on text in another app, the three sizes, and a word card.",
-          "chapters": [
-            {
-              "t": 0,
-              "title": "Select text in another app",
-              "text": "Press Ctrl+Alt+T. Lexa copies the selection, translates it and does not move or resize."
-            },
-            {
-              "t": 10,
-              "title": "Switch size",
-              "text": "Ctrl+1, Ctrl+2, Ctrl+3: Mini, Compact, Full."
-            },
-            {
-              "t": 20,
-              "title": "Open a word card",
-              "text": "Double click a word to see the sense that fits the sentence."
-            },
-            {
-              "t": 30,
-              "title": "Press Esc",
-              "text": "Esc closes the panel and leaves the window where it is."
-            }
-          ],
+          "caption": "Settings: where to translate, default register and a company glossary.",
           "bare": true
         },
         {
@@ -439,7 +478,7 @@
                 "h": 668,
                 "alt": "The History tab: a searchable list of earlier translations with a favourite star on each."
               },
-              "caption": "History: searchable, with favourites. How long it keeps entries is a setting, and it can be turned off.",
+              "caption": "History: searchable, with favourites. You choose how long it keeps entries, or turn it off.",
               "bare": true
             }
           ]
@@ -448,42 +487,33 @@
     },
     {
       "id": "built",
-      "nav": "How it was built",
+      "nav": "How it works",
       "label": "05",
-      "title": "How it was built",
+      "title": "How it works",
       "blocks": [
         {
           "type": "prose",
-          "title": "The hard part, in plain words: translating text from another app",
+          "title": "Getting the text from another app",
           "paragraphs": [
-            "Windows does not let one app ask another \"what text is selected?\". The only reliable route is the clipboard. So when you press Ctrl+Alt+T, Lexa does what you would do by hand: it presses Ctrl+C for you.",
-            "That sounds easy and is not. You are still holding Ctrl and Alt, so Lexa first waits up to 400 ms for you to let go, and if you have not, it releases the keys virtually. Otherwise the app in front would receive Ctrl+Alt+C. Then it writes a unique marker to the clipboard and sends Ctrl+C. When the clipboard no longer holds the marker, whatever is there is your selection. It waits up to half a second for that. At the end it puts back what you had on the clipboard before, or clears it if it was empty.",
-            "The result: you get a translation and your clipboard is as you left it. The window is shown, focused and updated without changing its size or position (`src-tauri/src/window.rs:160-251`)."
-          ]
-        },
-        {
-          "type": "prose",
-          "title": "Stack",
-          "paragraphs": [
-            "Tauri 2 with Rust, a SvelteKit single page with Svelte 5 and TypeScript for the interface, `rusqlite` for cache and history, `keyring` for API keys, `reqwest` for all network calls, `window-vibrancy` for Mica and the Win32 API for window opacity. The network is only used from Rust, never from the page, and the content security policy is closed to anything else (`src-tauri/tauri.conf.json`).",
-            "The first start has a setup assistant. It reads the GPU and memory, recommends a model size, and can install Ollama and check its Authenticode signature before running it (`src-tauri/src/setup.rs`). My own machine has an RTX 5070 with 8 GB, which maps to `qwen3.5:9b` in that table."
+            "Windows does not let one app ask another \"what is selected?\". So Lexa **does what you would do by hand**: it copies the selection, reads it, and **puts your clipboard back**.",
+            "The tricky part was timing: you are still holding the shortcut keys. Lexa **waits a moment for you to let go**, copies, then brings its window forward."
           ]
         },
         {
           "type": "diagram",
           "id": "lexa-routing",
-          "title": "How Lexa routes a translation",
-          "desc": "Text arrives, either typed or from the selection shortcut. Lexa first looks in the SQLite cache. If there is no hit, Auto routing counts the words. A phrase of several words goes to DeepL when a key exists, otherwise to the local LLM. A single word goes to the local LLM first, then to DeepL if a key exists. MyMemory is only added if the user allowed external fallback. The first engine that answers wins, and a notice says when a fallback was used.",
-          "width": 1200,
+          "title": "Where a translation goes",
+          "desc": "You select text in any app and press the shortcut. Lexa decides where to translate it. Single words, and sentences when there is no DeepL key, go to the local model on your computer. Sentences go to DeepL in the cloud when you have added a key. A free public service is used only as a last resort, and only if you allowed it. The translation then appears beside your text, with a line saying where it ran.",
+          "width": 1140,
           "height": 440,
-          "min_width": 820,
+          "min_width": 800,
           "groups": [
             {
-              "x": 700,
+              "x": 580,
               "y": 20,
-              "w": 230,
+              "w": 250,
               "h": 400,
-              "label": "ENGINES"
+              "label": "WHERE IT IS TRANSLATED"
             }
           ],
           "nodes": [
@@ -491,150 +521,132 @@
               "id": "in",
               "x": 20,
               "y": 190,
-              "w": 160,
+              "w": 180,
               "h": 64,
-              "label": "Text",
-              "sub": "typed or Ctrl+Alt+T",
+              "label": "Your app",
+              "sub": "select + shortcut",
               "kind": "source"
             },
             {
-              "id": "cache",
-              "x": 230,
-              "y": 190,
-              "w": 170,
-              "h": 64,
-              "label": "Cache",
-              "sub": "SQLite · 30 days"
-            },
-            {
               "id": "route",
-              "x": 450,
+              "x": 260,
               "y": 190,
               "w": 200,
               "h": 64,
-              "label": "Auto routing",
-              "sub": "one word or more?"
+              "label": "Lexa",
+              "sub": "word or sentence?"
             },
             {
-              "id": "deepl",
-              "x": 720,
+              "id": "cloud",
+              "x": 600,
               "y": 60,
-              "w": 190,
+              "w": 210,
               "h": 64,
-              "label": "DeepL",
-              "sub": "only with a key"
+              "label": "Cloud: DeepL",
+              "sub": "only with your key"
             },
             {
-              "id": "llm",
-              "x": 720,
+              "id": "local",
+              "x": 600,
               "y": 190,
-              "w": 190,
+              "w": 210,
               "h": 64,
-              "label": "Local LLM",
-              "sub": "Ollama, OpenAI-compatible"
+              "label": "On your PC",
+              "sub": "nothing leaves it"
             },
             {
-              "id": "mm",
-              "x": 720,
+              "id": "backup",
+              "x": 600,
               "y": 320,
-              "w": 190,
+              "w": 210,
               "h": 64,
-              "label": "MyMemory",
-              "sub": "only if allowed",
+              "label": "Public backup",
+              "sub": "only if you allow it",
               "kind": "issue"
             },
             {
               "id": "out",
-              "x": 990,
+              "x": 910,
               "y": 190,
-              "w": 190,
+              "w": 210,
               "h": 64,
               "label": "Translation",
-              "sub": "+ notice if fallback",
+              "sub": "beside your text",
               "kind": "ok"
             }
           ],
           "edges": [
             {
               "from": "in",
-              "to": "cache"
-            },
-            {
-              "from": "cache",
-              "to": "route",
-              "label": "miss",
-              "label_at": [
-                425,
-                182
-              ]
+              "to": "route"
             },
             {
               "from": "route",
-              "to": "deepl",
-              "elbow_x": 685,
-              "label": "phrase,\nkey set",
+              "to": "cloud",
+              "elbow_x": 535,
+              "label": "sentences,\nkey added",
               "label_at": [
-                600,
+                455,
                 130
               ]
             },
             {
               "from": "route",
-              "to": "llm",
-              "label": "word, or\nno key",
+              "to": "local",
+              "label": "words, or\nno key",
               "label_at": [
-                650,
-                236
+                495,
+                250
               ]
             },
             {
               "from": "route",
-              "to": "mm",
+              "to": "backup",
               "kind": "issue",
-              "elbow_x": 685,
-              "label": "last resort",
+              "elbow_x": 535,
+              "label": "last\nresort",
               "label_at": [
-                600,
+                455,
                 330
               ]
             },
             {
-              "from": "deepl",
+              "from": "cloud",
               "to": "out",
-              "elbow_x": 950
+              "elbow_x": 860
             },
             {
-              "from": "llm",
+              "from": "local",
               "to": "out"
             },
             {
-              "from": "mm",
+              "from": "backup",
               "to": "out",
               "kind": "issue",
-              "elbow_x": 950
+              "elbow_x": 860
             }
           ],
           "legend": [
             [
               "ok",
-              "answer shown"
+              "shown to you"
             ],
             [
               "issue",
-              "off unless I allow it"
+              "off unless you allow it"
             ]
           ],
-          "caption": "Source: `src-tauri/src/providers/auto.rs:151-215`, `src-tauri/src/db.rs:8`. If the first engine fails, the next one in the chain answers and the UI shows a notice. An engine chosen by hand never falls back; it shows the error.",
+          "caption": "If you pick one engine by hand, Lexa uses only that one and tells you if it fails, instead of quietly switching.",
           "narrow": {
             "width": 360,
-            "height": 780,
+            "height": 670,
             "groups": [
               {
                 "x": 20,
-                "y": 400,
+                "y": 290,
                 "w": 320,
-                "h": 270,
-                "label": "ENGINES"
+                "h": 240,
+                "label": ""
               }
             ],
             "nodes": {
@@ -644,39 +656,33 @@
                 180,
                 60
               ],
-              "cache": [
-                90,
-                130,
-                180,
-                60
-              ],
               "route": [
                 90,
-                250,
+                140,
                 180,
                 60
               ],
-              "deepl": [
+              "cloud": [
                 40,
-                430,
+                320,
                 140,
                 56
               ],
-              "llm": [
+              "local": [
                 200,
-                430,
+                320,
                 130,
                 56
               ],
-              "mm": [
-                40,
-                560,
-                140,
+              "backup": [
+                36,
+                450,
+                156,
                 56
               ],
               "out": [
                 90,
-                700,
+                590,
                 180,
                 60
               ]
@@ -684,100 +690,154 @@
             "edges": [
               {
                 "from": "in",
-                "to": "cache",
+                "to": "route",
                 "from_side": "bottom",
                 "to_side": "top"
               },
               {
-                "from": "cache",
-                "to": "route",
+                "from": "route",
+                "to": "cloud",
                 "from_side": "bottom",
                 "to_side": "top",
+                "elbow_y": 260,
                 "label_at": [
-                  190,
-                  222
+                  140,
+                  238
                 ]
               },
               {
                 "from": "route",
-                "to": "deepl",
+                "to": "local",
                 "from_side": "bottom",
                 "to_side": "top",
-                "elbow_y": 370,
+                "elbow_y": 260,
                 "label_at": [
-                  40,
-                  366
+                  228,
+                  238
                 ]
               },
               {
                 "from": "route",
-                "to": "llm",
-                "from_side": "bottom",
-                "to_side": "top",
-                "elbow_y": 370,
-                "label_at": [
-                  250,
-                  366
-                ]
-              },
-              {
-                "from": "route",
-                "to": "mm",
-                "from_side": "bottom",
-                "to_side": "top",
+                "to": "backup",
+                "from_side": "left",
+                "to_side": "left",
                 "via": [
                   [
-                    180,
-                    340
+                    22,
+                    170
                   ],
                   [
                     22,
-                    340
-                  ],
-                  [
-                    22,
-                    540
-                  ],
-                  [
-                    110,
-                    540
+                    478
                   ]
                 ],
                 "label_at": [
-                  40,
-                  330
+                  50,
+                  414
                 ]
               },
               {
-                "from": "deepl",
+                "from": "cloud",
                 "to": "out",
                 "from_side": "bottom",
                 "to_side": "top",
-                "elbow_y": 660
+                "elbow_y": 550
               },
               {
-                "from": "llm",
+                "from": "local",
                 "to": "out",
                 "from_side": "bottom",
                 "to_side": "top",
-                "elbow_y": 660
+                "elbow_y": 550
               },
               {
-                "from": "mm",
+                "from": "backup",
                 "to": "out",
                 "from_side": "bottom",
                 "to_side": "top",
-                "elbow_y": 660
+                "elbow_y": 550
               }
             ]
           }
         },
         {
+          "type": "points",
+          "title": "Fast enough for a glance",
+          "items": [
+            {
+              "big": "40 s",
+              "title": "First real test",
+              "text": "The model **\"thought out loud\"** before every answer."
+            },
+            {
+              "big": "< 1 s",
+              "title": "After the fix",
+              "text": "Told to **answer directly**. Repeated sentences come back **instantly** from memory."
+            },
+            {
+              "big": "1st run",
+              "title": "Warm-up",
+              "text": "Loading the model can take **over a minute**, so Lexa **starts loading it as soon as it opens**."
+            }
+          ]
+        },
+        {
           "type": "prose",
-          "title": "Speed and cost, from testing with the real model",
+          "title": "A first-run assistant",
           "paragraphs": [
-            "The local model thinks before it answers by default, which took about 40 seconds per translation. Lexa sends `reasoning_effort: none` when the server is Ollama, and answers come back in under one second. The first call after boot can take about 95 seconds while the model loads, so Lexa warms it up at start.",
-            "The cache key includes the model name and the glossary, so changing either gives fresh results. Entries expire after 30 days (`src-tauri/src/db.rs:8`)."
+            "On first start, Lexa **looks at the graphics card and memory** and suggests local or cloud. If local fits, it **installs the model for you** and checks the installer is genuine first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "nav": "Testing",
+      "label": "06",
+      "title": "Testing with real sentences",
+      "intro": "A translation is not right or wrong like a sum. So I wrote **sentences I would really meet at work**, ran them through the model, and **read every answer myself**.",
+      "grid": true,
+      "blocks": [
+        {
+          "type": "prose",
+          "title": "Office jargon",
+          "paragraphs": [
+            "\"Let's circle back on this once we have more bandwidth.\" \"Let's not boil the ocean.\" Literal translations are **nonsense in Spanish**; they had to come out as **what people mean**."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "False friends",
+          "paragraphs": [
+            "\"Actually\" is not \"actualmente\", \"eventually\" is not \"eventualmente\". I **named these traps** in the instructions and **checked each one**."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Spanish from Spain",
+          "paragraphs": [
+            "\"Vivo en un piso y cojo el ascensor\", \"hay que ponerse las pilas\": **words and idioms normal in Spain** and easy to get wrong."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Formal, not pompous",
+          "paragraphs": [
+            "Asked to be formal, the model reached for **\"shall\", \"utilize\", \"sírvase\"**. I made those **off-limits** and asked for courteous, modern wording."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "In-house words",
+          "paragraphs": [
+            "A tiny glossary (\"kick-off = reunión de arranque\") checked that **the team's own terms win** over the model's guess."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "What it taught me",
+          "paragraphs": [
+            "Side by side, I could see **when a change made things worse**. It gives no score, and the model **still slips sometimes**: see the \"shall\" in the tour."
           ]
         }
       ]
@@ -785,114 +845,60 @@
     {
       "id": "ai",
       "nav": "AI direction",
-      "label": "06",
+      "label": "07",
       "title": "How I directed the AI",
-      "intro": "Claude Code wrote the code. I wrote the spec and the rules, tested every phase and decided when it was done. There is no commit history, so the evidence below comes from `CLAUDE.md` and the code.",
+      "intro": "Claude Code wrote the code. **I wrote the spec and the rules**, **tested every phase on my own PC**, and decided when each one was done.",
       "blocks": [
         {
           "type": "ai",
           "title": "The method, in four moves",
-          "intro": "The same system I use in my other projects, adapted to a desktop app where only the real machine can tell you if it works.",
+          "intro": "The same system I use in my other projects. For a desktop app, only the real machine can tell you if it works.",
           "steps": [
             {
               "name": "Spec",
-              "text": "A full spec in the first session. What the app does, who it is for, what is out of scope."
+              "text": "A full spec in the first session: **what the app does**, who it is for, what is out of scope."
             },
             {
               "name": "Permanent rules",
-              "text": "`CLAUDE.md` holds the stack, the interfaces between Rust and TypeScript and the rules the model must read each time. For example, the window never hides."
+              "text": "A short rules file the AI re-reads every time, with **product rules in capitals**: the window never hides by itself."
             },
             {
               "name": "Phases with checkpoints",
-              "text": "Numbered phases, each closed by my own test. The file still carries a pause marked \"esperando prueba\" (waiting for my test) after phases 4 and 5, because a window, a global shortcut and a local model cannot be judged from a diff."
+              "text": "Each phase **closed by my own test**. A floating window and a shortcut **cannot be judged by reading code**."
             },
             {
               "name": "Human review",
-              "text": "I try each phase on my PC. For translation quality there is an eval bank that prints results for me to read."
+              "text": "I tried each phase myself and **read the model's translations** before changing how it was told to write."
             }
           ],
           "excerpts": [
             {
-              "quote": "Spec completa: la dio el usuario en la 1ª sesión (reglas: fases, ⏸, respuestas mínimas, ediciones puntuales).",
-              "source": "CLAUDE.md:2",
-              "note": "The spec was given once, in the first session. This file keeps only what has to be re-read every time: phases, checkpoints, short replies and small, targeted edits. (\"Full spec: the user gave it in session 1.\")"
-            },
-            {
-              "quote": "Ventana NUNCA se oculta por blur/Esc. CloseRequested → misma lógica que botón cerrar.",
-              "source": "CLAUDE.md:9",
-              "note": "A product rule, in capitals so it cannot be missed. (\"The window NEVER hides on blur or Esc. CloseRequested follows the same logic as the close button.\")"
-            },
-            {
-              "quote": "// Esc solo cierra paneles internos. NUNCA oculta ni minimiza la ventana.",
-              "source": "src/routes/+page.svelte:95",
-              "note": "The same rule, as a comment next to the key handler, so an edit there is read against it. (\"Esc only closes inner panels. It NEVER hides or minimises the window.\")"
-            },
-            {
-              "quote": "5. English output: natural professional American English unless told otherwise; avoid stiff or archaic wording (no 'shall', 'utilize', 'it is imperative').",
-              "source": "src-tauri/src/providers/llm.rs:22",
-              "note": "Rule 5 of the system prompt. American English by default; the UK/US panel handles the rest."
-            },
-            {
-              "quote": "Use a professional business register for \"translation\": corporate, project-management and management vocabulary, as a Spanish professional would write it (usted in client-facing text).",
-              "source": "src-tauri/src/providers/llm.rs:192",
-              "note": "What the Business option adds to the prompt when the target is Spanish. The \"usted\" part keeps client-facing text polite."
-            },
-            {
               "quote": "formal = polished and courteous but modern (never archaic or pompous: no shall, utilize, it is imperative, es imperativo, otorgar, sírvase)",
-              "source": "src-tauri/src/providers/llm.rs:32",
-              "note": "The blocklist is inside the prompt itself. The words are the ones a model reaches for when it hears \"formal\"."
+              "source": "Instructions to the translation model",
+              "note": "The words to avoid are the ones a model reaches for when it hears \"formal\". I found them by reading its answers."
             },
             {
-              "quote": "prompts reescritos (campo notes, falsos amigos, español de España, alternativas sin pomposidad) validados con providers/eval_live.rs (#[ignore])",
-              "source": "CLAUDE.md:40",
-              "note": "How phase 6 closed: the rewritten prompts were checked against the eval bank, not by a test that passes. (\"prompts rewritten (notes field, false friends, Spanish from Spain, alternatives without pomposity) validated with eval_live.rs\")"
+              "quote": "Use a professional business register […]: corporate, project-management and management vocabulary, as a Spanish professional would write it (usted in client-facing text).",
+              "source": "What the Business option adds",
+              "note": "\"Usted\" keeps text to clients polite; Informal switches to \"tú\"."
             }
           ],
           "mistakes": [
             {
-              "what": "A model that thinks before every answer: translations took about 40 seconds with the local Qwen model.",
-              "caught": "I noticed it as soon as I tried the real model on my PC. Unit tests had passed in phase 2, but real HTTP calls were marked as untested.",
-              "fix": "Send `reasoning_effort: none` when the server is Ollama, and warm the model at start. Now under one second once loaded.",
-              "source": "`CLAUDE.md:35, 38`, `src-tauri/src/providers/llm.rs:147-150`"
+              "what": "Translations took about 40 seconds, because the model was reasoning before every answer.",
+              "caught": "As soon as I used the app with the real model on my PC. The earlier checks had passed without ever calling it.",
+              "fix": "Tell the model to answer directly, and load it when Lexa starts. Now under a second."
             },
             {
-              "what": "A default global shortcut (Ctrl+Alt+Space) that another app on my PC already owned.",
-              "caught": "Testing the connected app on my machine, in the checkpoint after phase 3.",
-              "fix": "Both global shortcuts became settings.",
-              "source": "`CLAUDE.md:37-38`, `src-tauri/src/window.rs:11-12`"
+              "what": "A default shortcut that another app on my PC already used.",
+              "caught": "Trying the app on my machine at the checkpoint after the three sizes were built.",
+              "fix": "Both shortcuts became settings."
             },
             {
-              "what": "Alternatives that sounded stiff or pompous: the words \"shall\", \"utilize\", \"sírvase\" and the like.",
-              "caught": "Reading the output of the eval bank, which prints each alternative for me to judge.",
-              "fix": "A blocklist inside the prompt and a rule that alternatives keep the same meaning. It is not perfect: one capture here still shows \"I shall be taking leave\".",
-              "source": "`CLAUDE.md:40`, `src-tauri/src/providers/llm.rs:32`"
+              "what": "Alternatives that sounded stiff or pompous.",
+              "caught": "Reading the answers to my test sentences one by one.",
+              "fix": "A list of words to avoid and a rule that alternatives keep the same meaning. Not perfect: one capture still shows \"I shall be taking leave\"."
             }
-          ]
-        },
-        {
-          "type": "prose",
-          "title": "How the text is routed",
-          "paragraphs": [
-            "Auto routing is a plain rule, not a model. If the text has more than one word, it counts as a phrase: DeepL first when a key exists, then the local model. A single word goes to the local model first, then DeepL. MyMemory is only added if I allowed external fallback (`src-tauri/src/providers/auto.rs:172-189`).",
-            "Language detection is a light heuristic over common Spanish and English words and accented letters. If DeepL is used and disagrees, DeepL wins and the text is translated the other way (`auto.rs:48-72, 127-133`). A tie goes to English.",
-            "Word cards and alternatives always use the local model. Alternatives are lazy: they are only fetched when I open the tab, to save DeepL characters (`CLAUDE.md:18`). Only the local model uses the company glossary."
-          ]
-        },
-        {
-          "type": "prose",
-          "title": "The prompt behind Business mode",
-          "paragraphs": [
-            "One call to the model returns a strict JSON object: a short note about idioms and false friends in the source, the translation, four alternatives (neutral, formal, colloquial, business) and, only when the English side differs, the British and American versions. If the JSON is not valid, Lexa retries once and then shows an error.",
-            "The system prompt sets the job as a senior translator for a corporate setting and lists the rules: meaning first, idioms resolved by their real meaning, a list of false friends, Spanish from Spain, natural American English, and keep names, numbers and line breaks (`src-tauri/src/providers/llm.rs:8-24`). The Business line shown above is added per request. All the quoted prompt text is in the excerpts."
-          ]
-        },
-        {
-          "type": "prose",
-          "title": "How I checked quality",
-          "paragraphs": [
-            "Translation quality does not fit in an assertion. `eval_live.rs` is a bank of 15 sentences and 4 words, written to catch the problems I care about: corporate jargon (\"circle back\", \"boil the ocean\"), false friends (\"actually\", \"eventually\", \"realize revenue\"), and Spanish idioms and Spain-only words (\"ponerse las pilas\", \"piso\", \"ascensor\"). It also runs with a small glossary.",
-            "The tests are marked `#[ignore]` and have no assertions. They call the real model and print each result, with the alternatives and the UK/US versions, and I read them. I run them with `cargo test eval_live -- --ignored --nocapture`. Separately, `llm.rs` has ordinary unit tests, and phase 2 closed with 11 passing.",
-            "What I can say honestly: the bank shows me when a prompt change makes things worse in ways I care about. It does not give a score, and it only covers 19 inputs, one model and my own judgement of Spanish."
           ]
         }
       ]
@@ -900,16 +906,30 @@
     {
       "id": "outcome",
       "nav": "Outcome",
-      "label": "07",
+      "label": "08",
       "title": "Outcome and lessons",
       "blocks": [
         {
           "type": "prose",
           "paragraphs": [
-            "Lexa works end to end on my machine: floating window, three sizes, global shortcuts, Business register, UK and US versions, word cards, history, glossary, and a first-run assistant. It builds to a 3.5 MB installer that needs no admin rights.",
-            "**What I learned about design.** For a tool you use in the middle of other work, the list of things it must never do is more useful than the list of features. Most of Lexa's rules are negatives: do not hide, do not move, do not keep my clipboard, do not open a card on a single click.",
-            "**What I learned about directing AI.** The checkpoints mattered more than the spec. The two biggest problems, 40-second answers and a shortcut clash, only showed up when I used the app on my own PC with the real model. So I mark phases as waiting for my test, instead of calling them done.",
-            "**What is still open.** The quality bank is small and read by one person. The local model sometimes ignores a rule in the prompt, as the \"shall\" in one capture shows. I have not tested DeepL end to end in these captures; none of them uses it. The app is Windows only, and I have not published it."
+            "Lexa **works end to end on my machine** and packs into a small installer that needs no admin rights."
+          ]
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "About design",
+              "text": "For a tool used mid-task, **the list of things it must never do** was more useful than the feature list."
+            },
+            {
+              "title": "About directing AI",
+              "text": "**Checkpoints mattered more than the spec.** The two biggest problems only showed up on my own PC."
+            },
+            {
+              "title": "Still open",
+              "text": "Quality checks are **small and read by one person**. DeepL is not shown here. **Windows only, not published yet.**"
+            }
           ]
         }
       ]
@@ -917,20 +937,54 @@
     {
       "id": "links",
       "nav": "Links",
-      "label": "08",
+      "label": "09",
       "title": "Links and credits",
       "blocks": [
         {
           "type": "prose",
-          "paragraphs": [
-            "**Download.** Not published yet. The Windows installer (`Lexa_0.1.0_x64-setup.exe`, 3.5 MB) exists on my machine. **Code.** Not public.",
-            "**Built with** Tauri, Svelte and SvelteKit, `rusqlite`, `reqwest`, `keyring`, `window-vibrancy`, and Source Serif 4 for the serif type. The project is marked MIT in `package.json`.",
-            "**Services Lexa can use:** DeepL API, Ollama running a Qwen3.5 model, and MyMemory. I did not use DeepL in any capture on this page.",
-            "Design, technical direction and AI direction by me. Code written by Claude Code under my specs and review."
+          "points": [
+            "**Download:** not published yet. The Windows installer (3.5 MB) exists on my machine.",
+            "**Services:** DeepL in the cloud, a Qwen model running locally, and the free MyMemory service as an **opt-in backup**.",
+            "**Credits:** design, product and AI direction by me. Code written by Claude Code under my specs and review."
           ]
         }
       ]
     }
   ],
-  "next": "tft-set"
+  "next": "tft-set",
+  "pitch": {
+    "headline": "A translator designed around **a few seconds in the middle of your work**.",
+    "paragraphs": [
+      "Translating at work usually means leaving your app and pasting back and forth. With Lexa you **select text anywhere, press Ctrl+Alt+T**, and the translation opens **in a small window beside your text**.",
+      "Click back and it **stays where you left it**. It translates the way people speak at work: **Spanish from Spain**, polite or casual, **UK or US English**."
+    ],
+    "media": {
+      "frame": "none",
+      "video": "files/work/lexa/video/modes.mp4",
+      "poster": "files/work/lexa/poster/modes.webp",
+      "alt": "Lexa switches from the Mini bar to Compact and Full layouts, then a double-click on 'steering' opens a word card with its meaning in context.",
+      "caption": "Mini, Compact and Full, then a word card with the meaning that fits the sentence."
+    },
+    "strengths": [
+      {
+        "title": "Comes to the text",
+        "text": "One shortcut from any app. The translation opens beside your text: no tab switching, no copy and paste round trips."
+      },
+      {
+        "title": "Three sizes for three moments",
+        "text": "Mini for a glance, Compact for the side of the screen, Full for studying a phrase with its alternatives and word cards."
+      },
+      {
+        "title": "Sounds like a colleague",
+        "text": "Business or informal register, UK or US English. Checked by reading its answers to real work sentences."
+      },
+      {
+        "title": "You decide what leaves your PC",
+        "text": "A local model that sends nothing out, or DeepL in the cloud with your own key. Every result says where it ran."
+      }
+    ]
+  },
+  "more": {
+    "minutes": 6
+  }
 }

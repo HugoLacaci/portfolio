@@ -1,40 +1,34 @@
 {
   "slug": "soul-esmeralda",
   "title": "Pokémon Soul Esmeralda",
-  "description": "A fan ROM hack of Pokémon Emerald for two players who share one randomized world online, with soul-linked catches, a seeded randomizer, a gacha and Nuzlocke rules.",
+  "description": "A fan-made two-player version of Pokémon Emerald: two people share one randomized world online, and every Pokémon they catch in the same place shares its fate with the partner's.",
   "hero": {
     "nav": "Overview",
-    "eyebrow": "Fan ROM hack · Randomlocke + Soul Link · 2 players",
+    "eyebrow": "Game & systems design · ROM hack · 1 or 2 players",
     "title": "Pokémon Soul Esmeralda",
-    "one_liner": "A ROM hack of Pokémon Emerald where two players share one randomized world at the same time, see each other walk on the map, and have every catch tied to their partner's.",
-    "role": "Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-    "dates": {
-      "start": "Nov 2026",
-      "start_iso": "2026-11-10",
-      "end": "Nov 2026",
-      "end_iso": "2026-11-16"
-    },
+    "one_liner": "I added **online co-op** to Pokémon Emerald, a single-player game from 2004: **what one player does has consequences in the other player's game**. It can still be played solo.",
+    "role": "Game and systems design, rules, UX. AI direction: Claude Code wrote the code.",
+    "dates": "2026",
     "facts": [
       [
         "Platform",
-        "Game Boy Advance (played in mGBA)"
-      ],
-      [
-        "Base",
-        "pokeemerald-expansion 1.17.2"
+        "Game Boy Advance, played in an emulator"
       ],
       [
         "Players",
-        "2, online through a relay"
+        "1 solo, or 2 online in Soul Link"
+      ],
+      [
+        "Played",
+        "A full run, as a couple"
       ]
     ],
     "stack": [
-      "C (pokeemerald-expansion)",
-      "Python generators",
-      "Lua 5.4 (mGBA)",
-      "Node.js",
-      "WSL2",
-      "mGBA"
+      "Systems design",
+      "Multiplayer design",
+      "Rules design",
+      "UX",
+      "ROM hack"
     ],
     "links": [
       {
@@ -45,154 +39,154 @@
       }
     ],
     "media": {
-      "frame": "gba",
-      "title": "GAME BOY ADVANCE",
-      "scale": "auto",
-      "video": "pending",
-      "poster": "files/work/soul-esmeralda/poster/hero.webp",
-      "alt": "Recording to come: two emulators in the same town, each showing the other player walking."
+      "frame": "none",
+      "video": "files/work/soul-esmeralda/video/soullink-hero.mp4",
+      "poster": "files/work/soul-esmeralda/poster/soullink-hero.webp",
+      "alt": "Player 1's and Player 2's screens side by side in Littleroot Town. Both players walk around at the same time; each screen shows the partner in the same spot as the partner's own screen.",
+      "caption": "Two games, one world. Player 2 walks (right) and Player 1 sees them arrive at the same spot (left), then the other way round. Recorded live: two emulators and the relay on one PC."
     }
   },
   "sections": [
     {
-      "id": "in-short",
-      "nav": "In short",
-      "label": "01",
-      "title": "In short",
+      "id": "idea",
+      "nav": "The idea",
+      "title": "The idea",
       "blocks": [
         {
           "type": "prose",
           "paragraphs": [
-            "**What it is.** A hack of Pokémon Emerald that turns a Randomlocke (a randomized Nuzlocke) into something two people play together. Both of us are in the same world at the same time and see each other on the map. When we catch a Pokémon in the same zone, the two are soul-linked: if one faints, the other does too.",
-            "**For whom.** For me and my partner, first. It is a fan project, made for the two of us to play, and it is not for sale.",
-            "**The problem.** I wanted to play a randomized Nuzlocke as a pair, with linked catches, without external randomizer tools and without a shared screen. Nothing I knew did all of that inside the game itself.",
-            "**My role.** Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-            "**Status.** We played a full run, the two of us. Phases 0 to 8 of the plan are done. The release patch (phase 9) is not built yet, so there is nothing to download today. Several late features are marked in my notes as not yet checked in an emulator; I say which ones below."
+            "A **Nuzlocke** is a challenge: catch only the first Pokémon you meet in each place, and **if one faints, it is gone**. A **Soul Link** is the version for two: my Route 101 catch is bound to my partner's, and **if one dies, so does the other**.",
+            "Fans play it with two separate games and a shared note. I wanted **that bookkeeping to disappear** and **the other person to feel present** while you play. A fan project for my partner and me, not for sale."
           ]
         },
         {
           "type": "stats",
           "items": [
             {
-              "value": "17",
-              "label": "commits of my own on top of the upstream snapshot",
-              "source": "`git rev-list --count 79dd4369..HEAD`, 2026-11-10 to 2026-11-16"
+              "value": "52",
+              "label": "catches on the links screen at the end of our run",
+              "source": "Player 1's final save"
             },
             {
-              "value": "6,629",
-              "label": "lines of own game code and scripts (25 files)",
-              "source": "`wc -l` on tracked `src/soul_*.c`, `include/soul_*.h`, `include/config/soul.h`, `data/scripts/soul*.inc`"
-            },
-            {
-              "value": "2,781",
-              "label": "lines of Lua bridge and Node relay, tests included",
-              "source": "`wc -l`: `soullink/lua/` 1,311 + `soullink/server/server.js` and its test 1,470"
-            },
-            {
-              "value": "2,763",
-              "label": "lines of own tests (6 files)",
-              "source": "`wc -l` on tracked `test/soul_*.c`"
+              "value": "8",
+              "label": "badges, all played as a pair",
+              "source": "Player 1's final save"
             },
             {
               "value": "35",
-              "label": "gacha machines, one per Pokémon Center",
-              "source": "`docs/DECISIONS.md`, entry F6"
+              "label": "gacha machines, one in every Pokémon Center",
+              "source": "Game design notes"
+            },
+            {
+              "value": "14",
+              "label": "options to set up a run, plus a shared seed",
+              "source": "New-game menu"
             }
           ]
         }
       ]
     },
     {
-      "id": "challenge",
-      "nav": "Challenge",
-      "label": "02",
-      "title": "The challenge",
+      "id": "design",
+      "nav": "Design decisions",
+      "title": "Design decisions, and why",
       "blocks": [
         {
+          "type": "points",
+          "title": "Four problems, four decisions",
+          "items": [
+            {
+              "title": "Make the partner feel present",
+              "text": "On the same map, **I see my partner walking** in my game. They never block my path, and if they fall behind they **simply appear** where they really are."
+            },
+            {
+              "title": "Consequences must be readable",
+              "text": "Bad news **never interrupts a battle**. It waits for a calm moment and shows **one message per event**, so you always know what happened."
+            },
+            {
+              "title": "Same world, same luck",
+              "text": "Both players **share the seed**, so we explore the same randomized world. On the same gacha pull we get **the same rarity**, so a Pokémon arrives already linked, or none does."
+            },
+            {
+              "title": "A difficulty curve that survives the dice",
+              "text": "The level limit is **the real top level of the next leader's team** after the shuffle, so the challenge stays tuned however the dice fall."
+            }
+          ]
+        },
+        {
           "type": "prose",
-          "paragraphs": [
-            "Pokémon Emerald is a single-player game from 2004. It has no idea that a second player exists, and it was never meant to talk to the internet.",
-            "I wanted four things on top of it. The world is randomized from a seed, so the game is new again. Nuzlocke rules apply: one catch per zone, and a Pokémon that faints stays down. The two players are linked: catches pair up, and a death on one side is a death on the other. And both of us are in the world together, visible to each other.",
-            "The hard part is not any single rule. It is making two separate games stay in agreement, over an ordinary home connection, without changing how the original game runs. If either side drops, a save is rolled back, or an emulator closes mid-session, the pair of runs must still make sense afterwards."
+          "title": "Tension, not punishment",
+          "points": [
+            "**Revives work for both.** Reviving one Pokémon revives its partner too.",
+            "**A safety net.** If a link would leave a player with nothing alive, that Pokémon survives with 1 HP.",
+            "**Trades stay inside the pair.** You can only swap the two halves of a linked pair.",
+            "**Normal mode.** With everything off, it is the original game, untouched."
           ]
         }
       ]
     },
     {
-      "id": "process",
-      "nav": "Process",
-      "label": "03",
-      "title": "Creative process",
-      "intro": "From a spec to a playable pair in a week of commits. Decisions are logged one line each in `docs/DECISIONS.md`; the dates below come from `git log`.",
+      "id": "playtest",
+      "nav": "Playtesting",
+      "title": "What playing it changed",
+      "intro": "We played the whole game as a couple. **Almost every rule changed at least once** because of it.",
       "blocks": [
         {
-          "type": "prose",
-          "title": "From idea to spec",
-          "paragraphs": [
-            "The idea came first as rules, not code. I wrote `docs/SPEC.md` (187 lines, sections 0 to 10) as the source of truth: the rules, the Soul Link architecture, the phases and the quality bar. Some of the rules, such as the randomizer tiers, the gacha table and the level cap, I had already tested in an earlier Pokémon Essentials project of mine. The notes tell the model to port the logic and the tables, not the code.",
-            "The spec left some choices open on purpose. For the server it said \"Node.js (o Python asyncio)\" and \"SQLite o JSON\". I ended up with Node and a JSON file written atomically before each event is acknowledged (`soullink/protocol.md`, 1.7)."
-          ]
-        },
-        {
-          "type": "prose",
-          "title": "Decisions, and why",
-          "paragraphs": [
-            "**The randomizer stores a seed, not tables.** Each Pokémon is picked at runtime from a hash of the seed and its context. The save keeps 8 bytes for the seed and options (`docs/DECISIONS.md`, F1), because the save block is small and I did not want to spend it on pregenerated lists.",
-            "**The gacha is driven by the shared seed.** In Soul Link, the rarity of pull number N comes from the room's seed, so both players get a Pokémon on the same pull, or neither does. The two Pokémon are linked at once (decision \"Gacha vinculado\").",
-            "**The level cap reuses the expansion's own system.** I did not build a second one. The cap function was redirected to the real top level of the next leader's team after randomization (F4).",
-            "**Reliability lives in the game's save.** Events carry a number and stay in a queue stored in the save until the server confirms them (F7)."
-          ]
-        },
-        {
-          "type": "prose",
-          "title": "What I dropped or left open",
-          "paragraphs": [
-            "I first buried fainted Pokémon automatically in a PC box called TUMBAS. After the first real session I switched it off: fainted Pokémon now stay in the party (`SOUL_NUZLOCKE_AUTO_BURY FALSE`).",
-            "The expansion's modern obedience rules punished gacha Pokémon and wild catches above level 10 before the first badge. I turned disobedience off outside Normal mode; the level cap does that job (v3).",
-            "Still open in my notes: the option \"Derrota total = Game Over\" does nothing yet, and nothing stops a player from carrying an unlinked Pokémon in the party (`docs/PROGRESS.md`). A few things are not randomized yet: roaming Pokémon, Feebas, the first battle and DexNav."
+          "type": "points",
+          "items": [
+            {
+              "title": "Fainted Pokémon stay with you",
+              "text": "They used to move to a PC box called TUMBAS (graves). In play it felt like **losing control of your own team**, so I turned it off."
+            },
+            {
+              "title": "No disobedience",
+              "text": "A rule from newer games made strong Pokémon disobey, which **punished gacha Pokémon**. The level limit already does that job, so it went."
+            },
+            {
+              "title": "A lost game can come back",
+              "text": "An emulator closed without saving and a player lost Pokémon. Now the game **notices it is behind** and asks the room for them."
+            },
+            {
+              "title": "Requests from the couch",
+              "text": "What we missed while playing became features: **trading between partners**, an item shop for evolutions and forms, **one wonder trade per badge**."
+            }
           ]
         },
         {
           "type": "timeline",
           "items": [
             {
-              "date": "2026-10-31",
-              "title": "Upstream base: pokeemerald-expansion 1.17.2",
-              "text": "Not my work. The repo history starts from this squashed release.",
-              "source": "`79dd4369`"
+              "phase": "Rules first",
+              "title": "The rules on paper",
+              "text": "What a Soul Link needs, which consequences cross between games, and when they may arrive."
             },
             {
-              "date": "2026-11-10",
-              "title": "Setup, base menu, randomizer, Nuzlocke, Soul Link",
-              "text": "Phases 0 to 8 are committed on this day, including items, level cap, gacha, the VÍNCULOS screen and the walking partner. That night we had the first real session between two PCs: connection, seed, starters and gacha links worked. Captures arriving without data failed.",
-              "source": "`38298ecc`, `c6255f76`, `4d3c4df5`, `4ed97b36`, `981ef124`, `bafbd74d`; `docs/PROGRESS.md:108`"
+              "phase": "First build",
+              "title": "The whole game, built",
+              "text": "Randomized world, Nuzlocke rules, level limit, gacha, links screen and walking partner."
             },
             {
-              "date": "2026-11-10",
-              "title": "v3 and v4: first fixes from real play",
-              "text": "Captures with real data, repair of saves already affected, no disobedience, and recovery of a rolled-back game.",
-              "source": "`b3f20fd5`, `1a0715fa`"
+              "phase": "First session",
+              "title": "Two PCs, two players",
+              "text": "Connection, shared seed, starters and gacha links worked. Catches did not link yet."
             },
             {
-              "date": "2026-11-11",
-              "title": "v5, v5b, v6: trading, an item seller, an unlimited bag, wonder trade",
-              "source": "`0792550a`, `e97d6eba`, `53f7cafd`"
+              "phase": "Fixes from play",
+              "title": "Catches link, nobody disobeys, lost games come back"
             },
             {
-              "date": "2026-11-12",
-              "title": "v7 and v8: one wonder trade per badge, mega stones in the seller",
-              "source": "`4dbb5cb0`"
+              "phase": "Mid game",
+              "title": "Trading, the item shop, wonder trades",
+              "text": "Added because we wanted them while playing."
             },
             {
-              "date": "2026-11-15",
-              "title": "v9: multi battles stop padding boss teams",
-              "source": "`0e9ac42f`"
+              "phase": "Late game",
+              "title": "Fairer boss fights",
+              "text": "Two-on-two boss battles got stuck or duplicated a Pokémon; fixed when we reached them."
             },
             {
-              "date": "2026-11-16",
-              "title": "v10: no duplicated Pokémon after a multi battle",
-              "text": "Latest commit.",
-              "source": "`7326b743`"
+              "phase": "The end",
+              "title": "A full run, finished together"
             }
           ]
         }
@@ -200,14 +194,57 @@
     },
     {
       "id": "tour",
-      "nav": "Tour",
-      "label": "04",
-      "title": "Product tour",
-      "intro": "Real frames from two emulators running the hack. The in-game text of the Soul Link screens is in Spanish. Video recordings are pending; the stills below are real captures.",
+      "nav": "In the game",
+      "title": "Inside the game",
       "blocks": [
         {
           "type": "annotated",
           "frame": "gba",
+          "kicker": "The links screen, from our finished run",
+          "media": {
+            "image": "files/work/soul-esmeralda/img/links.webp",
+            "w": 720,
+            "h": 480,
+            "pixelated": true,
+            "alt": "The VÍNCULOS screen from our finished run, entry 32 of 52. Four rows pair one of my Pokémon with my partner's: Pez with Ponyta (Route 120), No with Luvdisc (gacha), TFT with Kabuto (Route 122), all alive, and Fanboy with Dracozolt (Route 123), marked MUERTOS."
+          },
+          "hotspots": [
+            {
+              "x": 22,
+              "y": 25,
+              "title": "My Pokémon",
+              "text": "With the nickname I gave it, and the pair's state: **VIVOS** (alive)."
+            },
+            {
+              "x": 62,
+              "y": 25,
+              "title": "My partner's Pokémon",
+              "text": "The one my partner caught in the same place. I never see their game, but **I always know what my catch is tied to**."
+            },
+            {
+              "x": 84,
+              "y": 37,
+              "title": "Where the link was made",
+              "text": "The place both catches came from. **GACHA** means both came from the same machine pull."
+            },
+            {
+              "x": 18,
+              "y": 87,
+              "title": "A pair that died",
+              "text": "**MUERTOS**, in red: one fainted and the other fell with it. Only a Revive brings both back."
+            },
+            {
+              "x": 84,
+              "y": 8,
+              "title": "The whole run",
+              "text": "**52 catches** by the end. Scrolling this list is the story of our run."
+            }
+          ]
+        },
+        {
+          "type": "annotated",
+          "frame": "gba",
+          "kicker": "The pause menu, early in a run",
           "media": {
             "image": "files/work/soul-esmeralda/img/p1-menu.webp",
             "w": 720,
@@ -219,95 +256,68 @@
             {
               "x": 48,
               "y": 21,
-              "title": "Connection state",
-              "text": "The pause menu shows one of three states: Conectado, Sin compañero or Sin conexión. Here the link to my partner is up."
+              "title": "Are we connected?",
+              "text": "Connected, waiting for the partner, or offline: you always know **if your actions reach the other game**."
             },
             {
               "x": 48,
               "y": 31,
-              "title": "Where my partner is",
-              "text": "A line with the partner's zone. When we are on different maps this is how I find them."
+              "title": "Where is my partner?",
+              "text": "The partner's current place. When we split up, **this is how we find each other**."
             },
             {
               "x": 48,
               "y": 41,
-              "title": "Level cap",
-              "text": "The highest level a Pokémon can reach right now: the real top level of the next leader's team, after randomization."
+              "title": "How strong can my team be?",
+              "text": "The **level limit**: the real top level of the next leader's team."
             },
             {
               "x": 88,
               "y": 5,
               "title": "VÍNCULOS",
-              "text": "A new entry that opens the links screen: every pair, its zone and whether it is alive or dead."
+              "text": "A new menu entry that opens the **links screen**."
             }
-          ],
-          "caption": "Player 1's pause menu in Littleroot Town."
-        },
-        {
-          "type": "compare-sync",
-          "left": {
-            "label": "Player 1",
-            "video": "pending",
-            "poster": "files/work/soul-esmeralda/poster/p1-walk.webp"
-          },
-          "right": {
-            "label": "Player 2",
-            "video": "pending",
-            "poster": "files/work/soul-esmeralda/poster/p2-walk.webp"
-          },
-          "caption": "Two emulators, two screens, one world. If both players are on the same map, each sees the other as a figure that walks toward their last known position. Stills now; the synced recording is pending."
+          ]
         },
         {
           "type": "frame",
           "frame": "gba",
           "title": "GAME BOY ADVANCE",
           "media": {
-            "image": "files/work/soul-esmeralda/img/p1-links.webp",
-            "w": 720,
-            "h": 480,
-            "pixelated": true,
-            "alt": "The VÍNCULOS screen with no links yet. It reads: Todavía no hay ningún vínculo. Se crean al capturar los dos en la misma zona."
+            "video": "files/work/soul-esmeralda/video/soullink-gacha.mp4",
+            "poster": "files/work/soul-esmeralda/poster/soullink-gacha.webp",
+            "alt": "In a Pokémon Center, the player uses the gacha machine: Tienes 3 tiradas, Tirar x1, then a framed Arctovish appears with the rarity ¡MUY RARO!"
           },
-          "caption": "The links screen before the first catch: \"No links yet. They are created when we both capture in the same zone.\" Each row later shows my Pokémon, my partner's, their state and the zone."
+          "caption": "The gacha machine, filmed on our finished save. The run had no pulls left, so I gave it three to film this; the result is what the machine really gives on that pull. In Soul Link, my partner's pull with the same number has the same rarity, and the two Pokémon are linked."
         },
         {
           "type": "prose",
-          "title": "What else is in the game",
-          "paragraphs": [
-            "No screen captures yet for these. Each one comes from the repo, not from memory.",
-            "**New-game menu.** Before Professor Birch appears: 14 options and an editable hex seed (`src/soul_new_game_menu.c`, commit `c6255f76`). In Soul Link the room's seed is used if the bridge is already connected.",
-            "**Randomizer.** Wild Pokémon, starters, trainers, gifts, trades and eggs, picked by tier from a table of 1,101 species made by `tools/soul/gen_tiers.py`. Normal mode keeps the original behaviour.",
-            "**Nuzlocke.** One catch per zone, duplicate and shiny clauses, permanent death.",
-            "**Gacha.** A machine in every Pokémon Center. Odds in per-mille (450, 250, 150, 80, 50, 18, 2), a pity counter at 30 pulls, and pulls earned from badges and rival fights (F6).",
-            "**Links.** Starters are paired, and so is any zone where both of us catch. When one dies the other falls, and reviving one revives the other. If that would leave a player with nothing alive, that Pokémon survives with 1 HP and so does its partner (`docs/README_ES.md`).",
-            "**Trading.** Only the two halves of the same pair can be swapped, through a clerk in the Pokémon Center. A wonder trade, one per badge, swaps both at once.",
-            "**Recovery.** If a player's emulator closes without saving, the game notices it is behind the room and asks the server to restore it (RESYNC and RESTORE, commit `1a0715fa`)."
+          "title": "Also in the game",
+          "points": [
+            "**Setting up a run.** Before Professor Birch appears: 14 options and an editable seed. In Soul Link both players get the room's seed.",
+            "**A fair random world.** Wild Pokémon, starters, trainers, gifts and eggs change every run, each **swapped for one of similar strength**.",
+            "**Nuzlocke rules.** One catch per place, no duplicates, shinies always allowed, **death is permanent**."
           ]
         }
       ]
     },
     {
       "id": "built",
-      "nav": "How it was built",
-      "label": "05",
-      "title": "How it was built",
+      "nav": "How it works",
+      "title": "How two games talk, in plain terms",
       "blocks": [
         {
           "type": "prose",
-          "title": "The hard part: two games that never wait for each other",
           "paragraphs": [
-            "A Game Boy game runs frame after frame. If any step stops to wait for the internet, the whole game freezes. So I never touched the game's timing. The game and the network never talk to each other directly.",
-            "Instead, the game keeps a small shared notepad in its memory, a 952-byte \"mailbox\" with two trays: one for messages going out, one for messages coming in. The game writes a note in the outgoing tray and keeps playing. A small script that runs inside the emulator, once per frame, looks at the notepad, sends what it finds over the network, and drops incoming news into the other tray.",
-            "The game picks up that news at a safe moment: out of battle, with no script running. Then it shows one message per event on screen. A rule like \"if my partner's Pokémon faints, mine does too\" is applied there, never in the middle of a fight.",
-            "Messages can get lost, so every event has a number. The game keeps unconfirmed events in its own save file until the server confirms them. After a reconnect it resends what is missing, and the server ignores any duplicate. Positions are different: they are never saved, only the latest one matters. They are sent at most ten times a second, and only when they change.",
-            "Your partner on screen is a special character the game already knows how to draw. It cannot be bumped into or talked to. It walks toward the last position it received, and if it is more than four tiles away it jumps there instead (`src/soul_partner.c`)."
+            "A Game Boy game runs frame after frame; **if it waited for the internet, it would freeze**. So the game and the network never talk directly.",
+            "Think of **a mailbox**. The game drops a note (\"I caught a Pokémon on Route 104\") and keeps playing. A small messenger carries it to a relay and on to the other game, and **nothing is thrown away until it arrives**, so a dropped connection never loses a catch."
           ]
         },
         {
           "type": "diagram",
           "id": "soul-link-architecture",
-          "title": "Soul Link architecture",
-          "desc": "Two copies of mGBA run the ROM, each with a Lua bridge script. The ROM and its bridge share a 952-byte mailbox in memory. Each bridge talks over TCP, as JSON lines, to a Node.js relay server. Events from one player pass through the relay to the other: catches, faints, revives, party and badge changes, and map positions. The relay numbers events, stores the room in a JSON file and resends what a player missed.",
+          "title": "How news travels between the two games",
+          "desc": "Each player's game runs in an emulator with a small messenger script. The game and its messenger share a mailbox. Each messenger talks to a relay over the internet. News from one player passes through the relay to the other: catches, deaths, revives, team and badge changes, and where each player stands on the map. The relay keeps every event and resends what a player missed.",
           "width": 1560,
           "height": 360,
           "min_width": 900,
@@ -341,8 +351,8 @@
               "y": 120,
               "w": 180,
               "h": 100,
-              "label": "mGBA",
-              "sub": "ROM + mailbox",
+              "label": "Player 1's game",
+              "sub": "with a mailbox",
               "kind": "source"
             },
             {
@@ -351,8 +361,8 @@
               "y": 120,
               "w": 180,
               "h": 100,
-              "label": "Lua bridge",
-              "sub": "soullink.lua"
+              "label": "Messenger",
+              "sub": "inside the emulator"
             },
             {
               "id": "rl",
@@ -360,8 +370,8 @@
               "y": 120,
               "w": 180,
               "h": 100,
-              "label": "Node.js relay",
-              "sub": "rooms · seq/ack",
+              "label": "Relay",
+              "sub": "keeps every event",
               "kind": "ok"
             },
             {
@@ -370,8 +380,8 @@
               "y": 120,
               "w": 180,
               "h": 100,
-              "label": "Lua bridge",
-              "sub": "soullink.lua"
+              "label": "Messenger",
+              "sub": "inside the emulator"
             },
             {
               "id": "m2",
@@ -379,8 +389,8 @@
               "y": 120,
               "w": 180,
               "h": 100,
-              "label": "mGBA",
-              "sub": "ROM + mailbox",
+              "label": "Player 2's game",
+              "sub": "with a mailbox",
               "kind": "source"
             }
           ],
@@ -388,7 +398,7 @@
             {
               "from": "m1",
               "to": "b1",
-              "label": "outbox\n(ring buffer)",
+              "label": "outgoing\nnews",
               "label_at": [
                 280,
                 138
@@ -400,7 +410,7 @@
               "from_side": "bottom",
               "to_side": "bottom",
               "elbow_y": 255,
-              "label": "inbox +\npartner position",
+              "label": "incoming news\n+ partner's spot",
               "label_at": [
                 280,
                 282
@@ -409,7 +419,7 @@
             {
               "from": "b1",
               "to": "rl",
-              "label": "TCP, JSON lines\nCATCH · DEATH\nREVIVE · PARTY\nBADGE · POS",
+              "label": "catch · death\nrevive · team\nbadge · position",
               "label_at": [
                 610,
                 138
@@ -421,7 +431,7 @@
               "from_side": "bottom",
               "to_side": "bottom",
               "elbow_y": 255,
-              "label": "LINK · DEATH\nREVIVE · PARTY\nBADGE · POS · SEED",
+              "label": "link · death\nrevive · team\nbadge · position",
               "label_at": [
                 610,
                 284
@@ -430,7 +440,7 @@
             {
               "from": "rl",
               "to": "b2",
-              "label": "LINK · DEATH\nREVIVE · PARTY\nBADGE · POS · SEED",
+              "label": "link · death\nrevive · team\nbadge · position",
               "label_at": [
                 950,
                 138
@@ -442,7 +452,7 @@
               "from_side": "bottom",
               "to_side": "bottom",
               "elbow_y": 255,
-              "label": "CATCH · DEATH\nREVIVE · PARTY\nBADGE · POS",
+              "label": "catch · death\nrevive · team\nbadge · position",
               "label_at": [
                 950,
                 284
@@ -451,7 +461,7 @@
             {
               "from": "b2",
               "to": "m2",
-              "label": "inbox +\npartner position",
+              "label": "incoming news\n+ partner's spot",
               "label_at": [
                 1280,
                 138
@@ -463,7 +473,7 @@
               "from_side": "bottom",
               "to_side": "bottom",
               "elbow_y": 255,
-              "label": "outbox\n(ring buffer)",
+              "label": "outgoing\nnews",
               "label_at": [
                 1280,
                 282
@@ -477,14 +487,14 @@
             ],
             [
               "default",
-              "bridge script, runs inside the emulator once per frame"
+              "a small script that carries the notes"
             ],
             [
               "ok",
-              "relay: two seats per room, stores every event"
+              "the relay: one room per pair"
             ]
           ],
-          "caption": "Source: `soullink/protocol.md` (message types, mailbox layout) and `docs/SPEC.md`, section 8. The relay can run on one player's PC or on a server. Every link runs both ways; in the narrow layout the lane on the left carries the return trip.",
+          "caption": "The relay can run on one player's PC or on a server. Every arrow runs both ways.",
           "narrow": {
             "width": 360,
             "height": 540,
@@ -677,113 +687,68 @@
         },
         {
           "type": "prose",
-          "title": "Stack, and what is mine",
+          "title": "What is mine",
           "paragraphs": [
-            "The game is C, built with `make` in WSL2 on top of the pokeemerald-expansion decompilation. Generators in Python (`tools/soul/`) create the tier tables and place NPCs on dozens of maps. The bridge is Lua 5.4 inside mGBA. The relay is Node.js with no dependencies, TCP only, and a JSON file for its state.",
-            "**Not mine:** the whole game base. The repo is a snapshot of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion) 1.17.2, by rh-hideout and its contributors, itself built on the pret pokeemerald decompilation. Out of 30,275 tracked files, almost all are theirs.",
-            "**Mine:** everything named `soul`: the game code and scripts, the config header, the tests, the generators, and the whole `soullink/` folder (bridge, relay and protocol). Where I had to change an upstream file I marked it with a `// SOUL:` comment, so it is easy to find and to merge. One of those changes fixes a real bug in the expansion (v10, below).",
-            "Overall my commits touch 148 files, +15,925 and -48 lines, docs included (`git diff --stat 79dd4369 HEAD`)."
+            "The game underneath is [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion) by rh-hideout and its contributors, built on the pret pokeemerald project. **Everything Soul Link adds on top** (rules, screens, the shared world) **is my design**, built by Claude Code under my direction."
           ]
         }
       ]
     },
     {
       "id": "ai",
-      "nav": "AI direction",
-      "label": "06",
+      "nav": "Directing the AI",
       "title": "How I directed the AI",
       "blocks": [
         {
           "type": "ai",
-          "title": "A spec, standing rules, phases and real play",
-          "intro": "Claude Code wrote the code. I wrote the spec and the rules, decided what counted as done, and read what came back. The model had full autonomy on reversible choices, so the record of its decisions matters: they are one line each in `docs/DECISIONS.md`.",
+          "title": "I wrote the rules, the AI wrote the code, we tested it by playing",
+          "intro": "Claude Code wrote every line. My job was **a lead designer's**: say exactly what the game should do, **decide when something is finished**, and check it where it matters, in the game.",
           "steps": [
             {
-              "name": "Spec",
-              "text": "`docs/SPEC.md` is the source of truth. The model reads it by section, never whole."
+              "name": "A rulebook first",
+              "text": "**One design document** with every rule, screen and message. The AI worked from it section by section."
             },
             {
-              "name": "Permanent rules",
-              "text": "`CLAUDE.md` is read every session: build and test commands, a rule to touch upstream files as little as possible, a ban on distributing the ROM."
+              "name": "Small steps",
+              "text": "Randomizer, Nuzlocke, level limit, gacha, Soul Link, walking partner: **each had to work before the next began**."
             },
             {
-              "name": "Phases with exit criteria",
-              "text": "Phases 0 to 8. A phase closes when the build is clean, the tests pass, `docs/PROGRESS.md` is updated and the work is committed."
+              "name": "Freedom with limits",
+              "text": "Small, reversible choices it made alone and **wrote down in one line**. Anything that could not be undone came back to me."
             },
             {
-              "name": "Review and real play",
-              "text": "Unit tests catch rule bugs. The bugs that mattered showed up when two people played. I read the progress notes, which keep \"tested in the emulator\" apart from \"only built and unit-tested\"."
+              "name": "Review by playing",
+              "text": "Its notes kept **\"seen working in the game\" apart from \"only checked on paper\"**. Then we played, and the real problems showed up."
             }
           ],
           "excerpts": [
             {
-              "quote": "Autonomía total (2026-11-10): decidir y avanzar sin pedir permiso; preguntar solo lo irreversible.",
-              "source": "CLAUDE.md:11",
-              "note": "The one permission rule I gave the model. Everything reversible it decided and logged; only irreversible choices came back to me."
-            },
-            {
-              "quote": "Preferir generadores (Python en `tools/soul/`) a editar a mano decenas de mapas o tablas.",
-              "source": "CLAUDE.md:46",
-              "note": "A hack touches dozens of maps. A generator can be re-run and checked; a hand edit cannot."
-            },
-            {
-              "quote": "Ruby/Essentials: portar la lógica y las tablas, no el código",
-              "source": "CLAUDE.md:13",
-              "note": "The rules were already tested in my earlier Pokémon Essentials project. The model could port the logic and the tables, not the code."
+              "quote": "Autonomía total: decidir y avanzar sin pedir permiso; preguntar solo lo irreversible.",
+              "source": "Project rules for the AI",
+              "note": "\"Full autonomy: decide and move on without asking; only ask about what can't be undone.\" The one permission rule I gave it."
             },
             {
               "quote": "Modo Normal = comportamiento idéntico al juego original (sin regresiones).",
-              "source": "CLAUDE.md:60",
-              "note": "A guard-rail for a hack: with the mod switched off, the game must behave like the original."
-            },
-            {
-              "quote": "Subir o distribuir la ROM. `.gba` y `.sav` están en `.gitignore`. Se entrega solo `.bps` + README.",
-              "source": "CLAUDE.md:66",
-              "note": "The legal line is a permanent rule the model reads every session, not something I remember at release time."
-            },
-            {
-              "quote": "Riesgos conocidos sin verificar en emulador: el menú de partida nueva (gráficos), el mensaje de zona en el combate, el script `Soul_EventScript_ShowMessage` lanzado desde `SoulLink_Update`, y `soullink.lua` (API de sockets de mGBA).",
-              "source": "docs/PROGRESS.md:85-86",
-              "note": "Progress notes separate \"built and tested\" from \"not yet seen in an emulator\". Unproven work is listed, not hidden."
+              "source": "Project rules for the AI",
+              "note": "\"Normal mode = exactly the original game.\" With everything off, the game had to be untouched."
             }
           ],
-          "mistakes_title": "What the AI got wrong, and how it came up",
+          "mistakes_title": "What the AI got wrong, and how we found it",
           "mistakes": [
             {
-              "what": "Catches reached the server with species and personality set to 0. The code read the wild Pokémon after the battle had already cleared it, so a link could not form.",
-              "caught": "The first real two-player session, on the night of 2026-11-10: catches arrived with no data.",
-              "fix": "`Soul_OnMonCaught` is now called when the game hands over the caught Pokémon, plus a repair that fills in the empty entries of saves already affected. Commit `b3f20fd5`.",
-              "source": "`docs/DECISIONS.md` (v3), `docs/PROGRESS.md:108`"
+              "what": "Catches reached the other game **empty**, so no link could form.",
+              "caught": "Our first session between two PCs.",
+              "fix": "The game now records the Pokémon **at the moment you catch it**, and our saves were repaired."
             },
             {
-              "what": "The expansion's Gen 8 obedience rules were left on. They punished gacha Pokémon and wild catches above level 10 before the first badge, which the level cap already covers.",
-              "caught": "The same first session: gacha Pokémon would not obey.",
-              "fix": "No disobedience outside Normal mode. Commit `b3f20fd5`.",
-              "source": "`docs/DECISIONS.md` (v3)"
+              "what": "It left on a newer-games rule that makes strong Pokémon **disobey**, which punished gacha Pokémon.",
+              "caught": "Same session: a gacha Pokémon would not obey.",
+              "fix": "No disobedience outside Normal mode; the level limit covers it."
             },
             {
-              "what": "The first design assumed a save never goes backwards. It does: a player's emulator closed without saving and her Pokémon were lost.",
-              "caught": "Real play: her emulator closed when she switched windows. The cause was never confirmed.",
-              "fix": "The game compares its save with the room on connect and sends RESYNC. The server answers with RESTORE for each capture. Commit `1a0715fa`. Level, moves and held items are not recovered, because the server does not keep them.",
-              "source": "`docs/DECISIONS.md` (v4), `docs/PROGRESS.md`"
-            },
-            {
-              "what": "The randomizer padded a boss team to four Pokémon. In a battle against two trainers each uses three, so the fourth stayed alive and the battle never ended.",
-              "caught": "Playing: the multi battle at the Space Center would not finish.",
-              "fix": "No padding in multi battles. Commit `0e9ac42f`. My notes mark it as not yet re-checked in an emulator when it was logged.",
-              "source": "`docs/PROGRESS.md:173`"
-            },
-            {
-              "what": "A Pokémon was duplicated over another after a multi battle. The cause was in the upstream code, which decided using the flags of the previous battle, and it surfaced because my feature depends on the party order.",
-              "caught": "The relay's event log: the party list went from [1,17,32,8,22,28] to [1,17,32,8,32,28].",
-              "fix": "A change in `src/battle_util.c`, marked `// SOUL:`. Commit `7326b743`.",
-              "source": "`docs/PROGRESS.md:174`"
-            },
-            {
-              "what": "During a delivery, a new ROM was copied over the one in use while the emulator was open.",
-              "caught": "Noticed within a minute; the earlier version was restored from a backup.",
-              "fix": "A note to check for a running mGBA process before touching that folder.",
-              "source": "`docs/PROGRESS.md` (v5)"
+              "what": "It assumed **a save never goes backwards**. It does: an emulator closed without saving.",
+              "caught": "Real play: my partner lost Pokémon.",
+              "fix": "On connecting, the game compares itself with the room and **asks for what it is missing**."
             }
           ]
         }
@@ -792,16 +757,29 @@
     {
       "id": "outcome",
       "nav": "Outcome",
-      "label": "07",
-      "title": "Outcome & lessons",
+      "title": "Outcome and lessons",
       "blocks": [
         {
           "type": "prose",
           "paragraphs": [
-            "We played a full run, the two of us, from start to finish. The shared world, the linked catches and the walking partner were the reasons to build it, and they are what we played with.",
-            "**What I would keep.** Keep the network out of the game's timing: the mailbox made every later fix local to one side. Number every event and keep it in the save until it is confirmed; that is what let a closed emulator recover. Use generators for anything that touches many maps.",
-            "**What I would change.** I would play with two people much earlier. The first real session found problems the tests had not. I would also test more fixes in the emulator before shipping them; several of my notes say \"not yet verified\".",
-            "**What is missing.** The release patch, an English setup guide, and two options the menu shows but the game does not use yet. The patch needs a clean Pokémon Emerald ROM to build against."
+            "**We finished the game together**: 8 badges, 52 catches on the links screen, and a list of fallen pairs we still talk about. The shared world, the linked catches and the walking partner are **what made the run memorable**."
+          ]
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "What I would keep",
+              "text": "**Rules before building.** Consequences that are readable and never mid-battle. Fairness rules like **shared gacha luck**, which stopped arguments before they started."
+            },
+            {
+              "title": "What I would change",
+              "text": "**Play with two people much earlier.** The first real session found problems that no checking on paper had shown."
+            },
+            {
+              "title": "What is missing",
+              "text": "**A public patch**, an English setup guide, and one option the menu shows but the game does not use yet."
+            }
           ]
         }
       ]
@@ -809,15 +787,14 @@
     {
       "id": "links",
       "nav": "Credits",
-      "label": "08",
-      "title": "Links & credits",
+      "title": "Credits and legal",
       "blocks": [
         {
           "type": "prose",
           "title": "Credits",
           "paragraphs": [
             "Built on [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion) by rh-hideout and its contributors, which builds on the pret pokeemerald decompilation. Their work is the base of every screen on this page. The project's own credits file lists the contributors.",
-            "Played in the mGBA emulator. For the first online session, a playit.gg tunnel carried the relay's traffic."
+            "Played in the mGBA emulator."
           ]
         },
         {
@@ -825,12 +802,52 @@
           "title": "Legal",
           "paragraphs": [
             "This is a fan project, made without profit. Pokémon is a trademark of Nintendo, Game Freak and The Pokémon Company. This project is not affiliated with or endorsed by them.",
-            "**No ROM is distributed.** The only thing that will be published is a patch. To use it you need your own legally obtained copy of the original game, Pokémon Emerald. The project rules forbid sharing the ROM or saves.",
-            "There is no patch yet, so there is no download link. The code is not public either, so there is no code link."
+            "**No ROM is distributed.** The only thing that will ever be published is a patch, and to use it you need your own legally obtained copy of Pokémon Emerald.",
+            "There is no patch yet, so there is no download link."
           ]
         }
       ]
     }
   ],
-  "next": "xueban"
+  "next": "xueban",
+  "pitch": {
+    "kicker": "At a glance",
+    "headline": "Two players, two copies of the game, **one shared fate**.",
+    "paragraphs": [
+      "A **Soul Link** is how fans play Pokémon in pairs: keep only the first Pokémon you meet in each place, lose it for good if it faints, and **tie it to the one your partner caught there**. Normally both players track those rules by hand.",
+      "In my version **the game knows about the other player**. We each play our own copy, but we share one randomized world, see each other walking, and **when my Pokémon faints, its partner falls in my partner's game**.",
+      "I designed the rules, the screens and how it feels to play. Then **my partner and I played it to the end**, and that run shaped most of the design."
+    ],
+    "media": {
+      "frame": "none",
+      "video": "files/work/soul-esmeralda/video/soullink-consequence.mp4",
+      "poster": "files/work/soul-esmeralda/poster/soullink-consequence.webp",
+      "alt": "Player 1's Fuecoco faints in a wild battle; seconds later Player 2's game shows: The link is broken, Scorbunny faints.",
+      "caption": "Player 1's Pokémon faints (left); moments later its partner falls in Player 2's game (right). To film it, I set Player 1's Pokémon to 1 HP beforehand so it would faint in one hit. Everything after that is the real game.",
+      "wide": true
+    },
+    "strengths_label": "Why it stands out",
+    "strengths": [
+      {
+        "title": "Online co-op in a game that never had it",
+        "text": "A 2004 single-player Pokémon, **now playable by two**."
+      },
+      {
+        "title": "Your partner's actions hit your game",
+        "text": "**Their Pokémon faints, yours falls too.**"
+      },
+      {
+        "title": "Play alone or together",
+        "text": "**Solo Randomlocke** or **Soul Link for two**, same game."
+      },
+      {
+        "title": "The game enforces the rules",
+        "text": "Nuzlocke rules **built in**, no notebook needed."
+      }
+    ]
+  },
+  "more": {
+    "label": "See the full case study",
+    "minutes": 5
+  }
 }

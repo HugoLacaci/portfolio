@@ -495,11 +495,11 @@
     tabs.children[openAt].click();
   }
 
-  fetch('../data/tft-sheets.json')
+  (window.TFT_SHEETS ? Promise.resolve(window.TFT_SHEETS) : fetch('../data/tft-sheets.json')
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    })
+    }))
     .then(function (data) {
       STYLES = data.styles || [];
       Array.prototype.forEach.call(hosts, function (host) {

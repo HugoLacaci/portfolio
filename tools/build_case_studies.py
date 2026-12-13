@@ -143,13 +143,13 @@ def is_pending(v):
 
 
 def video_placeholder(label, still=None, aspect=None):
-    """Stand-in for a video that has not been recorded yet: an optional still
-    (the block's poster) under a "Video coming soon" badge. No <video>, so the
-    page does not fetch components-video.js for it."""
-    style = f' style="aspect-ratio:{esc(aspect)}"' if aspect else ""
-    img = (f'<img class="cs-vph-still" src="{esc(url(still))}" alt="" loading="lazy" decoding="async">'
-           if still else "")
-    return (f'<div class="cs-vph" role="img" aria-label="Video coming soon: {esc(label)}"{style}>{img}'
+    """Stand-in for a video that has not been recorded yet. With a still, the
+    still is simply shown as the image (a "coming soon" badge reads as
+    unfinished work to a visitor). Without one, a neutral placeholder."""
+    style = f' style="aspect-ratio:{esc(aspect)}"' if aspect and not still else ""
+    if still:
+        return f'<img class="cs-media" src="{esc(url(still))}" alt="{esc(label)}" loading="lazy" decoding="async">'
+    return (f'<div class="cs-vph" role="img" aria-label="Video coming soon: {esc(label)}"{style}>'
             '<span class="cs-vph-badge"><span class="cs-vph-tri" aria-hidden="true"></span>Video coming soon</span>'
             f'<span class="cs-vph-label">{esc(label)}</span></div>')
 
@@ -265,15 +265,6 @@ def build_hero(page):
     facts = []
     if h.get("role"):
         facts.append(("Role", esc(h["role"])))
-    d = h.get("dates")
-    if d:
-        if isinstance(d, dict):
-            start = f'<time datetime="{esc(d.get("start_iso", ""))}">{esc(d["start"])}</time>' if d.get("start_iso") else esc(d["start"])
-            end = d.get("end", "")
-            end = f'<time datetime="{esc(d["end_iso"])}">{esc(end)}</time>' if d.get("end_iso") else esc(end)
-            facts.append(("Dates", f"{start} – {end}" if end else start))
-        else:
-            facts.append(("Dates", esc(d)))
     for k, v in h.get("facts", []):
         facts.append((esc(k), esc(v)))
     if facts:
@@ -320,9 +311,29 @@ def b_prose(b, ids):
     out = ['<div class="prose cs-prose" data-reveal>']
     if b.get("title"):
         out.append(f'<h3 class="cs-h3">{esc(b["title"])}</h3>')
-    for p in need(b, "paragraphs", "prose"):
+    for p in b.get("paragraphs", []):
         out.append(f"<p>{inline(p)}</p>")
+    if b.get("points"):
+        # Key points: short scannable bullets after (or instead of) paragraphs.
+        out.append('<ul class="cs-keylist">' + "".join(f"<li>{inline(x)}</li>" for x in b["points"]) + "</ul>")
     out.append("</div>")
+    return "\n".join(out)
+
+
+def b_points(b, ids):
+    """Key points as a grid of small cards for readers who skim: an optional
+    big figure, a bold title and one or two lines."""
+    items = need(b, "items", "points")
+    out = ['<div class="cs-points-wrap" data-reveal>']
+    if b.get("title"):
+        out.append(f'<h3 class="cs-h3">{esc(b["title"])}</h3>')
+    out.append('<ul class="cs-points">')
+    for it in items:
+        big = (f'<span class="cs-point-big num">{esc(it["big"])}</span>' if it.get("big")
+               else '<span class="cs-point-dot" aria-hidden="true"></span>')
+        out.append(f'<li class="cs-point">{big}<span class="cs-point-title">{inline(need(it, "title", "points"))}</span>'
+                   + (f'<span class="cs-point-text">{inline(it["text"])}</span>' if it.get("text") else "") + "</li>")
+    out.append("</ul></div>")
     return "\n".join(out)
 
 
@@ -351,30 +362,30 @@ def b_stats(b, ids):
 
 
 def b_annotated(b, ids):
+    """Media with numbered markers and the explanations always visible beside it.
+    Nothing has to be discovered by clicking: the list is the content, the
+    markers only show where each point is. Hovering or focusing a point lights
+    its marker up (and the other way round)."""
     m = need(b, "media", "annotated")
     spots = need(b, "hotspots", "annotated")
     base_id = ids(b.get("id", "annot"))
-    pins, notes = [], []
+    marks, notes = [], []
     for i, s in enumerate(spots, 1):
-        pid, nid = f"{base_id}-pin-{i}", f"{base_id}-note-{i}"
         x, y = float(need(s, "x", "hotspot")), float(need(s, "y", "hotspot"))
         if not (0 <= x <= 100 and 0 <= y <= 100):
             fail(f"hotspot {i} in '{base_id}': x and y are percentages 0-100")
         title = esc(need(s, "title", "hotspot"))
-        pins.append(f'<button class="cs-pin" type="button" id="{pid}" aria-expanded="false" '
-                    f'aria-controls="{nid}" style="--x:{x:g}%;--y:{y:g}%" '
-                    f'aria-label="Hotspot {i}: {title}"><span aria-hidden="true">{i}</span></button>')
-        notes.append(f'<li class="cs-note" id="{nid}" data-pin="{pid}">'
-                     f'<span class="cs-note-num" aria-hidden="true">{i}</span>'
-                     f'<div class="cs-note-body"><p class="cs-note-title">{title}</p>'
-                     f'<p>{inline(s.get("text", ""))}</p></div>'
-                     '<button class="cs-note-close" type="button" aria-label="Close note">×</button></li>')
+        marks.append(f'<span class="cs-mark" data-i="{i}" style="--x:{x:g}%;--y:{y:g}%" aria-hidden="true">{i}</span>')
+        notes.append(f'<li class="cs-callout" data-i="{i}">'
+                     f'<span class="cs-callout-num" aria-hidden="true">{i}</span>'
+                     f'<span class="cs-callout-body"><span class="cs-callout-title">{title}</span>'
+                     f'<span class="cs-callout-text">{inline(s.get("text", ""))}</span></span></li>')
     inner = (f'<div class="cs-annot-media">{media_html(m, "annotated.media")}'
-             f'<div class="cs-annot-pins" role="group" aria-label="Hotspots: arrow keys move between them, Escape closes">'
-             + "".join(pins) + '</div></div>')
-    return (f'<figure class="cs-annot" data-annotated data-reveal>'
-            f'<div class="cs-annot-stage">{frame(b.get("frame", "browser"), inner, b)}'
-            f'<ol class="cs-annot-notes">{"".join(notes)}</ol></div>'
+             f'<div class="cs-annot-marks">{"".join(marks)}</div></div>')
+    head = f'<p class="cs-mono-label cs-annot-kicker">{esc(b.get("kicker", "What you are looking at"))}</p>'
+    return (f'<figure class="cs-annot" id="{base_id}" data-annotated data-reveal>'
+            f'<div class="cs-annot-grid"><div class="cs-annot-stage">{frame(b.get("frame", "browser"), inner, b)}</div>'
+            f'<div class="cs-annot-side">{head}<ol class="cs-callouts">{"".join(notes)}</ol></div></div>'
             f'{caption(b.get("caption"))}</figure>')
 
 
@@ -567,13 +578,17 @@ def b_ai(b, ids):
 def b_timeline(b, ids):
     out = ['<ol class="cs-timeline" data-reveal>']
     for it in need(b, "items", "timeline"):
-        iso = it.get("iso") or (it["date"] if re.fullmatch(r"\d{4}(-\d{2}){0,2}", it["date"]) else "")
-        date = f'<time datetime="{esc(iso)}">{esc(it["date"])}</time>' if iso else esc(it["date"])
+        # Phases read better than calendar days: "phase" wins over "date".
+        if it.get("phase"):
+            date = esc(it["phase"])
+        else:
+            d = need(it, "date", "timeline")
+            iso = it.get("iso") or (d if re.fullmatch(r"\d{4}(-\d{2}){0,2}", d) else "")
+            date = f'<time datetime="{esc(iso)}">{esc(d)}</time>' if iso else esc(d)
         out.append('<li class="cs-tl-item">'
                    f'<p class="cs-tl-date num">{date}</p>'
                    f'<div class="cs-tl-body"><p class="cs-tl-title">{esc(need(it, "title", "timeline"))}</p>'
                    + (f'<p class="cs-tl-text">{inline(it["text"])}</p>' if it.get("text") else "")
-                   + (f'<p class="cs-tl-src">{inline(it["source"])}</p>' if it.get("source") else "")
                    + '</div></li>')
     out.append('</ol>')
     return "\n".join(out)
@@ -743,6 +758,7 @@ BLOCKS = {
     "timeline": b_timeline,
     "diagram": b_diagram,
     "html": b_html,
+    "points": b_points,
 }
 
 
@@ -783,7 +799,7 @@ def build_sections(page, ids):
         out.append('      </div>')
         if s.get("intro"):
             out.append(f'      <p class="prose cs-intro">{inline(s["intro"])}</p>')
-        out.append('      <div class="cs-blocks">')
+        out.append('      <div class="cs-blocks cs-blocks-grid">' if s.get("grid") else '      <div class="cs-blocks">')
         for b in s.get("blocks", []):
             out.append(build_block(b, ids))
         out.append('      </div>')
@@ -792,12 +808,90 @@ def build_sections(page, ids):
     return "\n".join(out)
 
 
+# Reading order for Previous / Next: the order of the home page.
+ORDER = ["tft-lab", "soul-esmeralda", "xueban", "lexa", "tft-set", "how-i-direct-ai",
+         "beyond-the-health-bar", "play.html", "infinite-runner", "enemy-design",
+         "uniformity-rpg", "genre-hybridization", "ravenswatch-analysis"]
+
+
+def pitch_media(m):
+    if m.get("video") and not is_pending(m["video"]):
+        poster = esc(url(need(m, "poster", "pitch.media")))
+        label = esc(m.get("alt", "Demo loop"))
+        inner = (f'<video class="cs-media cs-loop" data-hero-video muted loop playsinline preload="none" '
+                 f'poster="{poster}" aria-label="{label}">'
+                 f'<source data-src="{esc(url(m["video"]))}" type="video/mp4"></video>'
+                 '<button class="cs-loop-toggle" type="button" data-video-toggle hidden aria-pressed="false">'
+                 '<span class="cs-loop-ico" aria-hidden="true"></span><span class="cs-loop-txt">Pause</span></button>')
+    else:
+        inner = media_html(m, "pitch.media")
+    return (f'<figure class="cs-pitch-media" data-reveal>{frame(m.get("frame", "browser"), inner, m)}'
+            f'{caption(m.get("caption"))}</figure>')
+
+
+def build_pitch(page):
+    """The 30-second version: what it is, why it is worth a look, the strengths."""
+    p = page.get("pitch")
+    if not p:
+        return ""
+    out = ['  <section class="section cs-pitch" id="at-a-glance" data-chapter="At a glance">', '    <div class="wrap">']
+    out.append(f'      <p class="label">{esc(p.get("kicker", "At a glance"))}</p>')
+    out.append(f'      <h2 class="cs-pitch-head">{inline(need(p, "headline", "pitch"))}</h2>')
+    cls = "cs-pitch-grid" + ((" has-media-wide" if p["media"].get("wide") else " has-media") if p.get("media") else "")
+    out.append(f'      <div class="{cls}">')
+    out.append('        <div class="prose cs-pitch-text">' + "".join(f"<p>{inline(x)}</p>" for x in p.get("paragraphs", [])) + '</div>')
+    if p.get("media"):
+        out.append("        " + pitch_media(p["media"]))
+    out.append('      </div>')
+    if p.get("strengths"):
+        out.append(f'      <h3 class="cs-mono-label cs-strengths-label">{esc(p.get("strengths_label", "What makes it stand out"))}</h3>')
+        out.append('      <ol class="cs-strengths">')
+        for i, st in enumerate(p["strengths"], 1):
+            out.append(f'        <li class="cs-strength" data-reveal style="--d:{(i-1)*70}ms">'
+                       f'<span class="cs-strength-num num" aria-hidden="true">{i:02d}</span>'
+                       f'<span class="cs-strength-title">{esc(need(st, "title", "strength"))}</span>'
+                       f'<span class="cs-strength-text">{inline(st.get("text", ""))}</span></li>')
+        out.append('      </ol>')
+    out.append('    </div>')
+    out.append('  </section>')
+    return "\n".join(out)
+
+
+def build_more_toggle(page):
+    secs = page.get("sections", [])
+    if not page.get("pitch") or not secs:
+        return ""
+    m = page.get("more", {})
+    names = " · ".join(esc(s.get("nav") or s["title"]) for s in secs)
+    mins = f'<span class="cs-more-time">{int(m["minutes"])} min read</span>' if m.get("minutes") else ""
+    return ('  <div class="wrap cs-more-bar" data-more-bar hidden>\n'
+            '    <button class="cs-more-btn" type="button" aria-expanded="false" aria-controls="full-story" data-more-toggle>'
+            f'<span class="cs-more-main"><span class="cs-more-label">{esc(m.get("label", "See the full case study"))}</span>{mins}</span>'
+            '<span class="cs-more-ico" aria-hidden="true"></span></button>\n'
+            f'    <p class="cs-more-list"><span class="sr-only">Inside: </span>{names}</p>\n'
+            '  </div>')
+
+
+def more_open(page):
+    # Visible without JS; components.js collapses it behind the button.
+    return '  <div class="cs-more" id="full-story" data-more>' if page.get("pitch") else ""
+
+
+def more_close(page):
+    if not page.get("pitch"):
+        return ""
+    return ('  <div class="wrap cs-more-end"><button class="btn" type="button" data-more-collapse hidden>'
+            '<span>↑ Back to the summary</span></button></div>\n  </div>')
+
+
 def find_project(slug):
     """A neighbour for the 'Next project' footer: a case study or a ring page."""
     p = CONTENT / f"{slug}.json"
     if p.exists():
         d = json.loads(p.read_text(encoding="utf-8"))
-        return {"title": d["hero"].get("title") or d["title"], "lead": d["hero"]["one_liner"],
+        lead = re.sub(r"\*\*|`", "", d["hero"]["one_liner"])
+        lead = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", lead)
+        return {"title": d["hero"].get("title") or d["title"], "lead": lead,
                 "href": f"{slug}.html", "slug": slug, "disciplines": d["hero"].get("stack", [])[:3]}
     for q in base.ring():
         if q["slug"] == slug or q["page"] == slug:
@@ -807,35 +901,49 @@ def find_project(slug):
     fail(f"next project '{slug}' not found in content/work/ or the existing ring")
 
 
-def build_next(page):
-    nxt = page.get("next")
-    if not nxt:
-        return ""
-    q = find_project(nxt["slug"] if isinstance(nxt, dict) else nxt)
+def neighbour_card(q, go, d=0):
     cover = ROOT / "docs" / "files" / "covers" / f"{q['slug']}.webp"
     if cover.exists():
         plate = f'<img src="../files/covers/{q["slug"]}.webp" alt="" loading="lazy" decoding="async">'
     else:
         plate = f'<canvas data-plate="{esc(q["slug"])}" aria-hidden="true"></canvas>'
-    discs = "".join(f'<span class="disc">{esc(d)}</span>' for d in q["disciplines"])
-    lead = q["lead"] if len(q["lead"]) <= 170 else q["lead"][:167].rsplit(" ", 1)[0] + "…"
-    prev = ""
-    if isinstance(nxt, dict) and nxt.get("previous"):
-        pq = find_project(nxt["previous"])
-        prev = f'<a class="cs-prev" href="{esc(pq["href"])}">← Previous: {esc(pq["title"])}</a>'
-    return f"""  <section class="section cs-next-wrap" aria-label="Next project">
+    discs = "".join(f'<span class="disc">{esc(x)}</span>' for x in q["disciplines"][:2])
+    lead = q["lead"] if len(q["lead"]) <= 130 else q["lead"][:127].rsplit(" ", 1)[0] + "…"
+    return f"""        <a class="panel work-card" href="{esc(q['href'])}" data-reveal style="--d:{d}ms">
+          <span class="work-plate">{plate}</span>
+          <span class="work-body">
+            <span class="disc-row">{discs}</span>
+            <h3>{esc(q['title'])}</h3>
+            <p>{esc(lead)}</p>
+            <span class="work-go">{go}</span>
+          </span>
+        </a>"""
+
+
+def build_next(page):
+    """Previous and next piece of work, in home-page order (wrapping)."""
+    slug = page["slug"]
+    if slug in ORDER:
+        i = ORDER.index(slug)
+        picks = [(find_project(ORDER[(i - 1) % len(ORDER)]), "← Previous"),
+                 (find_project(ORDER[(i + 1) % len(ORDER)]), "Next →")]
+    else:
+        nxt = page.get("next")
+        if not nxt:
+            return ""
+        picks = [(find_project(nxt["slug"] if isinstance(nxt, dict) else nxt), "Next →")]
+    cards = "\n".join(neighbour_card(q, go, k * 80) for k, (q, go) in enumerate(picks))
+    return f"""  <section class="section cs-next-wrap" aria-label="More work">
     <div class="wrap">
-      <a class="panel cs-next" href="{esc(q['href'])}" data-reveal>
-        <span class="cs-next-plate">{plate}</span>
-        <span class="cs-next-body">
-          <span class="label">Next project</span>
-          <span class="cs-next-title">{esc(q['title'])}</span>
-          <span class="cs-next-lead">{esc(lead)}</span>
-          <span class="disc-row">{discs}</span>
-          <span class="work-go">Read it →</span>
-        </span>
-      </a>
-      {prev}
+      <div class="section-head">
+        <div class="head-group">
+          <p class="label">Keep going</p>
+          <h2 class="cs-h2">More work</h2>
+        </div>
+      </div>
+      <div class="work-grid cs-neighbours">
+{cards}
+      </div>
     </div>
   </section>
 """
@@ -857,13 +965,17 @@ def build_page(path):
     page = json.loads(path.read_text(encoding="utf-8"))
     validate(page, str(path.name))
     ids = Ids()
-    for reserved in ("top", "contact"):
+    for reserved in ("top", "contact", "at-a-glance", "full-story"):
         ids(reserved)
     parts = [
         build_head(page),
         build_hero(page),
+        build_pitch(page),
+        build_more_toggle(page),
+        more_open(page),
         build_secnav(page.get("sections", [])) if len(page.get("sections", [])) > 1 else "",
         build_sections(page, ids),
+        more_close(page),
         build_next(page),
         build_foot(page),
     ]

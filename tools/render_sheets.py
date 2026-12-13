@@ -283,6 +283,10 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"books": books, "styles": styles},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Same data as a script, so the viewer also works when the page is opened from disk.
+    OUT.with_suffix(".js").write_text("window.TFT_SHEETS=" + OUT.read_text(encoding="utf-8") + ";
+",
+                                      encoding="utf-8")
     print(f"wrote {OUT} ({OUT.stat().st_size / 1024:.0f} KB, {len(styles)} styles)")
 
 

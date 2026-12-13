@@ -226,7 +226,7 @@ PROJECTS = [
       </div>
 """,
         "docs": [],
-        "scripts": ["../xlsheet.js", "../tft.js"],
+        "scripts": ["../xlsheet.js", "../data/tft-sheets.js", "../tft.js"],
         "links": [("16 Traits (.xlsx)", "../files/tft-set-16-traits.xlsx", "34 KB"),
                   ("Damage calculator (.xlsx)", "../files/tft-damage-calculator.xlsx", "38 KB")],
     },

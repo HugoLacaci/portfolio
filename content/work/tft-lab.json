@@ -1,1015 +1,984 @@
 {
- "slug": "tft-lab",
- "title": "TFT Lab",
- "description": "A static site that keeps itself current for Teamfight Tactics players: a learning-path trainer, a team planner with a fight simulator, and a pipeline that syncs official data every six hours.",
- "hero": {
-  "eyebrow": "Case study · Teamfight Tactics study site",
-  "one_liner": "A static site that keeps itself current: it syncs official game data and patch notes every six hours, validates them, and deploys, while teaching players to climb.",
-  "role": "Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-  "dates": {
-   "start": "Sep 2026",
-   "start_iso": "2026-09-20",
-   "end": "Nov 2026",
-   "end_iso": "2026-11-27"
-  },
-  "facts": [
-   [
-    "Status",
-    "Live, self-updating"
-   ]
-  ],
-  "stack": [
-   "Next.js",
-   "React",
-   "TypeScript",
-   "Tailwind",
-   "Zod",
-   "Vitest",
-   "Playwright",
-   "GitHub Actions"
-  ],
-  "links": [
-   {
-    "kind": "live",
-    "href": "https://hugolacaci.github.io/tft-lab/"
-   },
-   {
-    "kind": "code",
-    "href": "https://github.com/HugoLacaci/tft-lab"
-   }
-  ],
-  "media": {
-   "frame": "browser",
-   "url": "hugolacaci.github.io/tft-lab/lab/board",
-   "video": "files/work/tft-lab/video/hero-loop.mp4",
-   "poster": "files/work/tft-lab/poster/hero-loop.webp",
-   "alt": "Looping clip: champions dragged onto the Team Planner board.",
-   "caption": "The Team Planner: champions dragged from the picker onto the hex board."
-  }
- },
- "sections": [
-  {
-   "id": "summary",
-   "nav": "In short",
-   "label": "01",
-   "title": "In short",
-   "blocks": [
-    {
-     "type": "prose",
-     "paragraphs": [
-      "**What it is.** TFT Lab is a study site for Teamfight Tactics. It has guides, a Trainer with a learning path, hex-board drills and puzzles, and a Lab with a team planner and a Monte-Carlo fight simulator.",
-      "**Who it is for.** Players who want to climb from Emerald or Diamond to Master and beyond, and beginners who have never played. The learning path starts at \"Welcome to TFT\".",
-      "**The problem.** Players who want to improve rarely get structured practice, and the game changes every patch, so any study material goes stale fast. I wanted a site that stays on the live patch without me touching it.",
-      "**My role.** Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-      "**Status.** Live. The site updates itself: a scheduled GitHub Action syncs data every six hours. It is not a meta or stats site: it uses the official Riot API and links out to MetaTFT and tactics.tools instead of copying them."
-     ]
-    },
-    {
-     "type": "stats",
-     "items": [
-      {
-       "value": "187",
-       "label": "commits",
-       "source": "`git rev-list --count HEAD`, 2026-11-27"
-      },
-      {
-       "value": "165",
-       "label": "of them by the sync bot",
-       "source": "`git shortlog -sn`, 2026-11-27"
-      },
-      {
-       "value": "162",
-       "label": "drill and puzzle scenarios",
-       "source": "JSON files in `content/scenarios/`"
-      },
-      {
-       "value": "6",
-       "suffix": "h",
-       "label": "between scheduled syncs",
-       "source": "cron in `.github/workflows/sync-set.yml`"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "challenge",
-   "nav": "Challenge",
-   "label": "02",
-   "title": "The challenge",
-   "blocks": [
-    {
-     "type": "prose",
-     "paragraphs": [
-      "A TFT patch changes champions, items and augments every couple of weeks. A guide written for one patch is wrong on the next. Most study sites solve this with people: someone has to update them.",
-      "I set myself two constraints. First, **no server and no database**: a static site that costs nothing to host. Second, **nothing hand-copied from Riot that a script can read**: official data, official patch notes, validated before anything ships.",
-      "The hard part was not the sync. It was knowing when to trust it. Some of the site is machine data that can always be refreshed. Some of it, like the tier list and the comps, is hand-curated and breaks when Riot renames something. The pipeline had to tell those two apart."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "process",
-   "nav": "Process",
-   "label": "03",
-   "title": "Creative process",
-   "blocks": [
-    {
-     "type": "prose",
-     "title": "From idea to spec",
-     "paragraphs": [
-      "The idea was a trainer, not a database: decisions on a real hex board, with a hint, an explanation and a drawn solution, then spaced repetition so missed drills come back. The set data (champions, items, traits) is there to feed the drills and the planner.",
-      "I wrote the plan in `docs/PLAN.md` and the boundaries in `docs/POLICY.md` for the larger features, and kept the reasoning in those files so decisions could be revisited."
-     ]
-    },
-    {
-     "type": "prose",
-     "title": "Decisions, and why",
-     "paragraphs": [
-      "**Static export, no backend.** The site is a Next.js static export deployed to GitHub Pages. Nothing to run, nothing to pay for. State lives in the browser.",
-      "**A learning path with gates.** Five modules, from Welcome to Mastery. A lesson passes at 70% of its drills solved and completes at 100%. Players can place themselves by rank to skip ahead, and a locked lesson offers \"unlock anyway\". I wanted guidance without locking people out.",
-      "**Comps first on the home page.** After the first automated updates I moved the comps list to the front, because that is what players come back for each patch.",
-      "**The simulator is an estimate, and says so.** Riot does not ship ability numbers, so abilities are modelled by cost, star level and the stat their text scales with. The page explains how the fight is estimated instead of pretending to be the game client.",
-      "**AI drills run in the browser, with the player's own key.** There is no backend to hold a key, so the player pastes one. Every generated drill must pass the same schema as the hand-written ones before it is saved."
-     ]
-    },
-    {
-     "type": "prose",
-     "title": "What I left out",
-     "paragraphs": [
-      "**No live assistance.** `docs/POLICY.md` limits the project to post-game analysis: nothing reads the game while you play. **No third-party video downloads.** Study Hall embeds YouTube games only after a click.",
-      "**No augment drills from the AI**, because the prompt has no augment catalogue. **No augment analysis of match history**, because Riot stopped shipping augments in match data in 2024.",
-      "**Oracle, the analysis agent, is in progress.** `docs/PLAN.md` defines ten milestones (M1 to M10). Only M1 is built: the game-state ontology and annotated timelines. There is no model analysing games yet."
-     ]
-    },
-    {
-     "type": "timeline",
-     "items": [
-      {
-       "date": "2026-09-20",
-       "title": "First commit, then the set sync and the trainer engine",
-       "text": "Sync from CommunityDragon with schema validation, the set hub, and the scenario engine with spaced repetition. The first 50 scenarios and ten guides land the same day.",
-       "source": "`9b5ef2e`, `b649107`, `510a505`, `14d481a`"
-      },
-      {
-       "date": "2026-09-21",
-       "title": "Team planner, fight simulator and deployment",
-       "text": "Then the daily sync applies itself and redeploys; a PR is kept only for a new set.",
-       "source": "`d1fcbd3`, `7b0c01e`"
-      },
-      {
-       "date": "2026-09-24",
-       "title": "Every six hours, a learning path, and Oracle M1",
-       "text": "The validator is loosened after a patch broke it, the learning path and AI drills arrive, and Study Hall gets its first annotated games.",
-       "source": "`f032eef`, `6ba01b8`, `7c87a4e`"
-      },
-      {
-       "date": "2026-11-27",
-       "title": "Curated content fixed for patch 18.7",
-       "text": "The scheduled sync caught Riot's renames and a removed Wisp; I fixed the curated data and the sync passed again.",
-       "source": "`c601fbc`"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tour",
-   "nav": "Tour",
-   "label": "04",
-   "title": "Product tour",
-   "intro": "Clips are real captures of the live site. Click a chapter to jump to it.",
-   "blocks": [
-    {
-     "type": "prose",
-     "title": "Trainer: learn, drill, repeat",
-     "paragraphs": [
-      "The Trainer is the heart of the site. A learning path leads from the basics to Master-level calls, each lesson is a short set of drills on a real board, and tactics puzzles give a ladder by rank."
-     ]
-    },
-    {
-     "type": "annotated",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/trainer/path",
-     "media": {
-      "image": "files/work/tft-lab/img/trainer-path.webp",
-      "w": 1440,
-      "h": 900,
-      "alt": "TFT Lab learning path page with a rank picker and the Welcome to TFT module with its lessons."
-     },
-     "hotspots": [
-      {
-       "x": 25,
-       "y": 20,
-       "title": "One path",
-       "text": "33 lessons in 5 modules, 162 drills. Each lesson teaches one idea, then drills it."
-      },
-      {
-       "x": 29,
-       "y": 40,
-       "title": "Where do you start?",
-       "text": "Pick a rank to open the path up to that level. Everything below your rank stays available."
-      },
-      {
-       "x": 26,
-       "y": 52,
-       "title": "Modules",
-       "text": "The first module is for people who have never played. Progress shows as lessons passed."
-      },
-      {
-       "x": 31,
-       "y": 66,
-       "title": "Lessons",
-       "text": "Lessons open in order. A lesson passes at 70% of its drills solved, and a new lesson carries a NEW marker."
-      }
-     ],
-     "caption": "The learning path, from \"Welcome to TFT\" to Mastery."
-    },
-    {
-     "type": "chaptered",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/trainer",
-     "video": "files/work/tft-lab/video/demo-drill.mp4",
-     "poster": "files/work/tft-lab/poster/demo-drill.webp",
-     "alt": "A positioning drill: a hint, a wrong placement and the drawn solution.",
-     "captions": {
-      "src": "files/work/tft-lab/video/demo-drill.en.vtt",
-      "lang": "en",
-      "label": "English"
-     },
-     "chapters": [
-      {
-       "t": 0,
-       "title": "Open a drill",
-       "text": "A positioning drill: a 2-cost carry sits on the bench."
-      },
-      {
-       "t": 3.81,
-       "title": "Ask for a hint",
-       "text": "The hint nudges without giving the answer."
-      },
-      {
-       "t": 9.1,
-       "title": "Place the unit",
-       "text": "A wrong spot on purpose, to see the feedback."
-      },
-      {
-       "t": 15.75,
-       "title": "Submit",
-       "text": "Submit the answer."
-      },
-      {
-       "t": 21.14,
-       "title": "Solution drawn",
-       "text": "The correct placement is drawn on the board, with the principle and a link to the guide."
-      }
-     ],
-     "caption": "A board drill with a hint and a drawn solution."
-    },
-    {
-     "type": "before-after",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/trainer",
-     "w": 1440,
-     "h": 900,
-     "before": {
-      "image": "files/work/tft-lab/img/drill-before.webp",
-      "alt": "Drill before the move: the carry waits on the bench.",
-      "label": "Before"
-     },
-     "after": {
-      "image": "files/work/tft-lab/img/drill-after.webp",
-      "alt": "Drill after the move: the carry has been placed on the board.",
-      "label": "After"
-     },
-     "start": 50,
-     "label": "Drill before and after placing the unit",
-     "caption": "Two frames from the drill recording, before and after placing the unit."
-    },
-    {
-     "type": "chaptered",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/trainer/puzzles",
-     "video": "files/work/tft-lab/video/demo-puzzle.mp4",
-     "poster": "files/work/tft-lab/poster/demo-puzzle.webp",
-     "alt": "A tactics puzzle: read the position, choose an answer, submit and review.",
-     "chapters": [
-      {
-       "t": 0,
-       "title": "Open puzzles",
-       "text": "Tactics puzzles in a ladder by rank, starting at Iron to Silver."
-      },
-      {
-       "t": 4.28,
-       "title": "Read the position",
-       "text": "Read the scenario and the answer options."
-      },
-      {
-       "t": 6.78,
-       "title": "Choose an answer",
-       "text": "Pick an option."
-      },
-      {
-       "t": 11.49,
-       "title": "Submit and review",
-       "text": "Correctness, explanation and the principle behind the answer."
-      }
-     ],
-     "caption": "Puzzles are one board and one best move, like chess puzzles."
-    },
-    {
-     "type": "annotated",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/trainer/ai",
-     "media": {
-      "image": "files/work/tft-lab/img/trainer-ai.webp",
-      "w": 1440,
-      "h": 900,
-      "alt": "The AI drills page: focus areas, rank tiers, a count and an empty API key field."
-     },
-     "hotspots": [
-      {
-       "x": 25,
-       "y": 32,
-       "title": "Your focus",
-       "text": "The generator reads your weakest categories and recent misses. Until it has data, it writes a spread of fundamentals."
-      },
-      {
-       "x": 25,
-       "y": 42,
-       "title": "Rank and count",
-       "text": "Choose the tier to write at and how many drills to generate."
-      },
-      {
-       "x": 75,
-       "y": 40,
-       "title": "Your own key",
-       "text": "There is no backend, so the key stays in this browser and requests go straight from it."
-      },
-      {
-       "x": 25,
-       "y": 72,
-       "title": "Generated drills",
-       "text": "Each one is checked against the scenario schema before it is saved and played like any other drill."
-      }
-     ],
-     "caption": "AI-written drills for the player's own weak spots. The key field is empty."
-    },
-    {
-     "type": "prose",
-     "title": "Lab: plan a team, simulate the fight",
-     "paragraphs": [
-      "The Lab holds the tools. The Team Planner puts every champion, item and augment of the live set on the real board, with an enemy board opposite and an in-game style trait tracker. Simulate fight runs the fight many times and reports win rate, survivors and damage per unit. The roll-odds calculator gives the chance of hitting a unit, with an exact closed form and a seeded Monte-Carlo check."
-     ]
-    },
-    {
-     "type": "chaptered",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/lab/board",
-     "video": "files/work/tft-lab/video/demo-planner.mp4",
-     "poster": "files/work/tft-lab/poster/demo-planner.webp",
-     "alt": "Building an enemy board and a player board in the Team Planner, then running 200 simulated fights.",
-     "chapters": [
-      {
-       "t": 0,
-       "title": "Open the planner",
-       "text": "Versus mode, with an empty board on each side."
-      },
-      {
-       "t": 2.95,
-       "title": "Build the enemy board",
-       "text": "Drag champions from the picker onto the enemy hexes."
-      },
-      {
-       "t": 19.25,
-       "title": "Build your board",
-       "text": "Switch sides and place your champions; the trait tracker updates live."
-      },
-      {
-       "t": 43.85,
-       "title": "Run the simulator",
-       "text": "Run 200 fights and read the win rate and per-unit results."
-      }
-     ],
-     "caption": "The Team Planner and the fight simulator. The recording is edited: I cut a failed take of the item step."
-    },
-    {
-     "type": "annotated",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/lab/board",
-     "media": {
-      "image": "files/work/tft-lab/img/lab-board-built-sim.webp",
-      "w": 1440,
-      "h": 900,
-      "alt": "Team Planner result panel after 200 simulated fights, with a per-unit damage table."
-     },
-     "hotspots": [
-      {
-       "x": 34,
-       "y": 22,
-       "title": "Unit editor",
-       "text": "Click a unit to set its star level and items."
-      },
-      {
-       "x": 76,
-       "y": 20,
-       "title": "Champion picker",
-       "text": "Every champion of the live set, with hover cards."
-      },
-      {
-       "x": 19,
-       "y": 38,
-       "title": "Trait tracker",
-       "text": "Coloured by the tier reached on each side."
-      },
-      {
-       "x": 44,
-       "y": 47,
-       "title": "Win rate",
-       "text": "The share of the 200 simulated fights each side won."
-      },
-      {
-       "x": 44,
-       "y": 66,
-       "title": "Per-unit results",
-       "text": "Damage dealt and taken, healing and casts per unit."
-      }
-     ],
-     "caption": "Reading a result. The page explains how the fight is estimated: it is not the game client."
-    },
-    {
-     "type": "frame",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/lab/odds",
-     "media": {
-      "image": "files/work/tft-lab/img/lab-odds.webp",
-      "w": 1440,
-      "h": 900,
-      "alt": "The roll-odds calculator with sliders for level, gold and copies held, and a bar chart of copies found."
-     },
-     "caption": "Roll odds: sliders in, probabilities and a distribution out."
-    },
-    {
-     "type": "prose",
-     "title": "The site around it",
-     "paragraphs": [
-      "Global search opens with Ctrl+K and covers champions, items, guides and drills. The home page leads with the comps of the live patch. Study Hall breaks down real games by stage, with a study guide for each and an editor for annotating timelines."
-     ]
-    },
-    {
-     "type": "chaptered",
-     "frame": "browser",
-     "url": "hugolacaci.github.io/tft-lab/",
-     "video": "files/work/tft-lab/video/demo-search.mp4",
-     "poster": "files/work/tft-lab/poster/demo-search.webp",
-     "alt": "Opening the search palette with Ctrl+K, typing a query and jumping to a result.",
-     "chapters": [
-      {
-       "t": 0,
-       "title": "Open the site",
-       "text": "The comps-first home page."
-      },
-      {
-       "t": 3.75,
-       "title": "Open search",
-       "text": "Ctrl+K opens the global search."
-      },
-      {
-       "t": 5.03,
-       "title": "Type a query",
-       "text": "Results filter as you type."
-      },
-      {
-       "t": 8.61,
-       "title": "Keyboard navigation",
-       "text": "Arrow keys move through the results."
-      },
-      {
-       "t": 10.73,
-       "title": "Jump to a result",
-       "text": "Enter goes straight to the page."
-      }
-     ],
-     "caption": "Search, keyboard only."
-    },
-    {
-     "type": "demo",
-     "src": "https://hugolacaci.github.io/tft-lab/",
-     "title": "TFT Lab, live",
-     "poster": "files/work/tft-lab/img/home-desktop-fold.webp",
-     "note": "Loads the live site inside this frame.",
-     "aspect": "16 / 10"
-    }
-   ]
-  },
-  {
-   "id": "built",
-   "nav": "How it was built",
-   "label": "05",
-   "title": "How it was built",
-   "blocks": [
-    {
-     "type": "prose",
-     "title": "The interesting part, in plain words",
-     "paragraphs": [
-      "Think of the site as a newspaper that reprints itself. Every six hours a robot checks two official sources: the game's data and Riot's patch notes. It copies what changed, then runs a long list of checks. If the checks pass, the new pages go live within minutes. If something that I wrote by hand no longer matches the game, the robot still publishes the fresh data and opens a ticket telling me what to fix. If something is badly wrong, it publishes nothing and asks me to review.",
-      "165 of the 187 commits in the repo were made by that robot. I did not write them, and nobody had to remember to run anything."
-     ]
-    },
-    {
-     "type": "diagram",
-     "id": "tft-pipeline",
-     "title": "TFT Lab update pipeline",
-     "desc": "CommunityDragon and Riot patch notes feed a GitHub Action that runs every six hours. It runs the sync scripts, then validation and tests. With no hard error on the same set, it commits and deploys to GitHub Pages; if curated content is stale the data still ships and an issue lists what to fix. A hard validation error or a new set opens a pull request for human review.",
-     "width": 1340,
-     "height": 430,
-     "min_width": 820,
-     "groups": [
-      {
-       "x": 10,
-       "y": 30,
-       "w": 230,
-       "h": 370,
-       "label": "SOURCES"
-      },
-      {
-       "x": 1112,
-       "y": 10,
-       "w": 218,
-       "h": 410,
-       "label": "OUTCOMES"
-      }
-     ],
-     "nodes": [
-      {
-       "id": "cd",
-       "x": 30,
-       "y": 90,
-       "w": 190,
-       "h": 64,
-       "label": "CommunityDragon",
-       "sub": "set data",
-       "kind": "source"
-      },
-      {
-       "id": "rn",
-       "x": 30,
-       "y": 270,
-       "w": 190,
-       "h": 64,
-       "label": "Riot patch notes",
-       "sub": "patch text",
-       "kind": "source"
-      },
-      {
-       "id": "gha",
-       "x": 290,
-       "y": 180,
-       "w": 210,
-       "h": 64,
-       "label": "GitHub Action",
-       "sub": "scheduled · every 6 h"
-      },
-      {
-       "id": "sync",
-       "x": 545,
-       "y": 180,
-       "w": 190,
-       "h": 64,
-       "label": "sync scripts",
-       "sub": "scripts/sync-*.ts"
-      },
-      {
-       "id": "val",
-       "x": 780,
-       "y": 180,
-       "w": 180,
-       "h": 64,
-       "label": "validate + tests"
-      },
-      {
-       "id": "ok",
-       "x": 1130,
-       "y": 50,
-       "w": 190,
-       "h": 64,
-       "label": "commit + deploy",
-       "sub": "GitHub Pages",
-       "kind": "ok"
-      },
-      {
-       "id": "pr",
-       "x": 1130,
-       "y": 180,
-       "w": 190,
-       "h": 64,
-       "label": "open PR",
-       "sub": "human review",
-       "kind": "review"
-      },
-      {
-       "id": "issue",
-       "x": 1130,
-       "y": 310,
-       "w": 190,
-       "h": 64,
-       "label": "open issue",
-       "sub": "for a human",
-       "kind": "issue"
-      }
-     ],
-     "edges": [
-      {
-       "from": "cd",
-       "to": "gha",
-       "elbow_x": 255
-      },
-      {
-       "from": "rn",
-       "to": "gha",
-       "elbow_x": 255
-      },
-      {
-       "from": "gha",
-       "to": "sync"
-      },
-      {
-       "from": "sync",
-       "to": "val"
-      },
-      {
-       "from": "val",
-       "to": "ok",
-       "kind": "ok",
-       "elbow_x": 990,
-       "label": "same set,\nno hard error",
-       "label_at": [
-        1060,
-        60
-       ]
-      },
-      {
-       "from": "val",
-       "to": "pr",
-       "kind": "review",
-       "label": "validation error\nor new set",
-       "label_at": [
-        1060,
-        186
-       ]
-      },
-      {
-       "from": "val",
-       "to": "issue",
-       "kind": "issue",
-       "elbow_x": 990,
-       "label": "curated content\nstale: data ships",
-       "label_at": [
-        1060,
-        318
-       ]
-      }
-     ],
-     "legend": [
+  "slug": "tft-lab",
+  "title": "TFT Lab",
+  "description": "A free study platform for Teamfight Tactics that updates itself every patch: comps with explanations, the whole set, a learning path, board drills and a team planner with a fight simulator.",
+  "hero": {
+    "eyebrow": "Product design · Study platform for Teamfight Tactics",
+    "one_liner": "A free study platform for Teamfight Tactics: **learn the game, practise on a real board, plan a team against an enemy**, with the whole set on hand. And it **updates itself with every patch**.",
+    "role": "Product design, UX and AI direction. Code written by Claude Code under my specs and review.",
+    "dates": "2026",
+    "facts": [
       [
-       "ok",
-       "ships on its own"
+        "Status",
+        "Live, updates itself every patch"
       ],
       [
-       "review",
-       "waits for me"
-      ],
-      [
-       "issue",
-       "flags for me"
+        "For",
+        "TFT players, from first game to Master"
       ]
-     ],
-     "caption": "Source: `.github/workflows/sync-set.yml` and `deploy.yml`, and the README section \"How the set layer works\". A failed run also opens an issue.",
-     "narrow": {
-      "width": 360,
-      "height": 760,
-      "groups": [
-       {
-        "x": 0,
-        "y": 8,
-        "w": 360,
-        "h": 104,
-        "label": "SOURCES"
-       },
-       {
-        "x": 140,
-        "y": 448,
-        "w": 220,
-        "h": 306,
-        "label": "OUTCOMES"
-       }
-      ],
-      "nodes": {
-       "cd": [
-        10,
-        40,
-        165,
-        60
-       ],
-       "rn": [
-        185,
-        40,
-        165,
-        60
-       ],
-       "gha": [
-        70,
-        150,
-        220,
-        60
-       ],
-       "sync": [
-        70,
-        250,
-        220,
-        60
-       ],
-       "val": [
-        70,
-        350,
-        220,
-        56
-       ],
-       "ok": [
-        150,
-        480,
-        200,
-        60
-       ],
-       "pr": [
-        150,
-        580,
-        200,
-        60
-       ],
-       "issue": [
-        150,
-        680,
-        200,
-        60
-       ]
+    ],
+    "stack": [
+      "Product design",
+      "UX",
+      "Game systems",
+      "Web app"
+    ],
+    "links": [
+      {
+        "kind": "live",
+        "href": "https://hugolacaci.github.io/tft-lab/"
+      }
+    ],
+    "media": {
+      "frame": "browser",
+      "url": "hugolacaci.github.io/tft-lab/lab/board",
+      "video": "files/work/tft-lab/video/planner-fight.mp4",
+      "poster": "files/work/tft-lab/poster/planner-fight.webp",
+      "alt": "The Team Planner: my comp below, an enemy comp above, a champion and two items dragged in, then 200 simulated fights and the result.",
+      "caption": "The Team Planner: two full boards face each other, the carries hold their items, then the fight runs 200 times. Both comps were loaded from the tier list before recording."
+    }
+  },
+  "pitch": {
+    "headline": "Everything a TFT player needs to climb, **in one place that keeps itself current**.",
+    "paragraphs": [
+      "Teamfight Tactics **changes every couple of weeks**. Players end up with a tier list in one tab, an item chart in another and a video in a third, and **nothing tells them if they are improving**.",
+      "I designed TFT Lab as **one study platform** for the whole climb: **learn** the game, **practise** decisions, **plan** a team, and **stay current** without lifting a finger."
+    ],
+    "media": {
+      "frame": "browser",
+      "url": "hugolacaci.github.io/tft-lab/set/comps",
+      "video": "files/work/tft-lab/video/comps-explained.mp4",
+      "poster": "files/work/tft-lab/poster/comps-explained.webp",
+      "alt": "The comps tier list: one comp opens into positioning, carries and items, a stage-by-stage plan, and a button that loads it in the Team Planner.",
+      "caption": "A comp opens into where to stand, what to build and what to do each stage, then loads in the planner with one click."
+    },
+    "strengths": [
+      {
+        "title": "Updates itself every patch",
+        "text": "**Nobody types the data in.** The site reads the official game data and patch notes on its own, checks them and publishes. Hand-written pages say when they need a review."
       },
-      "edges": [
-       {
-        "from": "cd",
-        "to": "gha",
-        "from_side": "bottom",
-        "to_side": "top",
-        "elbow_y": 128
-       },
-       {
-        "from": "rn",
-        "to": "gha",
-        "from_side": "bottom",
-        "to_side": "top",
-        "elbow_y": 128
-       },
-       {
-        "from": "gha",
-        "to": "sync",
-        "from_side": "bottom",
-        "to_side": "top"
-       },
-       {
-        "from": "sync",
-        "to": "val",
-        "from_side": "bottom",
-        "to_side": "top"
-       },
-       {
-        "from": "val",
-        "to": "ok",
-        "from_side": "bottom",
-        "to_side": "left",
-        "via": [
-         [
-          180,
-          428
-         ],
-         [
-          22,
-          428
-         ],
-         [
-          22,
-          510
-         ]
-        ],
-        "label_at": [
-         84,
-         486
-        ]
-       },
-       {
-        "from": "val",
-        "to": "pr",
-        "from_side": "bottom",
-        "to_side": "left",
-        "via": [
-         [
-          180,
-          428
-         ],
-         [
-          22,
-          428
-         ],
-         [
-          22,
-          610
-         ]
-        ],
-        "label_at": [
-         84,
-         586
-        ]
-       },
-       {
-        "from": "val",
-        "to": "issue",
-        "from_side": "bottom",
-        "to_side": "left",
-        "via": [
-         [
-          180,
-          428
-         ],
-         [
-          22,
-          428
-         ],
-         [
-          22,
-          710
-         ]
-        ],
-        "label_at": [
-         84,
-         686
-        ]
-       }
+      {
+        "title": "The whole set in one place",
+        "text": "**Champions, traits, items, augments, Wisps and patch notes**, all on the live patch, plus the item table and an overview of the set in plain words."
+      },
+      {
+        "title": "Comps you can test",
+        "text": "**19 comps explained**: positioning, items, augments and a plan per stage. Open any of them in the **Team Planner**, put an enemy opposite and simulate the fight."
+      },
+      {
+        "title": "Learn and practise",
+        "text": "A **33-lesson path** from first game to Master, **162 drills** on a real board, puzzles by rank, guides and **real games broken down**."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "problem",
+      "nav": "The problem",
+      "label": "02",
+      "title": "The problem",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "TFT is a game of **decisions under pressure**: when to spend, when to level, what to build, where to stand. Most players learn it by **copying tier lists**, which say what is strong this week but **never why**.",
+            "And every patch, those tier lists **go stale**."
+          ]
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "One place for the whole climb",
+              "text": "From someone who has **never played** to the calls that separate Diamond from **Master**."
+            },
+            {
+              "title": "Explain, don't just rank",
+              "text": "Every comp, drill and guide says **why**, not only what."
+            },
+            {
+              "title": "Free and private",
+              "text": "**No account, no ads.** Your progress stays in your own browser."
+            },
+            {
+              "title": "Always on the live patch",
+              "text": "Game data refreshes **by itself**, so the site never quietly goes out of date."
+            }
+          ],
+          "title": "What I set out to build"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "33",
+              "label": "lessons in the learning path",
+              "source": "Learning path page"
+            },
+            {
+              "value": "162",
+              "label": "board drills and puzzles",
+              "source": "Learning path page"
+            },
+            {
+              "value": "19",
+              "label": "comps explained this patch",
+              "source": "Comps tier list"
+            },
+            {
+              "value": "11",
+              "label": "guides, each ending in a drill",
+              "source": "Guides page"
+            },
+            {
+              "value": "8",
+              "label": "real games broken down",
+              "source": "Study Hall"
+            }
+          ]
+        }
       ]
-     }
     },
     {
-     "type": "prose",
-     "title": "The pieces",
-     "paragraphs": [
-      "**Stack.** Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind v4, MDX for the guides, Zustand for browser state, `@dnd-kit` for dragging on the board, Zod for validation, Vitest and Playwright for tests. No backend and no database.",
-      "**One data layer.** `scripts/sync-set.ts` reads CommunityDragon, validates the raw shape with Zod, picks the live set and writes normalised data. The UI reads only that. Nothing outside a few folders may hardcode a set number, and the validator enforces it.",
-      "**Two kinds of content.** Generated data can always be refreshed. Curated content (comps, tier lists, Wisp costs) is checked against it. A mismatch is a warning, not a stop, so a renamed augment cannot freeze the site. `validate:strict` makes warnings fatal when I author content.",
-      "**Ontology package.** `packages/ontology` holds a JSON Schema for game state and generates TypeScript types from it. A test fails if the schema and the types drift. A Pydantic generator is wired as a script but has not been run, because there is no Python service yet.",
-      "**Simulator.** `lib/sim` runs seeded fights from synced stats and models abilities by cost, star and scaling stat. It is an estimate and the page says so."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ai",
-   "nav": "AI direction",
-   "label": "06",
-   "title": "How I directed the AI",
-   "intro": "This repo has no CLAUDE.md and no prompt archive, so I show what does exist: the plan, the policy, the workflow comments, the validation gates and the commits. The commits carry Co-Authored-By trailers for Claude models.",
-   "blocks": [
+      "id": "tour",
+      "nav": "The site",
+      "label": "03",
+      "title": "What is on the site",
+      "intro": "One loop: **learn** an idea, **practise** it, **plan** with it, and **stay current**. Every page belongs to one of those four.",
+      "blocks": [
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "Learn",
+              "text": "Learning path, **11 guides**, **Study Hall** with real games broken down, Routine.",
+              "big": "1"
+            },
+            {
+              "title": "Practise",
+              "text": "**162 drills**, puzzle ladder, Daily 10, replays, AI drills, game **Tracker**.",
+              "big": "2"
+            },
+            {
+              "title": "Plan",
+              "text": "**Comps tier list** with full guides, **Team Planner** and fight simulator, roll odds, econ simulator, cheat sheet.",
+              "big": "3"
+            },
+            {
+              "title": "Stay current",
+              "text": "**Champions, traits, items, augments, Wisps, patch notes**, all refreshed every patch. Search with Ctrl+K.",
+              "big": "4"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/",
+          "media": {
+            "image": "files/work/tft-lab/img/home.webp",
+            "w": 1440,
+            "h": 900,
+            "alt": "TFT Lab home page: a headline about the comps to play this patch and the drills to play them well, the top six comps of patch 18.7, and live set counts."
+          },
+          "caption": "The home page leads with **the comps**, because that is what players come back for every patch."
+        }
+      ]
+    },
     {
-     "type": "ai",
-     "title": "Rules written down, gates that can fail",
-     "steps": [
-      {
-       "name": "Plan",
-       "text": "`docs/PLAN.md` sets milestones M1 to M10, each with a \"done when\" that can be checked, plus open questions and the risks most likely to sink the project."
-      },
-      {
-       "name": "Standing rules",
-       "text": "`docs/POLICY.md` says what is built and what is not: official sources, no third-party video, post-game only, the Riot notice on every page."
-      },
-      {
-       "name": "Gates the AI must pass",
-       "text": "`npm run build` runs `validate` first. CI runs unit tests and Playwright. A test fails if the ontology schema and its types drift. AI-written drills must pass `ScenarioSchema` before they are saved."
-      },
-      {
-       "name": "Review",
-       "text": "The scheduled sync reports back to me: a clean run commits, stale content opens an issue, a hard error opens a PR. I read those and decide."
-      }
-     ],
-     "excerpts": [
-      {
-       "quote": "Oracle never asserts game state it did not read from a tool result.",
-       "source": "docs/PLAN.md:5",
-       "note": "The rule for the planned analysis agent. Every claim has to point at evidence, so the model cannot talk its way past the data. Oracle itself is only planned; this is the rule it has to meet."
-      },
-      {
-       "quote": "No downloading or storing third-party video.",
-       "source": "docs/POLICY.md:7",
-       "note": "A boundary stated as a hard rule, not a preference. It rules out whole implementation paths before any code is written."
-      },
-      {
-       "quote": "Post-game analysis only. Nothing reads the game live, tells the player what to do while playing, or injects input.",
-       "source": "docs/POLICY.md:21",
-       "note": "The line I would not cross for a Riot game: nothing live."
-      },
-      {
-       "quote": "the DATA must still ship when Riot renames an augment mid-set.",
-       "source": "scripts/validate.ts:9-10",
-       "note": "The comment that explains why curated mismatches are warnings. It was written after the strict version stopped the site (see the iteration below)."
-      },
-      {
-       "quote": "A failed run also opens an issue, so a silent break cannot last for days.",
-       "source": ".github/workflows/sync-set.yml:14",
-       "note": "A scheduled job nobody watches must report its own failure."
-      },
-      {
-       "quote": "The schema is what prevents drift; the Python models are generated from it when the API exists.",
-       "source": "docs/PLAN.md:34",
-       "note": "This is also why I do not claim Python models: the plan says they are not generated yet."
-      }
-     ],
-     "iterations": [
-      {
-       "title": "The validation gate: too strict, then right, then proven",
-       "prompt": {
-        "text": "There is no prompt log in the repo, so this follows the commits. The first validator treated any curated reference to something Riot had removed as a fatal error."
-       },
-       "result": {
-        "text": "Patch 18.3 renamed an item and removed a Wisp. The daily run failed and, in the commit's words, \"the site stayed on 18.2\" (`f032eef`)."
-       },
-       "correction": {
-        "text": "Curated mismatches became warnings, strict only on request. The workflow now runs every six hours, commits the data on warnings and opens an issue, opens a PR on hard errors, and reports a failed run as an issue. The comps page shows a \"curated on 18.2b, patch 18.3 is live\" note until I re-verify."
-       },
-       "final": {
-        "text": "On 2026-11-27 the gate caught Riot renaming three augment ids and removing a Wisp in 18.4. The sync left the 18.7 data on a review branch. I fixed the curated content and the sync passed again (`c601fbc`)."
-       }
-      }
-     ],
-     "mistakes": [
-      {
-       "what": "A step condition used `secrets.RIOT_API_KEY`, which GitHub does not allow there.",
-       "caught": "The fix landed the same day as the planner commit that came before it (`d1fcbd3`, then `8c7b260`). A workflow expression is not something the local checks run.",
-       "fix": "Read the secret through `env` and test that instead (`8c7b260`, 2026-09-21).",
-       "source": "8c7b260"
-      },
-      {
-       "what": "The font download script paired each subset comment with the wrong @font-face, so the first download picked the latin-ext files.",
-       "caught": "Headings fell back to sans-serif.",
-       "fix": "Pair the comment with the face that follows it and re-download (`eba8731`).",
-       "source": "eba8731"
-      },
-      {
-       "what": "The first validator was too strict for a site meant to update itself: one renamed augment stopped every update.",
-       "caught": "The scheduled run failed and the live site stayed a patch behind.",
-       "fix": "Two severities, plus an issue on failure (`f032eef`).",
-       "source": "f032eef"
-      },
-      {
-       "what": "The XP table was modelled per level you reach. It is per level you stand at, and it changed between patches 18.1 and 18.2.",
-       "caught": "While annotating two real games for Study Hall, as `docs/PLAN.md` records.",
-       "fix": "Constants corrected, consumers updated, and the needed XP stored per round (`6a72db7`).",
-       "source": "6a72db7"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "outcome",
-   "nav": "Outcome",
-   "label": "07",
-   "title": "Outcome and lessons",
-   "blocks": [
+      "id": "current",
+      "nav": "Live set",
+      "label": "04",
+      "title": "The whole set, always current",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "**All the information of the set** lives in one section: from **champions** to **traits, items and augments**, plus the Wisps (this set's special shop items) and the patch notes."
+          ],
+          "points": [
+            "**Who it is for:** anyone checking a detail mid-session.",
+            "**Decision it helps with:** what a unit does, what two components make, what changed this patch."
+          ]
+        },
+        {
+          "type": "chaptered",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/set/champions",
+          "video": "files/work/tft-lab/video/set-data.mp4",
+          "poster": "files/work/tft-lab/poster/set-data.webp",
+          "alt": "The champion roster filtered by cost and by name, then the item table with item cards on hover, then the list of every item.",
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Champion roster",
+              "text": "Every champion of the live set, with traits."
+            },
+            {
+              "t": 2.2,
+              "title": "Filter by cost",
+              "text": "Cost and trait filters narrow the roster."
+            },
+            {
+              "t": 14.1,
+              "title": "Item table",
+              "text": "Every combination of two components in one grid."
+            },
+            {
+              "t": 28.0,
+              "title": "All items",
+              "text": "Then every item with its stats and effect."
+            }
+          ],
+          "caption": "The Set section: the champion roster, then the item table."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/set/champions",
+              "media": {
+                "image": "files/work/tft-lab/img/champions.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The champion roster: a grid of champion cards with traits, cost filters and a trait menu."
+              },
+              "caption": "**Every champion** of the live set, filterable by cost and trait."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/set/items",
+              "media": {
+                "image": "files/work/tft-lab/img/items.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The item component matrix: ten components on each axis and the item each pair makes."
+              },
+              "caption": "**The item table**: two components, one item."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "It updates itself",
+          "paragraphs": [
+            "**Nobody types this data in.** Several times a day the site reads the **official game data** and **Riot's patch notes**, checks them, and publishes the update on its own."
+          ],
+          "points": [
+            "**New patch?** It appears on the site within hours, marked as new until you have seen it.",
+            "**Something I wrote by hand is now out of date?** The site still updates, and flags that page for me to review.",
+            "**Something looks broken?** Nothing is published, and I get a note instead."
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/set",
+              "media": {
+                "image": "files/work/tft-lab/img/set-overview.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The set overview: counts of champions, traits, items, augments and Wisps, then the set explained in one paragraph."
+              },
+              "caption": "**The set in plain words**, with live counts."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/set/patch-notes",
+              "media": {
+                "image": "files/work/tft-lab/img/patch-notes.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The patch notes page for patch 18.7 with highlights and larger changes."
+              },
+              "caption": "**Patch notes**, mirrored from Riot and marked new."
+            }
+          ]
+        }
+      ]
+    },
     {
-     "type": "prose",
-     "paragraphs": [
-      "**Outcome.** TFT Lab is live and keeps itself on the current patch. It has a learning path of 33 lessons, 162 scenarios, a team planner with a fight simulator, and a pipeline that has made 165 commits on its own.",
-      "**Split the content by how it rots.** Machine data can be refreshed on a schedule. Hand-written content has to be checked against it. Giving them different failure modes was the decision that kept the site alive.",
-      "**A gate needs two severities.** My first gate was strict and the site froze. A gate that blocks everything gets switched off; one that says what is wrong and keeps shipping gets used.",
-      "**Make the robot report.** The job opens an issue or a PR instead of failing quietly.",
-      "**Be honest about limits.** The simulator is an estimate. The tier list is curated by hand and needs a check each patch. Oracle has one milestone of ten done. Wisp gold costs are the one exception to the official-sources rule: Riot does not publish them, so the README documents that they come from a public lolchess table.",
-      "**Next.** The plan's next milestone is the Riot API path (M2), which is blocked on getting a Riot API product key."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "links",
-   "nav": "Links",
-   "label": "08",
-   "title": "Links and credits",
-   "blocks": [
+      "id": "plan",
+      "nav": "Plan",
+      "label": "05",
+      "title": "Plan: comps, the planner and the Lab",
+      "blocks": [
+        {
+          "type": "prose",
+          "title": "Comps with explanations",
+          "paragraphs": [
+            "The **tier list** orders the comps worth learning this patch. Each card opens into a **full guide**, not a list of champions."
+          ],
+          "points": [
+            "**Who it is for:** every player, every patch. It is the page people return to most.",
+            "**Decision it helps with:** what to play, and how to play it."
+          ]
+        },
+        {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/set/comps",
+          "media": {
+            "image": "files/work/tft-lab/img/comp-open.webp",
+            "w": 1440,
+            "h": 900,
+            "alt": "The Ashe Fast 9 comp opened: traits, positioning on a hex board, carries with best items, flexible units, extra units and best augments."
+          },
+          "hotspots": [
+            {
+              "x": 52,
+              "y": 28,
+              "title": "The idea in one line",
+              "text": "Why this comp is good **this patch**."
+            },
+            {
+              "x": 28,
+              "y": 55,
+              "title": "Positioning",
+              "text": "The default board, with a sentence on **why** each unit stands there."
+            },
+            {
+              "x": 20,
+              "y": 76,
+              "title": "Open in the team planner",
+              "text": "**One click** loads the board, items included, into the planner."
+            },
+            {
+              "x": 58,
+              "y": 46,
+              "title": "Carries and items",
+              "text": "**Best items** per carry, and which slot can change."
+            },
+            {
+              "x": 58,
+              "y": 88,
+              "title": "Augments",
+              "text": "The augments that fit, each with a **short reason**."
+            }
+          ],
+          "kicker": "One comp, opened",
+          "caption": "A comp guide. Below this view: **a plan for each stage** and how to play it."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "The tier list is **written by hand**, so it can fall behind the game. When a patch lands, the page **says which patch it was checked on**."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Team Planner and fight simulator",
+          "paragraphs": [
+            "You build **both sides** on the real board, with every champion, item and augment of the live set. Then the fight **runs 200 times**."
+          ],
+          "points": [
+            "**Who it is for:** players theorycrafting a board, or settling which items are better.",
+            "**Decision it helps with:** comparing two boards, two item sets or two positions."
+          ]
+        },
+        {
+          "type": "chaptered",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/lab/board",
+          "video": "files/work/tft-lab/video/planner-fight.mp4",
+          "poster": "files/work/tft-lab/poster/planner-fight.webp",
+          "alt": "The Team Planner: an enemy comp above and my comp below, one champion and two items added by dragging, then 200 simulated fights and the results.",
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Two boards, one fight",
+              "text": "My comp below, the enemy comp above, carries already holding items."
+            },
+            {
+              "t": 2.7,
+              "title": "Finish the enemy board",
+              "text": "Switch to the enemy side and drag in the last champion."
+            },
+            {
+              "t": 13.9,
+              "title": "Give the enemy carry its item",
+              "text": "Open Items and drop a Kraken's Fury on the enemy Aphelios."
+            },
+            {
+              "t": 25.5,
+              "title": "Finish my carry",
+              "text": "Back on my side, a Deathblade goes on Draven."
+            },
+            {
+              "t": 37.2,
+              "title": "Simulate the fight",
+              "text": "Run the fight 200 times. The page scrolls to the result."
+            },
+            {
+              "t": 42.3,
+              "title": "Read the result",
+              "text": "Win rate, survivors and damage per unit, for comparing boards."
+            }
+          ],
+          "caption": "Both comps were loaded from the tier list before recording; **the last enemy champion and two items** are added on camera."
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "Both boards, live",
+              "text": "**Drag** champions and items; the **trait tracker** updates as you place them."
+            },
+            {
+              "title": "A result you can read",
+              "text": "**Win rate**, survivors and **damage per unit** after 200 fights."
+            },
+            {
+              "title": "Honest about limits",
+              "text": "The page says it is an **estimate for comparing boards**, not a replay of the game, and explains why."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "The rest of the Lab",
+          "paragraphs": [
+            "**Small tools that answer a number fast**, so in game you think about the situation, not the maths."
+          ],
+          "points": [
+            "**Roll odds:** how likely you are to hit a 2-star or 3-star with the gold you have.",
+            "**Econ simulator:** two plans side by side for the next five rounds.",
+            "**Cheat sheet:** shop odds, interest, level timings and the item grid on **one printable page**."
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/lab/econ",
+              "media": {
+                "image": "files/work/tft-lab/img/econ.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The econ simulator: round, gold, level and streak inputs, and two five-round plans side by side."
+              },
+              "caption": "**Econ simulator**: save versus level, five rounds ahead."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/lab/cheatsheet",
+              "media": {
+                "image": "files/work/tft-lab/img/cheatsheet.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The printable cheat sheet: shop odds by level, pool sizes, interest and streak gold."
+              },
+              "caption": "**Cheat sheet**: prints in black and white."
+            }
+          ]
+        }
+      ]
+    },
     {
-     "type": "prose",
-     "paragraphs": [
-      "**Live:** [hugolacaci.github.io/tft-lab](https://hugolacaci.github.io/tft-lab/). **Code:** [github.com/HugoLacaci/tft-lab](https://github.com/HugoLacaci/tft-lab).",
-      "**Data and credits.** Set data from CommunityDragon and Riot's public patch notes. Statistics from the official Riot API. Icons are mirrored from CommunityDragon. Study Hall links to real games by streamers and pros, embedded from YouTube only after a click. Code written by Claude Code (Claude models) under my specs and review.",
-      "TFT Lab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
-     ]
+      "id": "learn",
+      "nav": "Learn",
+      "label": "06",
+      "title": "Learn: from first game to Master",
+      "blocks": [
+        {
+          "type": "prose",
+          "title": "Learning path",
+          "paragraphs": [
+            "**Five modules**, from Welcome to TFT up to Mastery. Each lesson teaches **one idea**, then drills it. Solve **70%** of its drills and the next lesson opens.",
+            "Ranked players can **place themselves by rank** and skip the basics. Nothing is a wall: a locked lesson can still be opened."
+          ],
+          "points": [
+            "**Who it is for:** anyone, including someone who has never played.",
+            "**Decision it helps with:** what to learn next."
+          ]
+        },
+        {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/trainer/path",
+          "media": {
+            "image": "files/work/tft-lab/img/trainer-path.webp",
+            "w": 1440,
+            "h": 900,
+            "alt": "The learning path: a rank picker, then the Welcome to TFT module with its first lessons."
+          },
+          "hotspots": [
+            {
+              "x": 30,
+              "y": 22,
+              "title": "One path",
+              "text": "**33 lessons** in five modules, **162 drills**."
+            },
+            {
+              "x": 35,
+              "y": 40,
+              "title": "Start at your rank",
+              "text": "Pick a rank to **open the path up to it**."
+            },
+            {
+              "x": 40,
+              "y": 55,
+              "title": "Modules",
+              "text": "The first one assumes **no vocabulary at all**."
+            },
+            {
+              "x": 30,
+              "y": 68,
+              "title": "Lessons",
+              "text": "What you will learn, the skill it trains, and **drills solved**."
+            }
+          ],
+          "caption": "The learning path, from **Welcome to TFT** to **Mastery**."
+        },
+        {
+          "type": "prose",
+          "title": "Guides",
+          "paragraphs": [
+            "**Eleven guides** on economy, levelling, rolling, items, augments, positioning, scouting and HP. They do not depend on the set, so they **stay true from patch to patch**.",
+            "Each one **ends with the drill that trains it** and a few habits to check next game."
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/guides",
+              "media": {
+                "image": "files/work/tft-lab/img/guides.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The guides index, grouped into Start here, Economy and tempo, and Board and items."
+              },
+              "caption": "Guides grouped by **the part of the game** they cover."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/guides/positioning",
+              "media": {
+                "image": "files/work/tft-lab/img/guide-positioning.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The positioning guide with a board diagram of the default layout."
+              },
+              "caption": "Guides use **the same hex board** as the drills."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Study Hall",
+          "paragraphs": [
+            "Real games from **pros and top streamers**, each turned into a **study guide**: what it teaches, what to watch each stage, and **questions to answer before the player does**.",
+            "Two games also have a **round-by-round timeline**: gold, level, board, shop and the decision taken."
+          ],
+          "points": [
+            "**Who it is for:** players who watch pro games but do not know what to look for.",
+            "**Decision it helps with:** spotting what a strong player did differently."
+          ]
+        },
+        {
+          "type": "chaptered",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/lab/study-hall",
+          "video": "files/work/tft-lab/video/study-hall.mp4",
+          "poster": "files/work/tft-lab/poster/study-hall.webp",
+          "alt": "Study Hall: the four-step study method, a ranked game broken down stage by stage, then its round-by-round timeline.",
+          "chapters": [
+            {
+              "t": 0,
+              "title": "How to study a game",
+              "text": "Four steps the Study Hall asks you to follow."
+            },
+            {
+              "t": 3.2,
+              "title": "A breakdown",
+              "text": "A real ranked game cut into stages, with questions to answer before the player does."
+            },
+            {
+              "t": 18.0,
+              "title": "The timeline",
+              "text": "Every round of the game as a state you can step through, with the evidence for each decision."
+            }
+          ],
+          "caption": "Study Hall, from the method to a game's timeline. **I hid the lobby row** with other players' names and blurred the video thumbnails."
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "1 · Pick one thing",
+              "text": "One game, **one lens**: level timings, items, the pivot or positioning."
+            },
+            {
+              "title": "2 · Pause at the decision",
+              "text": "Stop the video, **make the call yourself**, then watch."
+            },
+            {
+              "title": "3 · Write only the differences",
+              "text": "**Three notes** is a good game."
+            },
+            {
+              "title": "4 · Drill it the same day",
+              "text": "Each item links **the lesson that trains the habit**."
+            }
+          ],
+          "title": "The study method the page teaches"
+        }
+      ]
+    },
+    {
+      "id": "practise",
+      "nav": "Practise",
+      "label": "07",
+      "title": "Practise: decide, then see why",
+      "blocks": [
+        {
+          "type": "prose",
+          "title": "Board drills",
+          "paragraphs": [
+            "You get a situation on a **real hex board**, make the move and get scored. A **hint** nudges without giving it away; after you submit, **the answer is drawn on the board** with the principle behind it."
+          ],
+          "points": [
+            "**Who it is for:** anyone tired of repeating the same mistake.",
+            "**Decision it helps with:** the call itself, made on the board, not a quiz about it."
+          ]
+        },
+        {
+          "type": "chaptered",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/trainer",
+          "video": "files/work/tft-lab/video/demo-drill.mp4",
+          "poster": "files/work/tft-lab/poster/demo-drill.webp",
+          "alt": "A positioning drill: a hint, a wrong placement on purpose, and the drawn solution.",
+          "captions": {
+            "src": "files/work/tft-lab/video/demo-drill.en.vtt",
+            "lang": "en",
+            "label": "English"
+          },
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Open a drill",
+              "text": "A positioning drill: a 2-cost carry waits on the bench."
+            },
+            {
+              "t": 3.8,
+              "title": "Ask for a hint",
+              "text": "The hint nudges without giving the answer."
+            },
+            {
+              "t": 9.1,
+              "title": "Place the unit",
+              "text": "A wrong spot on purpose, to show the feedback."
+            },
+            {
+              "t": 15.7,
+              "title": "Submit",
+              "text": "Submit the answer."
+            },
+            {
+              "t": 21.1,
+              "title": "Solution drawn",
+              "text": "The right placement is drawn on the board, with the principle and a link to the guide."
+            }
+          ],
+          "caption": "A board drill with a hint and a drawn solution. **I placed the unit wrong on purpose.**"
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "Puzzles",
+              "text": "**One board, one best move**, like chess puzzles, in a ladder by rank."
+            },
+            {
+              "title": "Daily 10",
+              "text": "What is **due for review**, then your **weakest categories**."
+            },
+            {
+              "title": "Replay what you missed",
+              "text": "Every drill you got wrong; **it comes back** until it sticks."
+            },
+            {
+              "title": "Drills made for you",
+              "text": "**AI-written drills** for your weak spots, checked against the same rules."
+            }
+          ],
+          "title": "More ways to practise"
+        },
+        {
+          "type": "chaptered",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/tft-lab/trainer/puzzles",
+          "video": "files/work/tft-lab/video/puzzle.mp4",
+          "poster": "files/work/tft-lab/poster/puzzle.webp",
+          "alt": "A tactics puzzle: read the position, choose an answer, submit and read the explanation.",
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Read the position",
+              "text": "One board, one question, a few answers. The ladder starts at Iron to Silver."
+            },
+            {
+              "t": 4.2,
+              "title": "Choose an answer",
+              "text": "Pick the move you would make."
+            },
+            {
+              "t": 7.8,
+              "title": "Submit and review",
+              "text": "Right or wrong, the explanation and the principle behind the answer."
+            }
+          ],
+          "caption": "A puzzle from the **Iron to Silver** rung of the ladder."
+        },
+        {
+          "type": "prose",
+          "title": "Tracker and routine",
+          "paragraphs": [
+            "Practice only helps if you know **what** to practise."
+          ],
+          "points": [
+            "**Tracker:** pull your ranked games, or log one by hand with **the one mistake that cost it**. Your weakest category feeds the Daily 10.",
+            "**Routine:** what to check before you queue, **three to five games then stop**, and one round reviewed per game."
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/tracker",
+              "media": {
+                "image": "files/work/tft-lab/img/tracker.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The game tracker: pull games with a Riot ID, or log a placement, a comp and one tagged leak by hand."
+              },
+              "caption": "**Tracker**: everything stays in your browser."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/tft-lab/routine",
+              "media": {
+                "image": "files/work/tft-lab/img/routine.webp",
+                "w": 1440,
+                "h": 900,
+                "alt": "The study routine page: before you queue, three to five games then stop, and the review method."
+              },
+              "caption": "**Routine**: a fixed shape for each session."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "nav": "Decisions",
+      "label": "08",
+      "title": "Design decisions",
+      "grid": true,
+      "blocks": [
+        {
+          "type": "prose",
+          "title": "Doing, not reading",
+          "paragraphs": [
+            "The first thing I designed was **the drill**, not the data. Everything points back to it: a guide **ends in a drill**, a mistake in the Tracker becomes **tomorrow's Daily 10**."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Guidance without walls",
+          "paragraphs": [
+            "Gates keep beginners from drowning but **insult a Diamond player**. So lessons open in order, **rank placement skips ahead**, and nothing is truly locked."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Comps first",
+          "paragraphs": [
+            "Players come back for **one thing each patch: what to play**. So the comps moved to the **front of the home page** and the first slot of the menu, with the Trainer as the next step."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Honest about limits",
+          "paragraphs": [
+            "The simulator says it is **an estimate**. The tier list says **which patch** it was checked on. A study tool that **overstates its accuracy** teaches the wrong lesson."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "What I left out",
+          "paragraphs": [],
+          "points": [
+            "**Nothing live:** the site only helps **after** the game, never during it.",
+            "**No copied video:** Study Hall plays games from YouTube, only after a click.",
+            "**No meta statistics:** the community stats sites do it well, so I **link to them** and explain how to read them."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Free to run",
+          "paragraphs": [
+            "**No server, no database, no account.** Everything stays in your browser, which keeps the site free, and is why the AI drills ask for **your own key**."
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "phase": "Phase 1",
+              "title": "Foundations",
+              "text": "The look, **the live set pages**, the hex board and **the drill engine** with scoring and spaced review. First 50 drills, ten guides, the Lab tools, Routine and Tracker."
+            },
+            {
+              "phase": "Phase 2",
+              "title": "Team Planner and simulator",
+              "text": "Two boards, every champion and item, the fight simulated many times. **The site goes live and starts updating itself.**"
+            },
+            {
+              "phase": "Phase 3",
+              "title": "Comps first, puzzles, search",
+              "text": "Updates on **every patch**, **comps at the front**, the puzzle ladder, global search and a phone layout."
+            },
+            {
+              "phase": "Phase 4",
+              "title": "The learning path",
+              "text": "**Welcome to TFT to Mastery**, with hints, drawn solutions, replays and AI drills. Thirteen drill explanations rewritten after review."
+            },
+            {
+              "phase": "Phase 5",
+              "title": "Study Hall",
+              "text": "Real games **broken down by stage**, then round-by-round timelines and an editor for annotating new games."
+            },
+            {
+              "phase": "Ongoing",
+              "title": "Keeping up with the game",
+              "text": "A patch renamed things my comps used: **the site flagged it**, I fixed the comps, and updates carried on."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "nav": "AI direction",
+      "label": "09",
+      "title": "How I directed the AI",
+      "intro": "**Claude Code wrote the code.** I wrote the plan and the rules, reviewed what came back, and decided what shipped.",
+      "blocks": [
+        {
+          "type": "ai",
+          "title": "Rules first, then review",
+          "steps": [
+            {
+              "name": "Plan and policy",
+              "text": "A written plan with milestones, each with a 'done when' that can be checked, and a short policy of what the project would never do."
+            },
+            {
+              "name": "Checks that can say no",
+              "text": "Every drill, hand-written or AI-written, must pass the same rules before it is saved. The game data is checked before anything goes live."
+            },
+            {
+              "name": "Review",
+              "text": "I sent back what read badly: thirteen drill explanations were tightened after one review pass. When the automatic update finds a problem, it reports to me instead of guessing."
+            }
+          ],
+          "excerpts": [
+            {
+              "quote": "Post-game analysis only. Nothing reads the game live, tells the player what to do while playing, or injects input.",
+              "source": "Project policy",
+              "note": "The line I would not cross in a Riot game, written as a rule before any code."
+            }
+          ],
+          "mistakes": [
+            {
+              "what": "The first data check was so strict that one renamed item stopped every update.",
+              "caught": "After a patch, the live site stayed a patch behind.",
+              "fix": "Two levels: real errors stop the update; a mismatch in my hand-written pages publishes anyway and asks me to review."
+            },
+            {
+              "what": "The XP costs were modelled per level you reach. In the game they depend on the level you are at.",
+              "caught": "While annotating two real games for Study Hall, the numbers did not add up.",
+              "fix": "Corrected the table everywhere it is used."
+            },
+            {
+              "what": "The headings lost their font and fell back to a plain one.",
+              "caught": "Headings showed in a plain fallback font on the live site.",
+              "fix": "The wrong font files had been downloaded; replaced with the right ones."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outcome",
+      "nav": "Outcome",
+      "label": "10",
+      "title": "Outcome and lessons",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "TFT Lab is **live** and has **followed every patch since launch**, covering the whole climb from first game to Master."
+          ]
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "title": "Design the loop, not the pages",
+              "text": "A guide **ends in a drill**, a comp **opens in the planner**, a mistake becomes **tomorrow's practice**."
+            },
+            {
+              "title": "Split content by how it goes stale",
+              "text": "Game data **refreshes itself**; hand-written advice must **say when it was checked**."
+            },
+            {
+              "title": "A check that blocks everything gets ignored",
+              "text": "A good one **says what is wrong** and lets the rest through."
+            },
+            {
+              "title": "Next",
+              "text": "An assistant that reads a finished game and **points at the decisions that cost placements**. Only its first step exists: the round-by-round format the Study Hall timelines use."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "nav": "Links",
+      "label": "11",
+      "title": "Links and credits",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "**Live:** [hugolacaci.github.io/tft-lab](https://hugolacaci.github.io/tft-lab/).",
+            "**Data and credits.** Set data from CommunityDragon and Riot's public patch notes. Icons mirrored from CommunityDragon. Study Hall links to real games by pros and streamers, embedded from YouTube only after a click. Code written by Claude Code under my specs and review.",
+            "TFT Lab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
+          ]
+        },
+        {
+          "type": "demo",
+          "src": "https://hugolacaci.github.io/tft-lab/",
+          "title": "TFT Lab, live",
+          "poster": "files/work/tft-lab/img/home.webp",
+          "note": "Loads the live site inside this frame.",
+          "aspect": "16 / 10"
+        }
+      ]
     }
-   ]
+  ],
+  "next": "soul-esmeralda",
+  "more": {
+    "minutes": 9
   }
- ],
- "next": "soul-esmeralda"
 }

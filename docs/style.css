@@ -1552,3 +1552,42 @@ table.xl td.xl-dv{ padding: 0; background: #FFF7CC; }
 @media (max-width: 760px){
   #projects .work-grid{ grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- home: what I bring ---------- */
+.hero-bio strong{ color: var(--ivory); font-weight: 700; }
+.strengths-band{ padding-top: var(--s7); }
+.strengths{
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.strength{
+  display: flex; flex-direction: column; gap: 8px;
+  padding: var(--s5);
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  border-top: 3px solid var(--flare);
+}
+.strength:nth-child(2n){ border-top-color: var(--volt); }
+.strength-k{ font: 700 13px/1 'JetBrains Mono', ui-monospace, monospace; color: var(--flare); letter-spacing: .08em; }
+.strength-title{ font: 800 21px/1.15 var(--display); color: var(--ivory); }
+.strength-text{ color: var(--haze); font-size: 15px; line-height: 1.5; flex: 1; }
+.strength-text strong{ color: var(--ivory); }
+.strength-proof{ margin-top: 6px; color: var(--ivory); font-weight: 700; font-size: 14px; text-decoration: none; border-bottom: 1px solid var(--flare); align-self: flex-start; }
+.strength-proof:hover{ color: var(--flare); }
+
+/* ---------- hero: two columns with "What I bring" ---------- */
+.hero-bio{ margin: var(--s7) 0 var(--s7); }
+.hero-bring{ margin-top: var(--s8); }
+.hero-bring h2{ font: 800 clamp(24px, 2.4vw, 30px)/1.1 var(--display); color: var(--ivory); margin: 0 0 var(--s6); }
+.bring-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
+.bring-list li{ padding-left: var(--s5); border-left: 3px solid var(--flare); }
+.bring-list li:nth-child(2n){ border-left-color: var(--volt); }
+.bring-title{ display: block; font: 800 clamp(19px, 1.7vw, 23px)/1.15 var(--display); color: var(--ivory); margin-bottom: 6px; }
+.bring-text{ display: block; color: var(--haze); font-size: 16px; line-height: 1.55; max-width: 42ch; }
+@media (min-width: 1040px){
+  .hero-grid{ display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr); gap: clamp(32px, 4vw, 72px); align-items: center; }
+  .hero-grid .hero-name{ font-size: clamp(64px, 8.6vw, 150px); }
+  .hero-bring{ margin-top: 0; }
+}

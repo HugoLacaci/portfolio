@@ -23,127 +23,91 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   }
 
-  /* ---------- annotated media ---------- */
+  /* ---------- annotated media ----------
+     The explanations are always visible next to the image. Pointing at a
+     point (hover, focus or tap) lights up its marker, and pointing at a
+     marker lights up its point, so the link between them is obvious. */
   function annotated(fig) {
-    var stage = fig.querySelector('.cs-annot-stage');
-    var pins = all('.cs-pin', fig);
-    if (!stage || !pins.length) return;
-    var notes = pins.map(function (p) { return document.getElementById(p.getAttribute('aria-controls')); });
-    var compactMq = window.matchMedia('(max-width: 719px)');
-    var open = -1;
-    var roving = 0;
-
-    fig.classList.add('is-enhanced');
-    pins.forEach(function (p, i) { p.style.setProperty('--i', i); });
-
-    function setRoving(i) {
-      roving = i;
-      pins.forEach(function (p, k) { p.setAttribute('tabindex', k === i ? '0' : '-1'); });
+    var marks = all('.cs-mark', fig);
+    var items = all('.cs-callout', fig);
+    if (!items.length) return;
+    function set(i) {
+      fig.classList.toggle('has-active', !!i);
+      marks.forEach(function (m) { m.classList.toggle('is-on', m.getAttribute('data-i') === i); });
+      items.forEach(function (n) { n.classList.toggle('is-on', n.getAttribute('data-i') === i); });
     }
-
-    function place(i) {
-      var note = notes[i];
-      if (!note) return;
-      var s = stage.getBoundingClientRect();
-      var r = pins[i].getBoundingClientRect();
-      var w = Math.min(320, s.width - 24);
-      var px = r.left + r.width / 2 - s.left;
-      var py = r.top + r.height / 2 - s.top;
-      var x = px + 26;
-      if (x + w > s.width - 8) x = px - 26 - w;
-      x = Math.max(8, Math.min(x, s.width - w - 8));
-      note.style.setProperty('--nw', w + 'px');
-      note.style.setProperty('--nx', x + 'px');
-      note.style.setProperty('--ny', '0px');
-      // Measure once visible, then keep it inside the stage vertically.
-      var h = note.offsetHeight || 120;
-      var y = Math.max(8, Math.min(py - 28, s.height - h - 8));
-      note.style.setProperty('--ny', y + 'px');
-    }
-
-    function close(returnFocus) {
-      if (open < 0) return;
-      var i = open;
-      open = -1;
-      pins[i].setAttribute('aria-expanded', 'false');
-      if (notes[i]) notes[i].classList.remove('is-open');
-      if (returnFocus) pins[i].focus();
-    }
-
-    function show(i) {
-      if (open === i) return;
-      close(false);
-      open = i;
-      pins[i].setAttribute('aria-expanded', 'true');
-      if (notes[i]) {
-        notes[i].classList.add('is-open');
-        place(i);
-      }
-    }
-
-    function compact() { return compactMq.matches; }
-
-    function layout() {
-      var c = compact();
-      fig.classList.toggle('is-compact', c);
-      pins.forEach(function (p) {
-        if (c) {
-          p.setAttribute('tabindex', '-1');
-          p.setAttribute('aria-hidden', 'true');
-        } else {
-          p.removeAttribute('aria-hidden');
+    items.forEach(function (n) {
+      var i = n.getAttribute('data-i');
+      n.addEventListener('mouseenter', function () { set(i); });
+      n.addEventListener('mouseleave', function () { set(null); });
+      n.addEventListener('click', function () { set(n.classList.contains('is-on') ? null : i); });
+    });
+    marks.forEach(function (m) {
+      var i = m.getAttribute('data-i');
+      m.addEventListener('mouseenter', function () { set(i); });
+      m.addEventListener('mouseleave', function () { set(null); });
+      m.addEventListener('click', function () {
+        set(i);
+        var n = items[+i - 1];
+        // On narrow screens the list sits under the image: bring the point into view.
+        if (n && n.getBoundingClientRect().top > window.innerHeight) {
+          n.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
         }
       });
-      if (c) {
-        close(false);
-        notes.forEach(function (n) { if (n) n.removeAttribute('hidden'); });
-      } else {
-        setRoving(roving);
-        if (open >= 0) place(open);
+    });
+  }
+
+  /* ---------- summary first, full case study on demand ---------- */
+  function more(box) {
+    var bar = document.querySelector('[data-more-bar]');
+    var btn = bar && bar.querySelector('[data-more-toggle]');
+    var back = box.querySelector('[data-more-collapse]');
+    if (!btn) return;
+    var label = btn.querySelector('.cs-more-label');
+    var openText = label ? label.textContent : '';
+    var secnav = document.querySelector('[data-secnav]');
+    function setOpen(open, scroll) {
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? 'Hide the full case study' : openText;
+      if (back) back.hidden = !open;
+      document.documentElement.classList.toggle('cs-story-open', open);
+      if (open) {
+        // Lazy pieces inside (reveal, counters, videos) wake up on scroll/resize.
+        window.dispatchEvent(new Event('resize'));
+        window.dispatchEvent(new Event('scroll'));
+        all('[data-reveal]', box).forEach(function (el) { el.classList.add('is-in'); });
+        if (scroll) box.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
       }
     }
-
-    pins.forEach(function (p, i) {
-      p.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setRoving(i);
-        if (open === i) close(false); else show(i);
-      });
-      p.addEventListener('keydown', function (e) {
-        var k = e.key, to = null;
-        if (k === 'ArrowRight' || k === 'ArrowDown') to = (i + 1) % pins.length;
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') to = (i - 1 + pins.length) % pins.length;
-        else if (k === 'Home') to = 0;
-        else if (k === 'End') to = pins.length - 1;
-        else if (k === 'Escape' && open >= 0) { e.preventDefault(); close(true); return; }
-        if (to === null) return;
-        e.preventDefault();
-        setRoving(to);
-        pins[to].focus();
-        // Follow focus: if a note was open, the neighbour's opens instead.
-        if (open >= 0) show(to);
-      });
+    bar.hidden = false;
+    setOpen(false);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      setOpen(open, open);
+      if (!open) bar.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
     });
-
-    notes.forEach(function (n, i) {
-      if (!n) return;
-      var x = n.querySelector('.cs-note-close');
-      if (x) x.addEventListener('click', function () { close(true); });
-      n.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { e.preventDefault(); close(true); }
-      });
-      n.addEventListener('click', function (e) { e.stopPropagation(); });
+    if (back) back.addEventListener('click', function () {
+      setOpen(false);
+      bar.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
+      btn.focus({ preventScroll: true });
     });
-
-    document.addEventListener('click', function () { if (!compact()) close(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && open >= 0 && fig.contains(document.activeElement)) close(true);
-    });
-    if (compactMq.addEventListener) compactMq.addEventListener('change', layout);
-    else compactMq.addListener(layout);
-    window.addEventListener('resize', function () { if (open >= 0 && !compact()) place(open); });
-
-    layout();
+    // A link to a section inside (the rail, the section bar, a shared URL) opens it first.
+    function openFor(hash) {
+      if (!hash || hash.length < 2) return false;
+      var t = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (t && box.contains(t) && box.hidden) { setOpen(true); return t; }
+      return false;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var t = openFor(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); history.replaceState(null, '', a.getAttribute('href')); }
+    }, true);
+    var t0 = openFor(location.hash);
+    if (t0) setTimeout(function () { t0.scrollIntoView(); }, 0);
+    window.addEventListener('hashchange', function () { var t = openFor(location.hash); if (t) t.scrollIntoView(); });
   }
 
   /* ---------- before / after ---------- */
@@ -260,6 +224,7 @@
     all('[data-annotated]').forEach(annotated);
     all('[data-before-after]').forEach(beforeAfter);
     all('[data-demo]').forEach(demo);
+    all('[data-more]').forEach(more);
     all('[data-secnav]').forEach(secnav);
     loadVideoLayer();
   }

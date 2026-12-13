@@ -1,19 +1,14 @@
 {
   "slug": "xueban",
   "title": "Xuébàn (学伴)",
-  "description": "A local-first web app for learning Chinese, Japanese and Korean, built around the notes I take in my own Chinese classes. Design and AI direction case study.",
+  "description": "A full study app for Mandarin built around my own Chinese classes: class notes, an error notebook, a tutor that answers questions, a dictionary with handwriting, videos with interactive subtitles and a course. Product design and AI direction case study.",
   "hero": {
     "nav": "Overview",
-    "eyebrow": "Case study · Learning app · 2026",
+    "eyebrow": "Product & UX design · Learning app built around my classes",
     "title": "Xuébàn 学伴",
-    "one_liner": "A free, local-first web app for learning Mandarin from zero to HSK 3, with Japanese and Korean beside it. It has a course, exercises with explained corrections, flashcards, a dictionary, readings, videos, and a notebook for my own class notes.",
-    "role": "Design, technical direction and AI direction. Code written by Claude Code under my specs and review.",
-    "dates": {
-      "start": "Oct 2026",
-      "start_iso": "2026-10-28",
-      "end": "Nov 2026",
-      "end_iso": "2026-11-16"
-    },
+    "one_liner": "A full study app for Mandarin **built around my own classes**: each lesson becomes notes, vocabulary and exercises, next to a tutor, a dictionary and a course.",
+    "role": "Product design, UX and AI direction. Code written by Claude Code under my specs and review.",
+    "dates": "2026",
     "facts": [
       [
         "Status",
@@ -29,24 +24,16 @@
       ]
     ],
     "stack": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Dexie (IndexedDB)",
-      "ts-fsrs",
-      "Tiptap",
-      "Vitest",
-      "Playwright",
-      "GitHub Pages"
+      "Product design",
+      "UX",
+      "Learning design",
+      "Visual design",
+      "Web app"
     ],
     "links": [
       {
         "kind": "live",
         "href": "https://hugolacaci.github.io/xueban/"
-      },
-      {
-        "kind": "code",
-        "href": "https://github.com/HugoLacaci/xueban"
       }
     ],
     "media": {
@@ -58,138 +45,543 @@
       "caption": "The front door: one card per language. Each language keeps its own progress, reviews and decks."
     }
   },
+  "pitch": {
+    "headline": "A full study app, **built around my own classes**.",
+    "paragraphs": [
+      "I study Chinese at a language school. My notes were on paper, my words in Anki, my exercises in a course app, and **none of them knew about the others**.",
+      "So I designed Xuébàn. **Each class becomes a page of notes**, with its vocabulary, its grammar and the exercises the teacher corrected. Around it sit a **tutor that answers my questions**, a dictionary, videos, readings and a full course.",
+      "I use it every day. It is **free, needs no account**, and my class material **never leaves my computer**."
+    ],
+    "media": {
+      "frame": "browser",
+      "url": "localhost · xueban/apuntes/clases",
+      "video": "files/work/xueban/video/xueban-class-import.mp4",
+      "poster": "files/work/xueban/poster/xueban-class-import.webp",
+      "alt": "Importing one of my classes: the app lists the class packages on my computer, shows a preview of new words, structures and corrected exercises, imports it and opens it as a note.",
+      "caption": "A real class of mine turning into notes: preview, import, and the finished class page. Recorded on my own computer; the teacher's name is blurred."
+    },
+    "strengths": [
+      {
+        "title": "Built around my classes",
+        "text": "Every lesson becomes **a page I can study**: summary, vocabulary, grammar and the teacher's corrected exercises."
+      },
+      {
+        "title": "A tutor that answers",
+        "text": "I ask a doubt in Spanish and get **a short answer at my level**, with examples and a question back."
+      },
+      {
+        "title": "Corrections that explain",
+        "text": "Every wrong answer says **what is missing and why**, and can go straight into my error notebook."
+      },
+      {
+        "title": "One place for everything",
+        "text": "Dictionary with handwriting, **videos with clickable subtitles**, readings, flashcards and a course, all linked."
+      }
+    ]
+  },
   "sections": [
     {
-      "id": "summary",
-      "nav": "In short",
-      "label": "01",
-      "title": "In short",
-      "intro": "What it is, who it is for and what I did.",
+      "id": "challenge",
+      "nav": "The challenge",
+      "label": "02",
+      "title": "The challenge",
+      "intro": "A study app is easy to start and **hard to keep using**.",
       "blocks": [
         {
           "type": "prose",
           "paragraphs": [
-            "**What it is.** Xuébàn is a web app for learning Mandarin (HSK 1 to 3), extended to Japanese (JLPT N5) and Korean (TOPIK I). It has a 232-lesson course, 20 exercise types with explained corrections, spaced-repetition flashcards that sync with Anki, an offline dictionary, graded readings and videos with interactive subtitles.",
-            "**Who it is for.** Spanish speakers who study in a language school and want one place for everything. I am that person: I study Chinese in classes and the app started as my own tool.",
-            "**The problem.** My class notes lived on paper, my vocabulary in Anki and my exercises in a course app. None of them knew about the others. I wanted a notebook that turns what I write in class into questions, flashcards and corrected exercises.",
-            "**My role.** Design, technical direction and AI direction. I wrote the specs and prompts, reviewed the screenshots and the diffs, and decided what stayed. Claude Code wrote the code.",
-            "**Status.** Live on GitHub Pages and in daily use. The videos for this page are pending, so every video slot shows a still."
+            "Most language apps teach **their own course**. A class gives me something else: a teacher explains a particle, corrects my sentence, sets homework.",
+            "That class material is **what I most need to review**, and no app held it. So the brief had two halves: a complete study app I would open every day, and **my classes at its centre**."
+          ]
+        },
+        {
+          "type": "points",
+          "title": "Three rules from day one",
+          "items": [
+            {
+              "big": "0 €",
+              "title": "Free",
+              "text": "No subscriptions and no paid services. I would not pay for it myself."
+            },
+            {
+              "big": "1",
+              "title": "One computer",
+              "text": "Class material includes **other people's voices**, so it never leaves my machine."
+            },
+            {
+              "big": "3",
+              "title": "Three languages",
+              "text": "Japanese and Korean had to fit later **without a redesign**."
+            }
           ]
         },
         {
           "type": "stats",
           "items": [
             {
+              "value": "23",
+              "label": "of my classes turned into class packages",
+              "source": "My local class folder"
+            },
+            {
               "value": "232",
-              "label": "lessons in 44 units",
-              "source": "`docs/COBERTURA.md:3` (generated, 2026-11-04)"
+              "label": "course lessons in 44 units",
+              "source": "Course coverage report"
             },
             {
-              "value": "3",
-              "label": "languages, parity checked by a test",
-              "source": "`docs/PARITY.md`, generated by `tests/unit/parity.test.ts`"
+              "value": "57",
+              "label": "hand-written tutor role-plays",
+              "source": "Role-play content in the app"
             },
             {
-              "value": "45",
-              "label": "exercise banks, 3,486 items (unreviewed)",
-              "source": "`README.md`, section Practicar; all marked `reviewed: false`"
-            },
-            {
-              "value": "8",
-              "label": "prompts I wrote",
-              "source": "files `PROMPT_CLAUDE_CODE_*.md` in my project folder"
-            },
-            {
-              "value": "12",
-              "label": "documents in docs/ (2 generated)",
-              "source": "`docs/` listing in the repo"
-            },
-            {
-              "value": "28",
-              "label": "commits over 8 active days",
-              "source": "`git rev-list --count HEAD` and `git log`, 2026-11-27"
+              "value": "33",
+              "label": "graded readings",
+              "source": "Reading list in the app"
             }
           ]
         }
       ]
     },
     {
-      "id": "challenge",
-      "nav": "The challenge",
-      "label": "02",
-      "title": "The challenge",
-      "intro": "A study app is easy to start and hard to keep using.",
+      "id": "classes",
+      "nav": "My classes",
+      "label": "03",
+      "title": "My classes, as study material",
+      "intro": "The heart of the app. **One page per class**, built from the recording and reviewed by me before it goes in.",
       "blocks": [
         {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "localhost · xueban/apuntes/clases",
+          "kicker": "What a class page holds",
+          "media": {
+            "image": "files/work/xueban/img/clase-note.webp",
+            "w": 1600,
+            "h": 1000,
+            "alt": "One of my classes as a note: date and length, a summary of the three parts of the lesson, and a column of key questions on the right."
+          },
+          "hotspots": [
+            {
+              "x": 52,
+              "y": 21,
+              "title": "The class, by topic",
+              "text": "The title says **what was taught**, not the date. I search classes by content: «in which class did he explain 了?»"
+            },
+            {
+              "x": 48,
+              "y": 58,
+              "title": "A readable summary",
+              "text": "What happened, in order: **homework correction, new grammar, new words**."
+            },
+            {
+              "x": 82,
+              "y": 50,
+              "title": "Key questions",
+              "text": "Cornell-style questions with **the answer hidden**. They come back for spaced review."
+            }
+          ],
+          "caption": "One of my real classes (lesson of 11 Nov). The teacher's name is blurred."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "localhost · xueban/apuntes/clases",
+              "media": {
+                "image": "files/work/xueban/img/clases-list.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "Mis clases: a timeline of classes, each card with its topic, a short summary and chips for words, exercises and structures."
+              },
+              "caption": "**My classes**: a timeline. Each card shows words, exercises and how much I have practised."
+            },
+            {
+              "frame": "browser",
+              "url": "localhost · xueban/apuntes/clases",
+              "media": {
+                "image": "files/work/xueban/img/clase-vocab.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "The vocabulary of one class: 71 words in two columns with pinyin, meaning, a class example and a timestamp."
+              },
+              "caption": "**71 words from one class**, each with the example used in class and the minute it came up."
+            },
+            {
+              "frame": "browser",
+              "url": "localhost · xueban/apuntes/clases/ponte-al-dia",
+              "media": {
+                "image": "files/work/xueban/img/ponte-al-dia.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "Catch-up page: my last three classes as a list of topics, with links to the full note and to practise with corrections."
+              },
+              "caption": "**Catch up**: the last 2, 3 or 5 classes in one page. Made for the day before a class."
+            },
+            {
+              "frame": "browser",
+              "url": "localhost · xueban/apuntes/clases/ponte-al-dia",
+              "media": {
+                "image": "files/work/xueban/img/ponte-ejercicios.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "Catch-up exercises: «What does it mean?» with a Chinese word and four options taken from the same classes."
+              },
+              "caption": "The same classes **as exercises**. The wrong options come from those classes too."
+            }
+          ]
+        },
+        {
           "type": "prose",
-          "paragraphs": [
-            "Most language apps teach their own course. A class gives me something else: a teacher explains a particle, corrects my sentence, sets homework. That material is the part I most need to review and the part no app holds.",
-            "So the brief had two halves. First, a complete study app that I would open every day: course, practice, review, reading. Second, a notebook inside it that takes what happens in class and feeds the same review system.",
-            "Three constraints shaped everything. It had to be free, because I would not pay for it. It had to keep my data in my browser, because class notes and recordings include other people. And it had to hold up as I added Japanese and Korean, so the architecture could not assume Chinese."
+          "title": "Design decisions",
+          "points": [
+            "**I review before it enters.** The import shows every word, structure and exercise with a checkbox. Doubtful items are flagged, never added silently.",
+            "**Organised by topic, not by date.** That is how I remember a class: «the one about adjectives».",
+            "**Privacy as a hard line.** The recordings include my classmates and the teacher. They are processed on my computer and the public site has no way to show them."
           ]
         }
       ]
     },
     {
-      "id": "process",
-      "nav": "Creative process",
-      "label": "03",
-      "title": "From a prompt to a product",
-      "intro": "I did not write one spec. I wrote eight prompts over three weeks, each one aimed at something I had just seen in the app.",
+      "id": "notebook",
+      "nav": "My notebook",
+      "label": "04",
+      "title": "My notebook, in real use",
+      "intro": "My own exercises and mistakes from class, **not demo data**. The interface is in Spanish because it is built for Spanish speakers.",
       "blocks": [
         {
-          "type": "prose",
-          "paragraphs": [
-            "**1. The app.** The first prompt describes the whole product in pedagogical terms: spaced repetition, retrieval practice, tones from day one, short lessons, explained feedback. Then it splits the build into seven phases, each checked in the browser before the next.",
-            "**2. The look.** A second prompt redesigns it as a contemporary calligraphy studio: rice paper, ink, one red seal. It asks for a design system and a live style guide first, then screens in a fixed order, with a self-score on every screenshot. Anything under 9 gets redone.",
-            "**3. More languages.** The third prompt turns it into a three-language platform under one rule: full parity. The rule is checked by a test, not by me reading the code.",
-            "**4. A better front door.** I looked at the language chooser and thought it was small and flat. The fourth prompt describes the problem with numbers (a 768 px strip on a 1440 px screen) and asks for a bigger, illustrated page.",
-            "**5. Notes, syllabus, classes.** The last four prompts are about my own use. Notes and a tutor first, then a new syllabus whose notes grow with the course, then a way to turn recorded classes into notes. What I decided matters too: the recordings are processed on my machine and are never published."
+          "type": "frame",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/xueban",
+          "media": {
+            "video": "files/work/xueban/video/xueban-notebook-correction.mp4",
+            "poster": "files/work/xueban/poster/xueban-notebook-correction.webp",
+            "alt": "Typing a translation from my class workbook, pressing Corregir and reading the explained correction."
+          },
+          "caption": "A sentence from my class workbook, **corrected against my teacher's solution**: the missing 的 is marked, with pinyin, audio and the reason."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/xueban",
+              "media": {
+                "image": "files/work/xueban/img/cuaderno-errores.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "The error notebook, filled automatically from workbook exercises: what I wrote, the correction with pinyin, the reason and filters by error type."
+              },
+              "caption": "The **error notebook fills itself**: what I wrote, the fix, the reason, and how often I repeat it."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/xueban",
+              "media": {
+                "video": "files/work/xueban/video/xueban-note-to-review.mp4",
+                "poster": "files/work/xueban/poster/xueban-note-to-review.webp",
+                "alt": "Writing a note about a mistake (公诉 vs 公司), turning it into cards, then revealing a review card."
+              },
+              "caption": "**From a note to review**: I write about a mistake, turn it into cards in one click, and it comes back later."
+            }
           ]
         },
         {
-          "type": "timeline",
+          "type": "frames",
           "items": [
             {
-              "date": "2026-10-28",
-              "title": "Scaffold, full app, redesign and first deploy",
-              "text": "The first day goes from an empty Next.js project to the app, the redesign and GitHub Pages.",
-              "source": "`7828335`, `a56953e`, `760eebd`"
+              "frame": "none",
+              "media": {
+                "image": "files/work/xueban/img/mobile-cuaderno-errores.webp",
+                "w": 780,
+                "h": 1688,
+                "alt": "The error notebook on a phone, with pinyin above the corrected sentence and the reason."
+              },
+              "caption": "On the phone, **between classes**."
             },
             {
-              "date": "2026-10-29",
-              "title": "Three languages and the new front door",
-              "text": "Chinese, Japanese and Korean share one core, with a parity test.",
-              "source": "`3e12985`, `43befc0`"
+              "frame": "none",
+              "media": {
+                "image": "files/work/xueban/img/mobile-apunte-bu-mei.webp",
+                "w": 780,
+                "h": 1688,
+                "alt": "Grammar note 不 vs 没 on a phone: pinyin, audio, a short rule, a comparison table and review questions."
+              },
+              "caption": "A grammar note, **不 vs 没**: a rule, a table and review questions."
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "frame": "browser",
+          "url": "localhost · xueban/apuntes/vivos",
+          "media": {
+            "image": "files/work/xueban/img/living-notes.webp",
+            "w": 1600,
+            "h": 1000,
+            "alt": "Living notes: one card per grammar topic (pronouns, sentence skeleton, questions, negation, adjectives…) with a progress bar and the unit where it grows next."
+          },
+          "caption": "**Living notes**: one note per topic that grows as the course reaches it. What my classes add is kept apart and never overwritten."
+        }
+      ]
+    },
+    {
+      "id": "tutor",
+      "nav": "Tutor",
+      "label": "05",
+      "title": "Tutor 老师: ask anything",
+      "intro": "A tutor that **answers my doubts at my level**, and role-plays that work with no AI at all.",
+      "blocks": [
+        {
+          "type": "frame",
+          "frame": "browser",
+          "url": "localhost · xueban/tutor",
+          "media": {
+            "video": "files/work/xueban/video/xueban-tutor.mp4",
+            "poster": "files/work/xueban/poster/xueban-tutor.webp",
+            "alt": "Asking the tutor «What is the difference between 会 and 能?» and reading its answer with examples and pinyin."
+          },
+          "caption": "A real question, a real answer. The model runs **on my own computer**, so it is free and private. The answer is shown as the tutor wrote it, untouched."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "localhost · xueban/tutor",
+              "media": {
+                "image": "files/work/xueban/img/tutor-answer.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "The tutor's answer about 会 and 能: two meanings with examples, pinyin over every character, and a question back to me."
+              },
+              "caption": "It explains, gives **an example for each case**, then **asks me a question back**."
             },
             {
-              "date": "2026-11-04",
-              "title": "Notes, exercise notebook and tutor",
-              "text": "Living notes, the exercise notebook, a Chinese tutor and a character-origin viewer. The tutor runs in the browser or with a local model.",
-              "source": "`7a33762`, `a211b6e`"
+              "frame": "browser",
+              "url": "localhost · xueban/tutor",
+              "media": {
+                "image": "files/work/xueban/img/tutor-roleplays.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "Hand-written role-plays: cards like «Meet a friend on campus», «How old are you?», «A photo of your family», each with goals, HSK level and unit."
+              },
+              "caption": "**Hand-written role-plays**: the app plays the waiter or the taxi driver. They work with no AI at all."
+            }
+          ]
+        },
+        {
+          "type": "points",
+          "items": [
+            {
+              "big": "8",
+              "title": "Modes",
+              "text": "Role-plays, corrector, AI scenarios, free chat, explainer, exercise generator, study planner and voice."
             },
             {
-              "date": "2026-11-05",
-              "title": "Syllabus v2 and Study Hall",
-              "text": "Course rebuilt from zero to HSK 3. Videos with interactive subtitles.",
-              "source": "`c96c58c`, `ca24b87`"
+              "title": "Grounded in my notes",
+              "text": "The explainer **leans on my notes and the app's grammar** and says what it used."
             },
             {
-              "date": "2026-11-09",
-              "title": "Recorded classes become class packages",
-              "text": "Local transcription and an import page. A privacy test goes in with it.",
-              "source": "`6bfd2d2`, `41c4cd5`"
+              "title": "Nothing saved without me",
+              "text": "Every card, note or error the tutor suggests **asks before it is saved**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dictionary",
+      "nav": "Dictionary",
+      "label": "06",
+      "title": "Dictionary and characters",
+      "intro": "Look a word up **however you have it**: hanzi, pinyin, Spanish, a radical, or by drawing it.",
+      "blocks": [
+        {
+          "type": "frame",
+          "frame": "browser",
+          "url": "localhost · xueban/diccionario",
+          "media": {
+            "video": "files/work/xueban/video/xueban-dictionary.mp4",
+            "poster": "files/work/xueban/poster/xueban-dictionary.webp",
+            "alt": "Typing xuexi without tones, opening 学习, then drawing 好 stroke by stroke and picking it from the suggestions."
+          },
+          "caption": "Typing pinyin **without tones**, then **drawing a character** I cannot type. The strokes were drawn by the recording script."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "localhost · xueban/diccionario",
+              "media": {
+                "image": "files/work/xueban/img/dictionary-entry.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "Dictionary entry for 学习: HSK level, frequency, «in your deck» tag, my own example sentence and more examples with audio."
+              },
+              "caption": "An entry knows **if the word is in my deck** and shows **my own example** first."
             },
             {
-              "date": "2026-11-15",
-              "title": "Catch-up page for recent classes",
-              "text": "A page that rebuilds the last imported classes as exercises.",
-              "source": "`572f0dd`"
+              "frame": "browser",
+              "url": "localhost · xueban/caracteres",
+              "media": {
+                "image": "files/work/xueban/img/chars-origin.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "The character 马 (horse) with its evolution strip: drawing, oracle bone, bronze, seal, clerical and regular script."
+              },
+              "caption": "**Where a character comes from**: 马 from a drawing of a horse to today's form."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "points": [
+            "**Handwriting for the moment you are lost**: a sign in the street, a word on the whiteboard.",
+            "**Origin as a memory hook**: seeing the horse in 马 makes it stick. Old forms only come from openly licensed sources, credited under each strip."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "nav": "Listening",
+      "label": "07",
+      "title": "Videos, Study Hall and readings",
+      "intro": "Real Chinese, made **readable**: every line clickable, every word one tap away.",
+      "blocks": [
+        {
+          "type": "frame",
+          "frame": "browser",
+          "url": "localhost · xueban/videos",
+          "media": {
+            "video": "files/work/xueban/video/xueban-subtitles.mp4",
+            "poster": "files/work/xueban/poster/xueban-subtitles.webp",
+            "alt": "A YouTube video with interactive subtitles: pinyin above each word, a Spanish line below, and a clickable transcript that jumps to each line."
+          },
+          "caption": "**Interactive subtitles**: jump to any line, see pinyin and translation, tap a word to look it up. Muted for the recording."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "localhost · xueban/study-hall",
+              "media": {
+                "image": "files/work/xueban/img/study-hall.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "Study Hall: a bamboo illustration, and short articles on tones, pinyin traps, radicals, classifiers and word order, plus tabs for resources, YouTube, songs and a pomodoro timer."
+              },
+              "caption": "**Study Hall**: short articles on how to learn, checked resources, any YouTube video with subtitles, and an incense-stick timer."
             },
             {
-              "date": "2026-11-16",
-              "title": "Latest commit: photo of a notebook page, printable sheets",
-              "source": "`c0d7c45`"
+              "frame": "browser",
+              "url": "localhost · xueban/lectura",
+              "media": {
+                "image": "files/work/xueban/img/lectura-read.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "A graded reading, «First day of class»: a dialogue line by line with tone-coloured characters, pinyin, audio and translation."
+              },
+              "caption": "**Graded readings** with controlled vocabulary. Each one shows **how much of it I already know**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course",
+      "nav": "Course & practice",
+      "label": "08",
+      "title": "Course, practice and review",
+      "intro": "The daily loop: **a short course, explained corrections and spaced review**. Shown with demo data.",
+      "blocks": [
+        {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "xueban/practicar",
+          "media": {
+            "image": "files/work/xueban/img/exercise-wrong.webp",
+            "w": 1600,
+            "h": 1000,
+            "alt": "A dictation exercise after a wrong answer: the correct sentence with pinyin and an explanation."
+          },
+          "hotspots": [
+            {
+              "x": 58.6,
+              "y": 21.6,
+              "title": "Listen and write",
+              "text": "A dictation item. The audio can be **played slowly**."
+            },
+            {
+              "x": 58.5,
+              "y": 52.8,
+              "title": "The right sentence",
+              "text": "**Tones are coloured**, and the pinyin sits under the characters."
+            },
+            {
+              "x": 50,
+              "y": 66.4,
+              "title": "A correction that explains",
+              "text": "It says **what is missing or changed**. No bare red cross."
+            },
+            {
+              "x": 40.8,
+              "y": 77.8,
+              "title": "+ note",
+              "text": "A mistake becomes a note **in one click**: the bridge from practice to the notebook."
+            }
+          ],
+          "caption": "A wrong answer on purpose. The button next to Continue sends it to my notes."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "xueban/hoy",
+              "media": {
+                "image": "files/work/xueban/img/home.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "The Today screen: ink-mountain header, daily tasks and a streak shown as lanterns."
+              },
+              "caption": "**Today**: six short tasks, and a streak shown as lanterns."
+            },
+            {
+              "frame": "browser",
+              "url": "xueban/aprender",
+              "media": {
+                "image": "files/work/xueban/img/course-map.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "The course map with the path from stage 0 to HSK 3."
+              },
+              "caption": "**The course**: 232 lessons in 44 units, from sounds to HSK 3."
+            },
+            {
+              "frame": "browser",
+              "url": "xueban/tarjetas",
+              "media": {
+                "image": "files/work/xueban/img/flashcard.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "A flashcard back with a sentence and four rating buttons showing the next interval."
+              },
+              "caption": "**Flashcards**: each button says **when the card comes back**."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/xueban",
+              "media": {
+                "image": "files/work/xueban/img/cuaderno-correction.webp",
+                "w": 1600,
+                "h": 1000,
+                "alt": "A Spanish sentence from my notebook translated into Chinese and corrected against the teacher's solution: the missing 的 is marked, score 85/100."
+              },
+              "caption": "**Workbook practice** with my teacher's solutions: score, the missing word and the reason."
             }
           ]
         },
@@ -210,265 +602,81 @@
             "label": "After"
           },
           "start": 50,
-          "caption": "The course map before and after the redesign of 28 Oct 2026. Both captures come from the project's own before/after set (design/screenshots) and are cropped to the top. The current course map is in the product tour."
+          "caption": "The course map **before and after the redesign** («rice paper and ink»). Drag to compare."
         }
       ]
     },
     {
-      "id": "tour",
-      "nav": "Product tour",
-      "label": "04",
-      "title": "Product tour",
-      "intro": "Everything here is the live site with demo data. My real notes are not shown.",
+      "id": "process",
+      "nav": "Process",
+      "label": "09",
+      "title": "From a prompt to a product",
+      "intro": "Not one spec but **eight prompts**, each aimed at something I had just seen in the app.",
       "blocks": [
         {
-          "type": "prose",
-          "paragraphs": [
-            "**A note on what you see.** I keep my own class notes in this app. They stay on my computer: the recordings folder is ignored by git, and imported classes live in my browser's IndexedDB. The screenshots use demo notes I made up for them. The student name on the home screen is \"Demo\"."
-          ]
-        },
-        {
-          "type": "annotated",
-          "frame": "browser",
-          "url": "hugolacaci.github.io/xueban/zh/apuntes",
-          "media": {
-            "image": "files/work/xueban/img/notes-hub.webp",
-            "w": 1600,
-            "h": 1000,
-            "alt": "The Apuntes (notes) hub with a quick-capture button, seven tiles and a list of demo notes."
-          },
-          "hotspots": [
-            {
-              "x": 31,
-              "y": 24.6,
-              "title": "Quick capture",
-              "text": "Used during class: type, snap or dictate a line, no template. It goes to the inbox."
-            },
-            {
-              "x": 39,
-              "y": 43,
-              "title": "Inbox (Bandeja)",
-              "text": "After class I process the captures in about ten minutes. Each one becomes a note with the right template."
-            },
-            {
-              "x": 58.5,
-              "y": 46,
-              "title": "Mistake notebook",
-              "text": "Every error with what I wrote, the correct sentence, why, the rule and my own reflection. It is filled from exercises and the notebook."
-            },
-            {
-              "x": 79.5,
-              "y": 46,
-              "title": "My classes",
-              "text": "Imported class packages, a print view, and the catch-up page for the latest classes."
-            },
-            {
-              "x": 50,
-              "y": 69.6,
-              "title": "Notes with examples",
-              "text": "One idea per note, always with examples, turned into questions for review. These are demo notes."
-            }
-          ],
-          "caption": "The notes hub. Labels are in Spanish: the interface is built for Spanish speakers."
-        },
-        {
-          "type": "frames",
+          "type": "timeline",
           "items": [
             {
-              "frame": "browser",
-              "url": "xueban/apuntes/bandeja",
-              "media": {
-                "image": "files/work/xueban/img/notes-inbox.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "The inbox with two quick captures waiting to be processed."
-              },
-              "caption": "Inbox: raw captures from class, waiting."
+              "phase": "Phase 1",
+              "title": "The whole app, then its look",
+              "text": "Course, practice, review and reading, **checked in the browser phase by phase**. Then a redesign as a calligraphy studio: rice paper, ink, one red seal."
             },
             {
-              "frame": "browser",
-              "url": "xueban/apuntes/bandeja",
-              "media": {
-                "image": "files/work/xueban/img/notes-process.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "The process step: a capture shown on top, a suggested template and an empty form below."
-              },
-              "caption": "Processing a capture: the app suggests a template (here, a particle) and gives me the fields to fill."
+              "phase": "Phase 2",
+              "title": "Three languages, one design",
+              "text": "Japanese and Korean beside Chinese, with **a check that no language falls behind**. A new, illustrated front door."
             },
             {
-              "frame": "browser",
-              "url": "xueban/apuntes/errores",
-              "media": {
-                "image": "files/work/xueban/img/notes-errors.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "The mistake notebook with one entry: the sentence with pinyin, the missing word and a reflection field."
-              },
-              "caption": "Mistake notebook: one demo error with pinyin, the missing word and space for my reflection."
+              "phase": "Phase 3",
+              "title": "Notes, error notebook and tutor",
+              "text": "The turn from a generic course to **my class tool**. Plus the character-origin viewer."
             },
             {
-              "frame": "browser",
-              "url": "xueban/apuntes/repasar",
-              "media": {
-                "image": "files/work/xueban/img/notes-review.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "The review page for notes, with Cornell mode and a weekly review."
-              },
-              "caption": "Review: Cornell mode shows the question and hides the answer; spaced repetition decides when it returns."
-            }
-          ]
-        },
-        {
-          "type": "annotated",
-          "frame": "browser",
-          "url": "xueban/practicar",
-          "media": {
-            "image": "files/work/xueban/img/exercise-wrong.webp",
-            "w": 1600,
-            "h": 1000,
-            "alt": "A dictation exercise after a wrong answer: the correct sentence with pinyin and an explanation."
-          },
-          "hotspots": [
-            {
-              "x": 58.6,
-              "y": 21.6,
-              "title": "Listen and write",
-              "text": "A dictation item. The audio can be played slowly."
+              "phase": "Phase 4",
+              "title": "A new syllabus and Study Hall",
+              "text": "Course rebuilt up to HSK 3, notes that **grow with the course**, videos with interactive subtitles."
             },
             {
-              "x": 58.5,
-              "y": 52.8,
-              "title": "The right sentence, with pinyin",
-              "text": "Tones are coloured, and the pinyin sits under the hanzi."
+              "phase": "Phase 5",
+              "title": "Recorded classes become class pages",
+              "text": "Processed **on my computer**, reviewed in an import page, protected by a privacy check."
             },
             {
-              "x": 50,
-              "y": 66.4,
-              "title": "A correction that explains",
-              "text": "It says what is missing or changed, then shows the answer. No bare red cross."
-            },
-            {
-              "x": 40.8,
-              "y": 77.8,
-              "title": "+ apunte",
-              "text": "A mistake can become a note in one click. This is the bridge from practice to the notebook."
-            }
-          ],
-          "caption": "A wrong answer on purpose. The correction explains; the button next to Continue sends it to my notes."
-        },
-        {
-          "type": "frames",
-          "items": [
-            {
-              "frame": "browser",
-              "url": "xueban/hoy",
-              "media": {
-                "image": "files/work/xueban/img/home.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "The Today screen: ink-mountain header, daily tasks and a streak shown as lanterns."
-              },
-              "caption": "Today: six short tasks, and a streak shown as lanterns."
-            },
-            {
-              "frame": "browser",
-              "url": "xueban/aprender",
-              "media": {
-                "image": "files/work/xueban/img/course-map.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "The course map with the path from stage 0 to HSK 3."
-              },
-              "caption": "The course: 232 lessons in 44 units, from sounds to HSK 3."
-            },
-            {
-              "frame": "browser",
-              "url": "xueban/tarjetas",
-              "media": {
-                "image": "files/work/xueban/img/flashcard.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "A flashcard back with a sentence and four rating buttons showing the next interval."
-              },
-              "caption": "Flashcards: the four FSRS buttons show when the card comes back."
-            },
-            {
-              "frame": "browser",
-              "url": "xueban/diccionario",
-              "media": {
-                "image": "files/work/xueban/img/dictionary.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "The dictionary open on the character 本 with HSK level, definitions and a personal example."
-              },
-              "caption": "Dictionary: CC-CEDICT with HSK levels, and my own example sentences."
-            }
-          ]
-        },
-        {
-          "type": "frames",
-          "items": [
-            {
-              "frame": "none",
-              "media": {
-                "image": "files/work/xueban/img/mobile-notes.webp",
-                "w": 585,
-                "h": 1266,
-                "alt": "The notes hub on a phone: tiles stacked in two columns and a bottom navigation bar."
-              },
-              "caption": "The same hub on a phone, with a bottom bar and a floating tutor button."
-            },
-            {
-              "frame": "browser",
-              "url": "xueban/apuntes/ge-ben",
-              "media": {
-                "image": "files/work/xueban/img/note-edit.webp",
-                "w": 1600,
-                "h": 1000,
-                "alt": "A note editor for a contrast between two classifiers, with a comparison table and Cornell questions."
-              },
-              "caption": "A contrast note: a comparison table, examples with corrections, Cornell questions, and buttons to create cards and exercises from it."
+              "phase": "Phase 6",
+              "title": "Catch up, photos and print",
+              "text": "A catch-up page for recent classes, a **photo of a notebook page** as input, printable sheets."
             }
           ]
         },
         {
           "type": "prose",
-          "paragraphs": [
-            "**Screens I do not have yet.** The import, print and catch-up pages for recorded classes need class packages, and mine are private. They exist in the app (`apuntes/clases/importar`, `imprimir`, `ponte-al-dia`); I have no demo class to show them with."
+          "points": [
+            "**Pedagogy first.** The first prompt starts from how people learn: retrieval, spaced review, tones from day one, explained feedback.",
+            "**Design system before screens.** A live style guide came first, so every screen shares the same buttons and paper.",
+            "**My words as the brief.** When a screen felt wrong I wrote it down as I said it, then turned it into measurable steps."
           ]
-        },
-        {
-          "type": "demo",
-          "src": "https://hugolacaci.github.io/xueban/",
-          "title": "Xuébàn, live",
-          "poster": "files/work/xueban/img/chooser.webp",
-          "note": "Loads the live site in this frame. Pick a language, finish the short onboarding and explore. Your progress stays in your browser.",
-          "aspect": "16 / 10"
         }
       ]
     },
     {
       "id": "built",
-      "nav": "How it was built",
-      "label": "05",
-      "title": "How it was built",
-      "intro": "A static site with no server. The interesting part is what has to stay private.",
+      "nav": "Privacy",
+      "label": "10",
+      "title": "Two paths: public app, private classes",
+      "intro": "The app is public. **My classes are not**, and a static website has no login to hide them behind.",
       "blocks": [
         {
           "type": "prose",
           "paragraphs": [
-            "**The hard part, in plain words.** The app is public, but the material I most want to put in it is not: recordings of my classes, with other people's voices. A static site has no login, so I could not put them behind one. The answer was to make the private path physically separate. The recordings are turned into text on my own machine. The result is imported into the browser's local storage on that machine. Nothing from that path is built into the public site.",
-            "I did not trust myself to remember that, so the rule is also a test. It scans `public/` and the git index for class audio and packages, and fails if it finds any. Its one follow-up commit (`41c4cd5`) only gave it more time to walk the folder.",
-            "**The rest of the stack.** Next.js 16 exports a static site to GitHub Pages. Progress, decks and notes live in IndexedDB through Dexie. Review scheduling uses `ts-fsrs`. The notes editor is Tiptap. A tutor can run in the browser (WebGPU) or with a local model. Dictionary and character data come from open datasets, downloaded and compiled in CI by `npm run data:build`; licences are listed in `docs/SOURCES.md`."
+            "So I kept the two **physically apart**. Recordings are turned into class pages on my own computer and loaded into my browser there. **Nothing from that path reaches the public site.**",
+            "I did not trust myself to remember that, so it is **an automatic check**: if a class file ever lands where it could be published, the build fails. Think of it as a smoke alarm rather than a promise."
           ]
         },
         {
           "type": "diagram",
           "id": "xueban-flow",
           "title": "Two paths: the public site and the private class notes",
-          "desc": "Two separate lanes. Public: open datasets are compiled by a build script, exported as a static Next.js site, deployed to GitHub Pages and loaded in the browser. Private: class recordings stay on my machine, a local script transcribes them into class packages, an import page loads them into the browser's IndexedDB. The browser app reads and writes IndexedDB. Nothing from the private lane goes to GitHub Pages.",
+          "desc": "Two separate lanes. Public: open dictionaries and course content are built into a static website, published online and opened in the browser. Private: class recordings stay on my computer, are turned into class packages, reviewed in an import page and stored in my browser only. Nothing from the private lane goes online.",
           "width": 1240,
           "height": 400,
           "min_width": 820,
@@ -485,7 +693,7 @@
               "y": 226,
               "w": 1220,
               "h": 150,
-              "label": "PRIVATE, ON MY MACHINE ONLY"
+              "label": "PRIVATE, ON MY COMPUTER ONLY"
             }
           ],
           "nodes": [
@@ -495,8 +703,8 @@
               "y": 84,
               "w": 190,
               "h": 64,
-              "label": "Open datasets",
-              "sub": "CC-CEDICT, Tatoeba...",
+              "label": "Open dictionaries",
+              "sub": "and course content",
               "kind": "source"
             },
             {
@@ -505,8 +713,7 @@
               "y": 84,
               "w": 190,
               "h": 64,
-              "label": "data:build",
-              "sub": "run in CI"
+              "label": "Built automatically"
             },
             {
               "id": "ex",
@@ -514,8 +721,8 @@
               "y": 84,
               "w": 190,
               "h": 64,
-              "label": "Static export",
-              "sub": "Next.js, output: export"
+              "label": "Static website",
+              "sub": "no server, no login"
             },
             {
               "id": "gp",
@@ -523,7 +730,7 @@
               "y": 84,
               "w": 190,
               "h": 64,
-              "label": "GitHub Pages",
+              "label": "Published online",
               "kind": "ok"
             },
             {
@@ -532,8 +739,7 @@
               "y": 84,
               "w": 210,
               "h": 64,
-              "label": "App in the browser",
-              "sub": "Dexie, ts-fsrs",
+              "label": "App in my browser",
               "kind": "ok"
             },
             {
@@ -543,7 +749,7 @@
               "w": 190,
               "h": 64,
               "label": "Class recordings",
-              "sub": "git-ignored folder",
+              "sub": "never published",
               "kind": "review"
             },
             {
@@ -552,8 +758,7 @@
               "y": 286,
               "w": 190,
               "h": 64,
-              "label": "scripts/clases",
-              "sub": "local transcription",
+              "label": "Transcribed locally",
               "kind": "review"
             },
             {
@@ -573,7 +778,7 @@
               "w": 190,
               "h": 64,
               "label": "Import page",
-              "sub": "apuntes/clases/importar",
+              "sub": "I review each item",
               "kind": "review"
             },
             {
@@ -582,8 +787,8 @@
               "y": 286,
               "w": 210,
               "h": 64,
-              "label": "IndexedDB",
-              "sub": "this browser only",
+              "label": "My browser's storage",
+              "sub": "this computer only",
               "kind": "review"
             }
           ],
@@ -641,110 +846,70 @@
           "legend": [
             [
               "ok",
-              "public, ships to GitHub Pages"
+              "public, goes online"
             ],
             [
               "review",
-              "private, never leaves my machine"
+              "private, never leaves my computer"
             ]
           ],
-          "caption": "Built from `.github/workflows/pages.yml`, `package.json` scripts and `tests/unit/clases-privacidad.test.ts`."
+          "caption": "How the two paths stay apart."
         }
       ]
     },
     {
       "id": "ai",
       "nav": "How I directed the AI",
-      "label": "06",
+      "label": "11",
       "title": "How I directed the AI",
-      "intro": "I wrote the prompts, Claude Code wrote the code, and I checked the result in the browser.",
+      "intro": "I wrote the prompts, Claude Code wrote the code, and **I checked every result in the browser**.",
       "blocks": [
         {
           "type": "ai",
-          "title": "Prompts, specs, screenshots",
-          "intro": "There is no CLAUDE.md in this repo. The repo's AGENTS.md only holds the generated Next.js notice. My standing rules live in each prompt, in 12 documents in docs/, and in tests.",
+          "title": "Prompts, rules, screenshots",
+          "intro": "Each prompt aimed at **one area** and ended with something I could look at.",
           "steps": [
             {
-              "name": "Prompt per area",
-              "text": "Eight prompts, each with a role, context from the real code, a goal and a method. The first one builds the app, the next ones change what I saw in it."
+              "name": "One prompt per area",
+              "text": "Eight prompts: the app, the look, the languages, the front door, notes and tutor, the syllabus, and two for the classes."
             },
             {
-              "name": "Rules the code must keep",
-              "text": "Parity across languages, privacy of class files and \"never invent pinyin\" are written as rules, and the first two became tests."
+              "name": "Rules that cannot slip",
+              "text": "**Same features in every language**, **class files never published**, **never invent pinyin**. The first two are checked automatically."
             },
             {
               "name": "Phases with a check",
-              "text": "Work is split into phases. Each ends with something I can look at: a screen, a screenshot set, a Lighthouse run."
+              "text": "Each phase ends with a screen or a set of screenshots **before the next one starts**."
             },
             {
               "name": "Review",
-              "text": "I read screenshots in light and dark, desktop and phone. The model scored its own screens from 1 to 10 and redid anything under 9, and I still looked at every one."
+              "text": "I read screenshots in light and dark, desktop and phone. The model scored its own screens and redid anything under 9; **I still looked at every one**."
             }
           ],
           "excerpts": [
             {
-              "quote": "**Carga cognitiva controlada**: lecciones cortas (5–15 min), un objetivo por lección, feedback inmediato y explicativo (no solo ✔/✘; explica el porqué del error).",
-              "source": "PROMPT_CLAUDE_CODE_web_chino.md:36",
-              "note": "The first prompt starts with pedagogy, not features. This one rule is why the exercise screen explains every mistake instead of showing a red cross."
-            },
-            {
-              "quote": "## 8. Plan de trabajo por fases (verifica al final de cada una)",
-              "source": "PROMPT_CLAUDE_CODE_web_chino.md:217",
-              "note": "The whole app was ordered as seven phases, each closed by a check in the browser. The model could not move on until the previous phase worked."
-            },
-            {
-              "quote": "**El rojo es un sello, no un color de interfaz.**",
-              "source": "design/DIRECTION.md:18",
-              "note": "The first of three design decisions the model wrote down before touching any screen. I used it as a test when reviewing screenshots: red that does not mean something is a bug."
-            },
-            {
-              "quote": "No rediseñes pantallas hasta que `/design` esté terminada y revisada.",
-              "source": "PROMPT_CLAUDE_CODE_diseno_chino.md:34",
-              "note": "Design system first, screens second. It stopped the model from restyling screen by screen with slightly different buttons."
-            },
-            {
-              "quote": "**Regla de oro: paridad total.** Cada función de la web existe en los tres idiomas con calidad equivalente:",
-              "source": "PROMPT_CLAUDE_CODE_multiidioma.md:25",
-              "note": "A rule that can be tested. It became a unit test that writes docs/PARITY.md and fails if a mandatory capability is missing in one language."
-            },
-            {
               "quote": "Mi opinión como usuario: \"es muy cutre, se ven chiquititos y es súper plana\".",
-              "source": "PROMPT_CLAUDE_CODE_selector_idioma.md:18",
-              "note": "My review of the language chooser, written the way I said it. The rest of that prompt turns this one sentence into measurable steps."
-            },
-            {
-              "quote": "**Prioridad n.º 1: los apuntes.**",
-              "source": "PROMPT_CLAUDE_CODE_apuntes_tutor_chino.md:8",
-              "note": "This is where the app stops being a generic course and becomes my class tool. Notes first, tutor and exercises after."
-            },
-            {
-              "quote": "Los apuntes no \"crecen\" a medida que avanzo.",
-              "source": "PROMPT_CLAUDE_CODE_temario_chino.md:34",
-              "note": "One of four problems I listed when I asked for a new syllabus. It led to the living notes: a note grows as the course reaches that topic."
+              "source": "Language chooser prompt",
+              "note": "My review of the language chooser, written the way I said it («it looks cheap, tiny and flat»). The rest of the prompt turns it into measurable steps."
             },
             {
               "quote": "Son solo para mi uso personal y no se publican nunca.",
-              "source": "PROMPT_CLAUDE_CODE_clases_teams.md:64",
-              "note": "The privacy rule, written before any code. The recordings include other people's voices, so it was a hard line from the first prompt."
-            },
-            {
-              "quote": "el audio de las clases (voz del profesor y de los compañeros) y los paquetes de clase nunca pueden acabar en public/ (se publicaría en GitHub Pages) ni en el repositorio.",
-              "source": "tests/unit/clases-privacidad.test.ts:2-3",
-              "note": "The same rule, now as a test. The comment spans two lines in the file; I joined them. If a class file ever lands in public/ or in git, the test fails."
+              "source": "Recorded classes prompt",
+              "note": "«They are for my personal use only and are never published.» The privacy rule, written **before any code**."
             }
           ],
           "iterations": [
             {
               "title": "The language chooser: from \"flat\" to a front door",
               "prompt": {
-                "text": "I looked at the screen and said what was wrong, in a sentence and in numbers. It sat in a 768 px column on a 1440 px screen, the cards were small, and the inactive languages looked broken. I asked for the most beautiful screen in the app."
+                "text": "I said what was wrong, in a sentence and in numbers: **a narrow column on a wide screen**, small cards, inactive languages that looked broken."
               },
-              "result": "The first chooser was functional: three small flat cards in a narrow column. The route had never been captured by the screenshot script, so nobody had looked at it.",
+              "result": "The first chooser worked but was **three small flat cards**. Nobody had looked at it: it was missing from the screenshot set.",
               "correction": {
-                "text": "The prompt asked for a first step before any design: add the route to the screenshot script and seed three states (one language with progress, three languages, a fresh start). Then a concept in a short note, an illustrated card per language, a self-score on every capture, and a Lighthouse and accessibility check."
+                "text": "First add the screen to the screenshot set with three states. Then a concept, **an illustrated card per language**, and a score on every capture."
               },
               "final": {
-                "text": "Tall cards with a landscape and a large character for each language. The repo keeps its before and after sets under design/screenshots.",
+                "text": "Tall cards with **a landscape and a large character** for each language.",
                 "image": "files/work/xueban/img/chooser.webp",
                 "alt": "The final language chooser with three illustrated cards."
               }
@@ -752,28 +917,19 @@
           ],
           "mistakes": [
             {
-              "what": "The corrector treated a teacher's solution written in pinyin as if it were hanzi, so almost everything came out as \"extra\". It also did not handle neutral tones or traditional characters in solutions.",
-              "caught": "The commit message records the symptom (\"antes todo salía «sobra»\"). The repo does not say how I first found it.",
-              "fix": "Compare pinyin syllable by syllable, show tone marks while typing, treat a neutral-tone variant as a note and not an error, and compare traditional as simplified.",
-              "source": "`aafadfa`"
+              "what": "The corrector read a teacher's solution written in pinyin **as if it were characters**, so almost everything came out as «extra».",
+              "caught": "Correcting my own workbook: right answers were marked wrong.",
+              "fix": "Compare pinyin syllable by syllable, show tone marks while typing, and treat a neutral tone as a note, not an error."
             },
             {
-              "what": "A new privacy test, which walks public/ looking for audio, failed on a slow run.",
-              "caught": "The test failed intermittently.",
-              "fix": "More time for the walk. The rule stayed as strict as before.",
-              "source": "`41c4cd5`"
+              "what": "The language chooser **was never reviewed**: it was missing from the screenshots.",
+              "caught": "I opened it and found it small and flat.",
+              "fix": "Added to the screenshot set, then redesigned."
             },
             {
-              "what": "The language chooser was never reviewed: the screenshot script did not cover the route.",
-              "caught": "I noticed it was small and flat when I opened it, and the prompt records that it had never been checked visually.",
-              "fix": "The route was added to the screenshot script with three seeded states.",
-              "source": "PROMPT_CLAUDE_CODE_selector_idioma.md:16"
-            },
-            {
-              "what": "All the generated content is unverified: lessons, dialogues and the 3,486 exercise items are marked `reviewed: false`, and the grammar list comes from a third-party transcription of the official outline, not checked against the PDF.",
-              "caught": "Not a surprise: I asked for the `reviewed: false` flag in the multi-language and notes prompts, and for a list in the README of what to check with my teacher.",
-              "fix": "Still open. I use the content knowing that. The flag stays until someone who teaches Chinese reviews it.",
-              "source": "`README.md` section 7, `docs/COBERTURA.md:7`"
+              "what": "All generated lessons and exercises are **unchecked by a teacher**.",
+              "caught": "Not a surprise: I asked for every item to be **flagged as unreviewed**, and for a list of what to check with my teacher.",
+              "fix": "Still open. I study with that in mind."
             }
           ]
         }
@@ -781,18 +937,30 @@
     },
     {
       "id": "outcome",
-      "nav": "Outcome and lessons",
-      "label": "07",
+      "nav": "Outcome",
+      "label": "12",
       "title": "Outcome and lessons",
-      "intro": "What worked, what is still open.",
+      "intro": "What worked, and **what is still open**.",
       "blocks": [
         {
-          "type": "prose",
-          "paragraphs": [
-            "**What I got.** A study app I open every day, with my own class notes in it. It is live, free, works in the browser and covers three languages with a test that keeps them equal.",
-            "**What worked.** Writing a rule as a test, not as a wish. Parity and privacy are both enforced that way. Asking for a design system before screens, and for a self-score on every screenshot, gave the redesign a floor.",
-            "**What I would do differently.** Keep a CLAUDE.md with the standing rules from the first day, instead of repeating them in each prompt. And write the content-review step into the plan: the unreviewed flag is honest, but it is still debt.",
-            "**What is open.** All generated content needs a teacher's review. The README still says 71 lessons while the course now has 232. Performance scored 76 to 88 on the main routes in the redesign report's Lighthouse run; the report lists what to try next. The videos for this page are pending."
+          "type": "points",
+          "items": [
+            {
+              "title": "What I got",
+              "text": "A study app **I open every day**, with my own classes in it. Live, free, in three languages."
+            },
+            {
+              "title": "What worked",
+              "text": "**Writing rules as automatic checks**, not wishes. And a design system before any screen."
+            },
+            {
+              "title": "What I would change",
+              "text": "Keep **one file of standing rules** from day one instead of repeating them in each prompt."
+            },
+            {
+              "title": "What is open",
+              "text": "Generated content **needs a teacher's review**. The class pages only exist on my computer, by design."
+            }
           ]
         }
       ]
@@ -800,20 +968,23 @@
     {
       "id": "links",
       "nav": "Links and credits",
-      "label": "08",
+      "label": "13",
       "title": "Links and credits",
       "intro": "",
       "blocks": [
         {
           "type": "prose",
           "paragraphs": [
-            "[Live site](https://hugolacaci.github.io/xueban/) · [Source code](https://github.com/HugoLacaci/xueban)",
-            "**Data.** Dictionary and character data come from open datasets, including CC-CEDICT, Tatoeba, Make Me a Hanzi, JMdict and KanjiVG. Licences and sources are in the app's credits page and in `docs/SOURCES.md` in the repo.",
-            "**Credits.** Design, technical direction and AI direction: me. Code: Claude Code under my specs and review."
+            "[Live site](https://hugolacaci.github.io/xueban/)",
+            "**Data.** Dictionary and character data come from **open datasets** (CC-CEDICT, Tatoeba, Make Me a Hanzi, JMdict, KanjiVG). Old character forms come from Wikimedia Commons. Licences are in the app's credits page.",
+            "**Credits.** Design, product and AI direction: me. Code: Claude Code under my specs and review. My class pages are private: the teacher's name is blurred in every capture, and no classmate appears."
           ]
         }
       ]
     }
   ],
-  "next": "lexa"
+  "next": "lexa",
+  "more": {
+    "minutes": 6
+  }
 }

@@ -809,7 +809,7 @@ def build_sections(page, ids):
 
 
 # Reading order for Previous / Next: the order of the home page.
-ORDER = ["tft-lab", "soul-esmeralda", "xueban", "lexa", "tft-set", "how-i-direct-ai",
+ORDER = ["tft-lab", "soul-esmeralda", "xueban", "lexa", "umbral", "tft-set", "how-i-direct-ai",
          "beyond-the-health-bar", "play.html", "infinite-runner", "enemy-design",
          "uniformity-rpg", "genre-hybridization", "ravenswatch-analysis"]
 

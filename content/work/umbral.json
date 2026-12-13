@@ -1,0 +1,501 @@
+{
+  "slug": "umbral",
+  "title": "Umbral",
+  "description": "Umbral is a free web app to prepare the TOEFL iBT (2026 format) and IELTS Academic: a daily plan, a study room, practice with instant feedback, and timed mock tests with an unofficial score estimate. Case study: designing a calm, honest study tool for a stressful exam.",
+  "hero": {
+    "nav": "Top",
+    "eyebrow": "Product & UX design · Web app for exam preparation",
+    "title": "Umbral",
+    "one_liner": "Free practice for the **TOEFL iBT and IELTS Academic**. A plan for every day, guides and vocabulary, practice that **explains every answer**, and **timed mock tests** that end in a score report.",
+    "role": "Product design, UX and AI direction. Code and exam material written by Claude Code under my brief and review.",
+    "dates": "2026",
+    "facts": [
+      ["Status", "Live and free, works on phone and desktop"],
+      ["For", "Students preparing the TOEFL iBT or IELTS Academic"],
+      ["Note", "Not affiliated with ETS or IELTS. Scores are estimates."]
+    ],
+    "stack": ["Product design", "UX", "Learning design", "Web app"],
+    "links": [
+      { "kind": "live", "href": "https://hugolacaci.github.io/umbral/" }
+    ],
+    "media": {
+      "frame": "browser",
+      "url": "hugolacaci.github.io/umbral",
+      "video": "files/work/umbral/video/hero-loop.mp4",
+      "poster": "files/work/umbral/poster/hero-loop.webp",
+      "alt": "The Umbral home screen: today's plan, streak, estimated score per skill and weak points, then the same screen switching to dark mode.",
+      "caption": "Home: today's plan, your estimated score against your target, and the question types you miss most. Light or dark."
+    }
+  },
+  "pitch": {
+    "headline": "Exam prep that feels like **a calm coach**, not a wall of tests.",
+    "paragraphs": [
+      "Good TOEFL and IELTS practice is **expensive**, and the free material is scattered. Umbral puts **everything in one place, for free**: what to study today, how each task works, practice with explanations and full mock tests.",
+      "Every screen answers one question: **what should I do next?** The plan adapts to **the weeks you have left** and **the question types you keep missing**."
+    ],
+    "media": {
+      "frame": "browser",
+      "url": "hugolacaci.github.io/umbral",
+      "video": "files/work/umbral/video/onboarding-practice.mp4",
+      "poster": "files/work/umbral/poster/onboarding-practice.webp",
+      "alt": "Choosing the TOEFL, setting a target score, landing on a daily plan, doing a short grammar drill with one wrong answer explained, and reading a passage where each answer is checked against the sentence that proves it.",
+      "caption": "From the first screen to the first explained answer: choose the exam, set a target, follow the plan."
+    },
+    "strengths": [
+      { "title": "Two exams, one app", "text": "TOEFL iBT in its new 2026 format and IELTS Academic. Pick one and the whole app, colours included, adapts to it." },
+      { "title": "Every answer explained", "text": "Right or wrong, you see why, with the sentence from the text that proves it highlighted." },
+      { "title": "Mock tests under real conditions", "text": "Official order, real timing, an exam-style screen, and a score report with what to study next." },
+      { "title": "Honest by design", "text": "Original material only. Scores are always labelled as estimates, and the app says what it cannot do for free." }
+    ]
+  },
+  "sections": [
+    {
+      "id": "challenge",
+      "nav": "Challenge",
+      "label": "02",
+      "title": "The challenge",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Umbral started from a real need: **a friend and I had to pass these exams** for university abroad. The paid platforms were expensive, and the free material was **scattered and often out of date**, because the TOEFL changed format in 2026."
+          ]
+        },
+        {
+          "type": "points",
+          "title": "Three problems to solve",
+          "items": [
+            { "big": "1", "title": "Not knowing where to start", "text": "Four skills, dozens of task types, a date coming. The app had to **say what to do today**." },
+            { "big": "2", "title": "Practice without feedback", "text": "Getting a question wrong teaches little if you **never see why**." },
+            { "big": "3", "title": "Mocks that feel nothing like the exam", "text": "Timing, order and screen matter on the day. The mocks had to **feel like the real thing**." }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            { "value": "8", "label": "full mock tests: 4 for TOEFL and 4 for IELTS", "source": "Mock tests screen" },
+            { "value": "520", "suffix": "+", "label": "practice exercises across every task type", "source": "Project notes" },
+            { "value": "55", "label": "study guides, one for each task and exam topic", "source": "Study Room" },
+            { "value": "570", "label": "academic word families in spaced-repetition flashcards", "source": "Study Room, vocabulary" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "nav": "First steps",
+      "label": "03",
+      "title": "First steps and the daily plan",
+      "intro": "The first minute decides whether someone comes back. So the onboarding asks **only three things**: which exam, what score you need, and how many minutes a day you have.",
+      "blocks": [
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/welcome",
+              "media": { "image": "files/work/umbral/img/welcome-exam.webp", "w": 1600, "h": 1000, "alt": "Welcome screen: 'Cross the threshold to your score', with two cards to choose TOEFL iBT or IELTS Academic." },
+              "caption": "**\"Umbral\" means threshold**: the score you need to cross. The first question is the exam."
+            }
+          ]
+        },
+        {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/",
+          "media": { "image": "files/work/umbral/img/dashboard.webp", "w": 1600, "h": 1000, "alt": "The home screen with today's plan, four stat tiles, an estimated score radar and a weak points list." },
+          "hotspots": [
+            { "x": 41.7, "y": 35.7, "title": "Today's plan", "text": "Five short tasks that fit your daily minutes. The plan is built from the weeks left and your weak skills, and the weekly plan sits underneath." },
+            { "x": 47.5, "y": 21, "title": "Small motivation", "text": "Countdown, streak, minutes and XP. Present, but quiet: this is serious study, not a game." },
+            { "x": 78, "y": 50, "title": "Score against target", "text": "Your estimated score per skill next to the score you need. Mock tests count more than single exercises." },
+            { "x": 69, "y": 91, "title": "Weak points", "text": "The question types you miss most, each with a link to its guide. It waits for at least three tries before judging." },
+            { "x": 87.6, "y": 10.8, "title": "One main action", "text": "Take a mock test: the one button that stands out on the screen." },
+            { "x": 6.2, "y": 90.7, "title": "Switch exam", "text": "TOEFL or IELTS, any time. Language (Spanish or English) and theme are next to it." }
+          ],
+          "caption": "Home answers \"what do I do now?\" before anything else."
+        },
+        {
+          "type": "before-after",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/",
+          "w": 1600,
+          "h": 1000,
+          "before": { "image": "files/work/umbral/img/dashboard.webp", "alt": "Home screen in TOEFL mode, with a blue accent.", "label": "TOEFL" },
+          "after": { "image": "files/work/umbral/img/dashboard-ielts.webp", "alt": "Home screen in IELTS mode, with a green accent and an IELTS plan.", "label": "IELTS" },
+          "start": 50,
+          "label": "Compare the TOEFL and IELTS versions of the home screen",
+          "caption": "**Each exam has its own colour**, so you always know which one you are studying. The plan, guides and exercises change with it. Drag the handle."
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "nav": "Study Room",
+      "label": "04",
+      "title": "Study Room: learn the exam inside out",
+      "intro": "Before practising a task, you should know **what it asks, the traps and how long to spend on it**. The Study Room collects that in one place.",
+      "blocks": [
+        {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/study",
+          "media": { "image": "files/work/umbral/img/study-guides.webp", "w": 1600, "h": 1000, "alt": "The Study Room with tabs for guides, vocabulary, grammar, connectors, videos and official resources, and a grid of guide cards." },
+          "hotspots": [
+            { "x": 46.7, "y": 18, "title": "Six shelves", "text": "Guides, vocabulary, grammar, connectors, curated videos and links to the free official resources." },
+            { "x": 34, "y": 38, "title": "One guide per task", "text": "What the task asks, the traps, a strategy, timing and a solved example. Each card says how long it takes to read." },
+            { "x": 71, "y": 24.7, "title": "Bookmarks and progress", "text": "Save the guides you want to reread, and see how many you have read." }
+          ],
+          "caption": "Guides are written in Spanish, for Spanish speakers. The exam material itself is always in English."
+        },
+        {
+          "type": "chaptered",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/study/vocab",
+          "video": "files/work/umbral/video/vocab-plan.mp4",
+          "poster": "files/work/umbral/poster/vocab-plan.webp",
+          "alt": "Vocabulary decks, a flashcard revealed and graded, the word list and test mode, then the weekly study plan.",
+          "chapters": [
+            { "t": 0, "title": "Vocabulary decks", "text": "The Academic Word List and topic decks for Writing and Speaking, each with its progress." },
+            { "t": 9.44, "title": "Flashcards that space themselves", "text": "Reveal the card, then say how well you knew it. Each button shows when the word comes back." },
+            { "t": 34.47, "title": "List and test", "text": "Browse the whole deck, or switch to a quick quiz." },
+            { "t": 43.16, "title": "The plan", "text": "Today's tasks and the week-by-week plan on the home screen." }
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/study/deck",
+              "media": { "image": "files/work/umbral/img/flashcard-back.webp", "w": 1600, "h": 1000, "alt": "A flashcard for 'analyse' with its definition, Spanish translation, an example, common word partners and the Again, Hard, Good and Easy buttons." },
+              "caption": "**A card is more than a translation**: example, word partners, word family and UK/US spelling."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/study/grammar",
+              "media": { "image": "files/work/umbral/img/study-grammar.webp", "w": 1600, "h": 1000, "alt": "Grammar topics such as conditionals, inversion and hedging, each with its level and number of exercises." },
+              "caption": "**Grammar that raises scores**: structures examiners reward, with the typical mistakes of Spanish speakers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "nav": "Practice",
+      "label": "05",
+      "title": "Practice: every task, every answer explained",
+      "intro": "Practice is where people spend most of their time, so I designed it around **one rule: never leave a mistake unexplained**.",
+      "blocks": [
+        {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/practice",
+          "media": { "image": "files/work/umbral/img/practice-home.webp", "w": 1600, "h": 1000, "alt": "The practice screen: a grammar and vocabulary drills card at the top, then task cards grouped by Reading and Listening, each with time, number of hard items and progress." },
+          "hotspots": [
+            { "x": 57.8, "y": 20, "title": "Warm-up drills", "text": "5 to 10 minutes of grammar and vocabulary. Clearly labelled as training, not an exam section." },
+            { "x": 33, "y": 34.5, "title": "One card per task type", "text": "Grouped by skill, with how long one exercise takes." },
+            { "x": 26, "y": 43, "title": "Hard ones marked", "text": "How many exercises are hard, with a filter to practise only those." },
+            { "x": 43, "y": 46, "title": "Progress", "text": "How many you have done out of the total for that task." }
+          ],
+          "caption": "Every task type of both exams, grouped by skill."
+        },
+        {
+          "type": "annotated",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/practice",
+          "media": { "image": "files/work/umbral/img/passage-feedback.webp", "w": 1600, "h": 1000, "alt": "A reading passage after checking answers: sentences highlighted in green in the text, a correct answer with its explanation and a wrong answer in red with why it is not supported." },
+          "hotspots": [
+            { "x": 25, "y": 18, "title": "Score at a glance", "text": "3 out of 5, with Retry or Next exercise right there." },
+            { "x": 32, "y": 58, "title": "The proof, in the text", "text": "After checking, the sentences that prove each answer light up in the passage." },
+            { "x": 76.4, "y": 61, "title": "Why it is right", "text": "A short explanation and the exact quote that supports the answer." },
+            { "x": 76.4, "y": 86, "title": "Why it is wrong", "text": "Wrong options get their own reason, so you learn the trap and not only the answer." },
+            { "x": 84.3, "y": 7.4, "title": "A timer you can hide", "text": "Timed like the exam, but you can hide the clock if it makes you nervous." }
+          ],
+          "caption": "Reading in an exam-style split view: text on the left, questions on the right."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/practice/drills",
+              "media": { "image": "files/work/umbral/img/drill-feedback-wrong.webp", "w": 1600, "h": 1000, "alt": "A grammar drill: the answer 'will' marked wrong, with the right answer 'to' and a short rule." },
+              "caption": "**Drills**: one gap, one answer, and a one-line rule when you get it wrong."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/practice",
+              "media": { "image": "files/work/umbral/img/speaking-repeat.webp", "w": 1600, "h": 1000, "alt": "Speaking, Listen and Repeat: a 'Get ready to speak' card with the situation and a Start button. A note says nothing is uploaded." },
+              "caption": "**Speaking**: the app records you and measures pace, pauses and filler words. Nothing is uploaded."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Writing: feedback you can act on",
+          "paragraphs": [
+            "Writing is the hardest skill to practise alone, because **nobody tells you what to fix**. Umbral gives an **estimated score per criterion**, a checklist of what the prompt asked for, spelling and grammar notes, and **model answers** at two levels to compare with."
+          ]
+        },
+        {
+          "type": "frame",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/practice",
+          "media": { "image": "files/work/umbral/img/writing-discussion.webp", "w": 1600, "h": 1000, "alt": "TOEFL 'Write for an Academic Discussion': the professor's question and two classmates' posts on the left, a written answer on the right with a word count." },
+          "caption": "The TOEFL academic discussion: a professor's question, two classmates, and your post. The answer here was written for the demo."
+        },
+        {
+          "type": "annotated",
+          "frame": "none",
+          "media": { "image": "files/work/umbral/img/writing-feedback.webp", "w": 1200, "h": 1270, "alt": "Writing feedback: estimated score by criterion, a checklist of the prompt, spelling notes with underlined words, and a text analysis with connectors and academic words used." },
+          "hotspots": [
+            { "x": 94.6, "y": 4, "title": "Estimated score", "text": "Always called an estimate: \"not a substitute for an examiner\"." },
+            { "x": 25, "y": 11.4, "title": "Per criterion", "text": "The same criteria examiners use, each with a short reason." },
+            { "x": 16.7, "y": 37, "title": "Did you answer the prompt?", "text": "You tick what you really covered. It is honest self-review, and it feeds the score." },
+            { "x": 63.7, "y": 64.6, "title": "Spelling and grammar", "text": "Underlined words, each with its explanation. Here it flags British spellings." },
+            { "x": 41.7, "y": 88, "title": "Text analysis", "text": "Word variety, academic words and the connectors you used, so you can see your style, not only your errors." }
+          ],
+          "caption": "The feedback after submitting. Model answers and optional AI feedback come below it."
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/practice",
+              "media": { "image": "files/work/umbral/img/task1-chart.webp", "w": 1600, "h": 1000, "alt": "IELTS Writing Task 1: a line chart of visitors to three museums next to an empty answer box." },
+              "caption": "**IELTS Task 1** charts are drawn from data, so every exercise has its own graph."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/practice",
+              "media": { "image": "files/work/umbral/img/word-minimum.webp", "w": 1600, "h": 1000, "alt": "A dialog: 'Below the word minimum. You have 146 of 150 words. In the exam a short text limits your score. Submit anyway?' with Keep writing and Submit." },
+              "caption": "**A gentle stop**: if you are under the word minimum, the app warns you before you submit, as the exam would penalise it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mocks",
+      "nav": "Mock tests",
+      "label": "06",
+      "title": "Mock tests and the score report",
+      "intro": "A mock is only useful if it **feels like the day**. So exam mode changes the whole interface: **a plain computer-test screen**, the official order, real timing, no help.",
+      "blocks": [
+        {
+          "type": "chaptered",
+          "frame": "browser",
+          "url": "hugolacaci.github.io/umbral/#/exam",
+          "video": "files/work/umbral/video/mock-report.mp4",
+          "poster": "files/work/umbral/poster/mock-report.webp",
+          "alt": "Choosing a TOEFL mock, the section directions, a timed Reading section with Complete the Words and a passage, then the score report.",
+          "chapters": [
+            { "t": 0, "title": "Mock tests", "text": "Four per exam, full or one section at a time." },
+            { "t": 11.73, "title": "Directions", "text": "An exam-style screen: section name, clock and exit." },
+            { "t": 12.93, "title": "Under the clock", "text": "Complete the Words, then reading questions, with the timer running." },
+            { "t": 72.94, "title": "Score report", "text": "The estimated score, how it compares, and a review of every question." }
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/exam",
+              "media": { "image": "files/work/umbral/img/exam-home.webp", "w": 1600, "h": 1000, "alt": "Four TOEFL practice tests, each with a Full test button and buttons for single sections, plus a Flexible mode switch." },
+              "caption": "**Full test or one section.** Flexible mode lets you pause, and the report says so."
+            },
+            {
+              "frame": "none",
+              "media": { "image": "files/work/umbral/img/mock-timed-reading.webp", "w": 1600, "h": 1000, "alt": "Exam mode: a dark top bar with the section, a timer and Back and Next buttons, the passage on the left and questions on the right." },
+              "caption": "**Exam mode**: the app's own look disappears. Only the test, like at the test centre."
+            }
+          ]
+        },
+        {
+          "type": "points",
+          "title": "Details that make it feel real",
+          "items": [
+            { "title": "Adaptive TOEFL", "text": "Do well in the first module and **the second one gets harder**, as in the 2026 exam." },
+            { "title": "One listen in IELTS", "text": "Audio plays **once**, with time to review at the end, as on the day." },
+            { "title": "The clock keeps running", "text": "Close the tab and **your answers are saved**, but time goes on, like the real exam." },
+            { "title": "Mocks stay fresh", "text": "Mock questions **never appear in practice**, so you meet them for the first time." }
+          ]
+        },
+        {
+          "type": "frames",
+          "items": [
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/exam/report",
+              "media": { "image": "files/work/umbral/img/score-report.webp", "w": 1600, "h": 520, "alt": "Score report header: 'Score report, unofficial practice', TOEFL iBT Mock 1 Reading, a score of 6.0 with its CEFR level, and a note that section bands are estimates." },
+              "caption": "**The report** looks like the real one but says **\"unofficial practice\"** at the top. Below: your targets, what to study next, and every question reviewed."
+            },
+            {
+              "frame": "browser",
+              "url": "hugolacaci.github.io/umbral/#/history",
+              "media": { "image": "files/work/umbral/img/history.webp", "w": 1600, "h": 1000, "alt": "History: accuracy by question type sorted worst first, and a list of past attempts with their scores." },
+              "caption": "**History** sorts question types **worst first**, so the next thing to work on is at the top."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "nav": "On the phone",
+      "label": "07",
+      "title": "On the phone",
+      "intro": "Long mocks belong on a computer, but **flashcards, drills and short exercises** happen on the bus. The phone version keeps those comfortable, and the app **installs like a native app** and works offline.",
+      "blocks": [
+        {
+          "type": "frame",
+          "frame": "none",
+          "media": { "image": "files/work/umbral/img/mobile-strip.webp", "w": 1524, "h": 778, "alt": "Four phone screens: the home screen with today's plan, a flashcard for 'achieve' with grading buttons at the bottom, a reading passage with a floating Check answers button, and Complete the Words in exam mode." },
+          "caption": "**Home**, **flashcards** with the buttons under the thumb, **reading practice** in one column, and **exam mode** on a small screen."
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "nav": "Design process",
+      "label": "08",
+      "title": "Design process",
+      "intro": "When two goals clashed, I followed one order and wrote it down: **free first, then faithful to the exam, then beautiful**.",
+      "blocks": [
+        {
+          "type": "points",
+          "title": "Decisions I made, and why",
+          "items": [
+            { "title": "Official sources over my brief", "text": "I checked the formats against the official exam pages first. **Where they disagreed with my brief, the official source won.**" },
+            { "title": "Original material only", "text": "Every text and question is new, written in the style of the exam. **Nothing copied**; official material is only linked." },
+            { "title": "Estimates, said out loud", "text": "The exams do not publish how they score. So every score is **labelled as an estimate**, and the app explains how it got there." },
+            { "title": "No accounts", "text": "Progress stays in your browser. To move it to another device you **export and import a file**. Simpler and more private." }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "What the app admits it cannot do",
+          "points": [
+            "**Pronunciation.** Judging accent for free is not possible in a browser, so the app measures pace, pauses and filler words, and **you rate your own pronunciation**.",
+            "**Listening voices** come from the browser, not human recordings. Some accents may be missing.",
+            "**Writing and Speaking scores** are guides, not grades. Optional AI feedback helps, but it is an estimate too."
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "phase": "Phase 1", "title": "Check the real exams", "text": "The 2026 TOEFL and IELTS formats, verified on the official pages before any design." },
+            { "phase": "Phase 2", "title": "Skeleton and visual identity", "text": "Navigation, one accent colour per exam, light and dark, online from day one." },
+            { "phase": "Phase 3", "title": "Scoring", "text": "How answers become an estimated score, kept cautious on purpose." },
+            { "phase": "Phase 4", "title": "Practice for all four skills", "text": "Reading and Listening first, then Writing and Speaking with their feedback." },
+            { "phase": "Phase 5", "title": "Study Room and vocabulary", "text": "Guides, grammar, connectors, videos and spaced-repetition flashcards." },
+            { "phase": "Phase 6", "title": "Exam mode and reports", "text": "The plain test screen, the timing rules and the score report." },
+            { "phase": "Phase 7", "title": "Home and daily plan", "text": "The plan built from your date, minutes and weak points." },
+            { "phase": "Phase 8", "title": "Content at scale, then review", "text": "Hundreds of exercises written, then checked by independent reviewers." },
+            { "phase": "After launch", "title": "Clearer about what it is", "text": "The \"not affiliated\" notice moved onto every screen, and wording like \"official\" was removed." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "nav": "AI direction",
+      "label": "09",
+      "title": "How I directed the AI",
+      "intro": "Claude Code wrote the code and the exam material. **I wrote the brief, set the priorities and the rules**, and decided what counted as done.",
+      "blocks": [
+        {
+          "type": "ai",
+          "title": "The method, in four moves",
+          "intro": "A study tool is only as good as its content, so most of my attention went to **checking the material**, not the screens.",
+          "steps": [
+            { "name": "Brief", "text": "One detailed brief: **who it is for**, what each screen must do, the look I wanted, and the order of priorities." },
+            { "name": "Rules", "text": "Content rules that could not bend: **original material only**, distractors that are plausible, **one clearly correct answer** proven by the text." },
+            { "name": "Phases with checkpoints", "text": "Each phase checked on **desktop and phone screenshots** before moving on." },
+            { "name": "Independent review", "text": "Content written in parallel, then **read by separate reviewers** looking for wrong keys and false facts." }
+          ],
+          "excerpts": [
+            {
+              "quote": "If something clashes with \"free\" or with \"faithful to the exam\", prioritise in this order: free → faithful to the exam → beautiful.",
+              "source": "My brief to Claude Code (translated from Spanish)",
+              "note": "One line that settled dozens of small decisions without asking me each time."
+            },
+            {
+              "quote": "All exam material must be ORIGINAL […]. Do not copy texts, audio or questions under copyright.",
+              "source": "My brief to Claude Code (translated from Spanish)",
+              "note": "The capitals are on purpose: it was the rule I could not afford to see broken."
+            }
+          ],
+          "mistakes": [
+            {
+              "what": "Generated exercises had about 80 problems: doubtful answer keys, ambiguous gaps, false facts, numbers that did not match their chart.",
+              "caught": "Independent reviewers read every exercise against the rules before it went in.",
+              "fix": "All of them corrected. The rule \"the proof must appear in the text\" is now checked for every question."
+            },
+            {
+              "what": "My own brief got some details of the new TOEFL format wrong.",
+              "caught": "Checking the official exam pages first, before designing anything.",
+              "fix": "The official source wins, and the differences are written down."
+            },
+            {
+              "what": "The \"not affiliated with ETS or IELTS\" notice was hidden in Settings, and some screens said \"official\".",
+              "caught": "Reviewing the app as an outsider before showing it in this portfolio.",
+              "fix": "The notice is now on every screen, and \"official\" became \"unofficial practice\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outcome",
+      "nav": "Outcome",
+      "label": "10",
+      "title": "Outcome and lessons",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Umbral is **live and free**, works on phone and desktop, and installs like an app. Anyone with the link can use it, with no account."
+          ]
+        },
+        {
+          "type": "points",
+          "items": [
+            { "title": "About design", "text": "In a stressful context, **clarity beats features**. Every screen points to one next step." },
+            { "title": "About trust", "text": "Saying \"this is an estimate\" and \"this we cannot do\" **makes the rest more believable**." },
+            { "title": "About directing AI", "text": "The AI writes fast; **checking the content was the real work**. Reviewers caught what a quick read would have missed." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "nav": "Links",
+      "label": "11",
+      "title": "Links and credits",
+      "blocks": [
+        {
+          "type": "prose",
+          "points": [
+            "**Live:** [hugolacaci.github.io/umbral](https://hugolacaci.github.io/umbral/). Best in Chrome or Edge, which have more voices and speech recognition.",
+            "**Legal:** Umbral is not affiliated with ETS, British Council, IDP or Cambridge. TOEFL and IELTS are trademarks of their owners. All exam material is original.",
+            "**Credits:** product design, UX and AI direction by me. Code and material written by Claude Code under my brief and review."
+          ]
+        },
+        {
+          "type": "demo",
+          "src": "https://hugolacaci.github.io/umbral/",
+          "title": "Umbral, live",
+          "poster": "files/work/umbral/poster/hero-loop.webp",
+          "url_label": "hugolacaci.github.io/umbral",
+          "note": "The live app runs here. Your progress stays in your own browser."
+        }
+      ]
+    }
+  ],
+  "next": "tft-set",
+  "more": { "minutes": 7 }
+}
